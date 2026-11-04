@@ -4,9 +4,9 @@
 
 ## 功能索引
 
-| feature | status | baseline | maintainer |
-| --- | --- | --- | --- |
-| [Code Analysis](https://github.com/tt-a1i/archify/wiki/Code-Analysis) | Labs 实验，尚未进入 dev/main | [labs/code-analysis](https://github.com/tt-a1i/archify/tree/labs/code-analysis) · `883f37df` | [@yijiez666-alt](https://github.com/yijiez666-alt)；[讨论与集成 PR #998](https://github.com/tt-a1i/archify/pull/998) |
+| feature | one-pager | 状态 | 主分支 | maintainer |
+| --- | --- | --- | --- | --- |
+| 代码分析 | [Code Analysis](https://github.com/tt-a1i/archify/wiki/Code-Analysis) | Labs 实验，尚未进入 dev/main | [labs/code-analysis](https://github.com/tt-a1i/archify/tree/labs/code-analysis) · `883f37df` | [@yijiez666-alt](https://github.com/yijiez666-alt)；[讨论与集成 PR #998](https://github.com/tt-a1i/archify/pull/998) |
 
 ## 分支规范
 
