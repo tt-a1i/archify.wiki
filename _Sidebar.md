@@ -1,7 +1,7 @@
 ### 功能协作
 
 - [首页](https://github.com/tt-a1i/archify/wiki)
-- [代码分析](https://github.com/tt-a1i/archify/wiki/Code-Analysis-%C2%B7-One-Page)
+- [Code Analysis](https://github.com/tt-a1i/archify/wiki/Code-Analysis-%C2%B7-One-Page)
 - [One Page 模板](https://github.com/tt-a1i/archify/wiki/One-Page-%E6%A8%A1%E6%9D%BF)
 
 ### 项目入口
