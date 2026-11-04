@@ -1,5 +1,3 @@
-# Code Analysis · Feature One Page
-
 > **状态：Labs 实验，尚未合入 dev/main。** 当前优先把分析做准确、覆盖说清楚、证据可追溯；前端展示暂不扩展。最近核对：2026-11-04（UTC+8）。
 
 ## 目标与价值
