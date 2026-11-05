@@ -1,6 +1,6 @@
-## 真实变更验证 · 2026-11-05
+## Code Analysis 源码验证 · 2026-11-05 至 11-06
 
-这轮用两个问题检验分析结果。内部函数加入公共入口后，能否指到正确的实现？回调通过事件名注册后，能否找到执行它的代码？先用上游的源码、差异和测试写下答案，再运行同一版本的分析器读变更前后两份源码。以下为选定案例的结果，适用范围随案例注明。[Code Analysis One Page](https://github.com/tt-a1i/archify/wiki/Code-Analysis-%C2%B7-One-Page) · [公开 Labs 基线 `bf0a29e7`](https://github.com/tt-a1i/archify/tree/bf0a29e7664f52973d06a8e6a608df2db1ecbd39)
+这轮用两个问题检验分析结果。内部函数加入公共入口后，能否指到正确的实现？回调通过事件名注册后，能否找到执行它的代码？先用上游的源码、差异和测试写下答案，再运行同一版本的分析器读变更前后两份源码。另取 EventEmitter3 5.0.1 复核同名回调的实际分派。[Code Analysis One Page](https://github.com/tt-a1i/archify/wiki/Code-Analysis-%C2%B7-One-Page) · [公开 Labs 基线 `bf0a29e7`](https://github.com/tt-a1i/archify/tree/bf0a29e7664f52973d06a8e6a608df2db1ecbd39)
 
 ### Redux 的公共入口多了什么？
 
@@ -19,16 +19,16 @@
 
 ### 修复验证与协作进度
 
-| 固定样本 | 公开 Labs 的结果 | 本地修复的结果 |
+| 固定样本 | 公开 Labs 的结果 | Draft #1214 的本地验证 |
 | --- | --- | --- |
 | Commander #1763，变更前后分别检查 | 每版 125 处目录引用均未解析。显式纳入声明时都指向类型文件 | 两版各 125 处均与 Node 的运行时入口一致。纳入声明后也指向 JS |
 | dotenv v16.4.7，追加检查相邻的类型文件 | 7 处省略扩展名的引用均未解析 | 7 处均指向 `lib/main.js`，逐处与 Node 一致 |
 | minimist v1.2.8，追加检查已能解析的目录入口 | 16 处均指向 `index.js` | 同样 16 处逐一吻合 |
 
-本地候选 `d2754f100` 继承条件导入修复 `5df422692`。它利用本轮已捕获的文件区分相对 CommonJS 引用和类型入口。Commander 单版的已解析导入由 16/174 增至 141/174，剩余 30 条外部依赖和 3 条未知项。该变化集中于测试和示例。233 项模块测试通过。解压后用 CLI 重跑 Commander 和 dotenv，原始分析结果均与源码版相同。修复已提交审查，详见[条件导入 Draft #1213](https://github.com/tt-a1i/archify/pull/1213)和[运行时入口 Draft #1214](https://github.com/tt-a1i/archify/pull/1214)。表中的 Labs 列可以直接按下方命令复现。[dotenv 配置入口](https://github.com/motdotla/dotenv/blob/a338d68264b00fafd1730233ff04127228908e9c/config.js#L2) · [dotenv 测试使用处](https://github.com/motdotla/dotenv/blob/a338d68264b00fafd1730233ff04127228908e9c/tests/test-config.js#L8) · [minimist 示例](https://github.com/minimistjs/minimist/blob/6901ee286bc4c16da6830b48b46ce1574703cea1/example/parse.js#L3)
+上层 `d2754f100` 继承下层条件导入修复 `5df422692`。它利用本轮已捕获的文件区分相对 CommonJS 引用和类型入口。Commander 单版的已解析导入由 16/174 增至 141/174，剩余 30 条外部依赖和 3 条未知项。该变化集中于测试和示例。233 项模块测试通过。解压后用 CLI 重跑 Commander 和 dotenv，原始分析结果均与源码版相同。修复已提交审查，详见[条件导入 Draft #1213](https://github.com/tt-a1i/archify/pull/1213)和[运行时入口 Draft #1214](https://github.com/tt-a1i/archify/pull/1214)。表中的 Labs 列可以直接按下方命令复现。[dotenv 配置入口](https://github.com/motdotla/dotenv/blob/a338d68264b00fafd1730233ff04127228908e9c/config.js#L2) · [dotenv 测试使用处](https://github.com/motdotla/dotenv/blob/a338d68264b00fafd1730233ff04127228908e9c/tests/test-config.js#L8) · [minimist 示例](https://github.com/minimistjs/minimist/blob/6901ee286bc4c16da6830b48b46ce1574703cea1/example/parse.js#L3)
 
 - 已有分工继续按原讨论推进。稳定 finding ID 修复已开 Draft PR。配置无效时的错误提示、解析失败与跳过语言的披露，由原协作者按 A1、A2 分别推进。[稳定 ID #1212](https://github.com/tt-a1i/archify/pull/1212) · [A1/A2 范围](https://github.com/tt-a1i/archify/issues/1182#issuecomment-6660571992)
-- 下一项调查优先验证间接调用能否给出可用的回查位置。以 Commander 的注册行、调用行和上游顺序测试为对照，再选一个有同名处理函数的项目检验错误绑定。建议按「能定位源码」「能确定调用对象」「仍需查证」分别记录。
+- EventEmitter3 的同名回调已复核。本地实验能定位 12 处执行监听器的代码，具体闭包要结合注册时的函数对象和上下文核对。两次分派的预期、实际输出和运行命令见[独立案例](https://github.com/tt-a1i/archify/wiki/Code-Analysis-EventEmitter3)。下一项选注册与分派跨文件的真实变更，对照源码搜索和分析器给出的位置，并检查错误绑定。
 
 <details>
 <summary>复现公开 Labs 对 Redux 和 Commander 的结果</summary>
@@ -77,6 +77,6 @@ for (const side of ['base', 'head']) {
 JS
 ```
 
-预期 Redux 的导入方从三个增加到四个，新增 `index.ts`。Commander 的 `commanderChecked` 在两版均为 125，公开 Labs 的 `commanderAgreed` 均为 0。
+预期 Redux 的导入方从三个增加到四个，新增 `index.ts`。Commander 的 `commanderChecked` 在两版均为 125，公开 Labs 的 `commanderAgreed` 均为 0。复核上层 Draft 时，把 `pin archify` 一行的 SHA 换成 `d2754f10066980b9ce1e7c13f2f634e6cec67447`。从 GitHub 重新取得该提交后，两版均为 125/125，Redux 仍只增加 `index.ts`。
 
 </details>

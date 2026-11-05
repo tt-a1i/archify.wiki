@@ -33,7 +33,7 @@ Maintainer：[@yijiez666-alt](https://github.com/yijiez666-alt)
 
 [README](https://github.com/tt-a1i/archify/blob/labs/code-analysis/archify/modules/code-analysis/README.md) · [使用说明](https://github.com/tt-a1i/archify/blob/labs/code-analysis/archify/modules/code-analysis/docs/USAGE.md) · [架构设计](https://github.com/tt-a1i/archify/blob/labs/code-analysis/archify/modules/code-analysis/ARCHITECTURE.md)
 
-2026-11-05 的[真实变更验证记录](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Validation)包含 Redux 公共入口和 Commander 回调的源码对照、Labs 可运行的复现命令，以及 CommonJS 入口漏报的本地修复进展。
+11 月 5–6 日核对了 Redux 的公共导出、Commander 的 CommonJS 入口和 EventEmitter3 的同名回调。源码位置、Node 复现命令和两份英文 Draft PR 见[团队验证记录](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Validation)。
 
 ## TODO
 按[路线图](https://github.com/tt-a1i/archify/blob/labs/code-analysis/docs/designDoc/code-analysis-roadmap.md)分阶段推进，每个阶段过了门槛再进下一阶段。
