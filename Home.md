@@ -16,8 +16,6 @@
 - 每个功能页面应提供主分支链接。其他实现分支应说明与主分支的关系及整合计划。
 
 ## 文档维护
-设计讨论: https://github.com/tt-a1i/archify/blob/labs/code-analysis/docs/designDoc/code-analysis-product-plan.md  
-路线图: https://github.com/tt-a1i/archify/blob/labs/code-analysis/docs/designDoc/code-analysis-roadmap.md
 
 新增功能时，复制 [One Page 模板](https://github.com/tt-a1i/archify/wiki/One-Page-%E6%A8%A1%E6%9D%BF)，并在功能索引中添加条目。主分支调整、PR 合并或方向调整时，同步更新页面，注明日期并附相关 Issue、PR 或验证记录。
 
