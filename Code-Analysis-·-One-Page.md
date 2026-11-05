@@ -17,17 +17,24 @@ Maintainer：[@yijiez666-alt](https://github.com/yijiez666-alt)
 | 能力 | 说明 |
 | --- | --- |
 | 源码分析 | 支持 JS/TS、Python、Java，每次分析一种语言；读取源码，不执行代码 |
-| 结构检查 | 生成模块依赖图，检查循环依赖、耦合、函数复杂度及配置的架构边界 |
-| 结果对比 | 保留源码及位置，记录已接受的问题，对比两次分析结果并说明覆盖限制 |
-| CLI | `check` 支持无图分析、JSON 输出和检查门禁；`task` 根据分析结果生成 AI 调查任务，并检查源码依据是否仍有效 |
-| 可视化 | Classic 关联架构图与源码；Atlas 展示模块、文件、依赖和复杂度 |
+| 依赖检查 | 生成模块依赖图，检查文件与模块循环、高耦合枢纽（hub），以及绕过入口文件直接引用模块内部文件 |
+| 函数复杂度 | Python、JS/TS 的圈复杂度和嵌套深度 |
+| 架构边界 | 按配置的分层规则检查跨层引用，需要用户开启 |
+| 稳定 ID 与证据哈希 | 同一问题在多次运行间 ID 不变；代码一变就能察觉 |
+| 基线、对比、重新分析 | 基线按稳定 ID 记录已接受的问题和原因，证据变化后重新提示；对比两次分析结果并说明是否可比及原因；页面上可重新分析，失败时保留上一轮结果 |
+| 配置 | 对象逐键合并，数组整体替换，`ignore` 关闭规则 |
+| 统一阅读栏 | 总览和前三优先项 → 问题 → 最小代码证据 → 建议 |
+| AI 任务交接 | “Copy task for AI”一键复制事实、证据、允许修改的文件和验收要求；JSON 与 Markdown 出自同一生成器 |
+| CLI | `check` 支持无图分析、JSON 输出和 CI 检查门禁；`task` 导出 AI 任务，并检查源码依据是否仍有效 |
+| 可视化 | Classic 关联架构图与源码，供溯源检查；Atlas 展示模块、文件、依赖和复杂度的总结图；Atlas 3D 为实验原型，定位未定 |
+| 真实项目验证（CLI） | 在 AI Voice 和 CodeBoarding 上跑通“导出任务 → AI 修改 → 证据失效 → 同配置重分析”的闭环 |
 
 当前处于实验阶段，尚未合入 `dev` / `main`。模块依赖图不等于完整调用图，动态调用和跨语言关系仍需结合源码确认；未覆盖的范围不代表没有问题。
 
 [README](https://github.com/tt-a1i/archify/blob/labs/code-analysis/archify/modules/code-analysis/README.md) · [使用说明](https://github.com/tt-a1i/archify/blob/labs/code-analysis/archify/modules/code-analysis/docs/USAGE.md) · [架构设计](https://github.com/tt-a1i/archify/blob/labs/code-analysis/archify/modules/code-analysis/ARCHITECTURE.md)
 
 ## TODO
-
+按[路线图](https://github.com/tt-a1i/archify/blob/labs/code-analysis/docs/designDoc/code-analysis-roadmap.md)分阶段推进，每个阶段过了门槛再进下一阶段。
 > 如需 claim TODO，请在对应条目末尾 @自己；有关联 Issue 或 PR 时，请附上链接。
 
 > 认领 TODO 时，在条目末尾 @自己；如有关联 Issue，请附上链接。
