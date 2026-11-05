@@ -31,6 +31,7 @@
 - EventEmitter3 的同名回调已复核。本地实验能定位 12 处执行监听器的代码，具体闭包要结合注册时的函数对象和上下文核对。两次分派的预期、实际输出和运行命令见[独立案例](https://github.com/tt-a1i/archify/wiki/Code-Analysis-EventEmitter3)。后续用 [pluggy #695](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Pluggy) 对照了跨文件注册和分派。已注册的别名、同名的无关方法和稍后才注册的插件给出了三种不同结果。
 
 - Python 导入还需比对实际加载目标。Ansible 的测试中有一处标为已解析的导入指错了文件，已用 CPython 复现并在本地修正。[Ansible 同名包与模块](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Python-Imports)
+- [SymPy 全库与同名导出](https://github.com/tt-a1i/archify/wiki/Code-Analysis-SymPy)记录了怎样保住全部 1,572 个 Python 文件，以及怎样核对 `simplify` 导入的是函数还是模块。
 
 <details>
 <summary>复现公开 Labs 对 Redux 和 Commander 的结果</summary>
