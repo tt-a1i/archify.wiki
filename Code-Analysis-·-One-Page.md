@@ -8,7 +8,7 @@ Maintainer：[@yijiez666-alt](https://github.com/yijiez666-alt)
 - 对比代码变更，辅助调查影响范围。
 - 为分析结果提供源码依据，便于核查。
 
-当前优先验证分析准确性和覆盖范围，暂不扩展前端展示。
+当前优先验证分析准确性和覆盖范围，暂不扩展前端展示。  
 文档归类:
  - 设计讨论: https://github.com/tt-a1i/archify/blob/labs/code-analysis/docs/designDoc/code-analysis-product-plan.md  
  - 路线图: https://github.com/tt-a1i/archify/blob/labs/code-analysis/docs/designDoc/code-analysis-roadmap.md
