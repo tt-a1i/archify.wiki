@@ -72,4 +72,102 @@ done
 
 </details>
 
+## Guava
+
+Guava v33.4.8 的 JRE 和 Android 发布物各有一个 `guava` 模块，分别从 `guava/src` 和 `android/guava/src` 取源码。两棵树有 606 个相同的 Java 相对路径，其中 152 对文件内容不同。跟踪某个版本的实现时，先从它的 POM 确认源码目录，再把这个目录传给分析器。[JRE 父 POM](https://github.com/google/guava/blob/f06690fa3e874f65515e8fd338a74d636e2c792f/pom.xml#L84-L95) · [Android 父 POM](https://github.com/google/guava/blob/f06690fa3e874f65515e8fd338a74d636e2c792f/android/pom.xml#L84-L94)
+
+两边各选了三处导入。`Strings.java` 第 17、18 行从 `Preconditions` 静态导入两个方法，两个版本的目标文件内容相同。`Files.java` 第 29 行导入 `ImmutableList`，两个版本的目标文件内容不同。用 JDK 17 的标准文件管理器逐一指定源码目录，独立查出这两个类型在各版本的文件路径。对照的是导入所属的源码文件，未执行 Maven 构建。[两个静态导入](https://github.com/google/guava/blob/f06690fa3e874f65515e8fd338a74d636e2c792f/guava/src/com/google/common/base/Strings.java#L17-L18) · [普通导入](https://github.com/google/guava/blob/f06690fa3e874f65515e8fd338a74d636e2c792f/guava/src/com/google/common/io/Files.java#L29) · [JRE 实现](https://github.com/google/guava/blob/f06690fa3e874f65515e8fd338a74d636e2c792f/guava/src/com/google/common/collect/ImmutableList.java#L65) · [Android 实现](https://github.com/google/guava/blob/f06690fa3e874f65515e8fd338a74d636e2c792f/android/guava/src/com/google/common/collect/ImmutableList.java#L61)
+
+| 公开 Labs `bf0a29e7` 的扫描范围 | Java 文件清单 | 所选导入的结果 | 报告跳过的文件 |
+| --- | ---: | --- | ---: |
+| 两套生产源码一起扫描 | 1,229 | 6/6 标为未解析，均未指定目标文件 | 14 |
+| 仅 JRE 源码目录 | 615 | 3/3 指向 JRE 文件，与 JDK 一致 | 7 |
+| 仅 Android 源码目录 | 614 | 3/3 指向 Android 文件，与 JDK 一致 | 7 |
+
+两边跳过的是相同的七个相对路径，诊断都指向 Java Unicode 转义预处理。例如 `Stopwatch` 的微秒字符串和 `Cut` 的无穷符号都触发了这一限制。即使 CLI 返回成功，这些文件的导入和方法仍缺席。复查覆盖时可以直接看 `raw-facts.json` 中的 `parse_errors`。[Stopwatch 源码](https://github.com/google/guava/blob/f06690fa3e874f65515e8fd338a74d636e2c792f/guava/src/com/google/common/base/Stopwatch.java#L269-L273) · [Cut 源码](https://github.com/google/guava/blob/f06690fa3e874f65515e8fd338a74d636e2c792f/guava/src/com/google/common/collect/Cut.java#L166-L171) · [Labs 的跳过条件](https://github.com/tt-a1i/archify/blob/bf0a29e7664f52973d06a8e6a608df2db1ecbd39/archify/modules/code-analysis/extract/java/parse.mjs#L26-L35)
+
+<details>
+<summary>复现 Guava 的三次扫描，逐处与 JDK 源码查询比对</summary>
+
+在 Unix shell 中准备 Git、JDK 17、Node 22、npm 和 Python 3。脚本会拉取两个固定提交，只为临时分析器副本安装锁定依赖。输出包括六个导入位置在两种扫描范围下的结果，以及每次扫描的文件数和解析错误数。
+
+```sh
+set -eu
+w=$(mktemp -d)
+pin() {
+  git init -q "$w/$1"
+  git -C "$w/$1" fetch -q --no-tags --depth=1 "https://github.com/$2.git" "$3"
+  git -C "$w/$1" checkout -q --detach FETCH_HEAD
+}
+pin guava google/guava f06690fa3e874f65515e8fd338a74d636e2c792f
+pin archify tt-a1i/archify bf0a29e7664f52973d06a8e6a608df2db1ecbd39
+(cd "$w/archify/archify/modules/code-analysis" && npm ci --ignore-scripts --no-audit --no-fund)
+cli="$w/archify/archify/bin/archify.mjs"
+scan() {
+  mode=$1
+  root=$2
+  shift 2
+  node "$cli" code-analysis check "$root" --language java --fail-on never \
+    --json --out "$w/$mode" "$@" > "$w/$mode-receipt.json"
+}
+printf '%s\n' '{"include":["guava/src/**/*.java","android/guava/src/**/*.java"]}' > "$w/both.json"
+scan both "$w/guava" --config "$w/both.json"
+scan jre "$w/guava/guava/src"
+scan android "$w/guava/android/guava/src"
+cat > "$w/SourceLookup.java" <<'JAVA'
+import java.nio.file.*;
+import java.util.List;
+import javax.tools.*;
+
+public class SourceLookup {
+    public static void main(String[] args) throws Exception {
+        Path repo = Paths.get(args[0]).toRealPath();
+        JavaCompiler compiler = ToolProvider.getSystemJavaCompiler();
+        for (String root : List.of("guava/src", "android/guava/src")) {
+            try (StandardJavaFileManager fm = compiler.getStandardFileManager(null, null, null)) {
+                fm.setLocationFromPaths(StandardLocation.SOURCE_PATH, List.of(repo.resolve(root)));
+                for (String type : List.of("com.google.common.base.Preconditions", "com.google.common.collect.ImmutableList")) {
+                    JavaFileObject source = fm.getJavaFileForInput(StandardLocation.SOURCE_PATH, type, JavaFileObject.Kind.SOURCE);
+                    Path found = Paths.get(source.toUri()).toRealPath();
+                    Path expected = repo.resolve(root).resolve(type.replace('.', '/') + ".java");
+                    if (!Files.isSameFile(found, expected)) throw new AssertionError(found);
+                    System.out.println(root + "|" + type + "|" + repo.relativize(found));
+                }
+            }
+        }
+    }
+}
+JAVA
+java "$w/SourceLookup.java" "$w/guava" > "$w/jdk.txt"
+python3 - "$w" <<'PY'
+import json, pathlib, sys
+w = pathlib.Path(sys.argv[1])
+facts = {k: json.loads((w / k / 'raw-facts.json').read_text()) for k in ('both', 'jre', 'android')}
+jdk = {}
+for row in (w / 'jdk.txt').read_text().splitlines():
+    root, owner, target = row.split('|')
+    jdk[root, owner] = target
+sites = [('base/Strings.java', 17, 'base.Preconditions.checkArgument', 'base.Preconditions'),
+         ('base/Strings.java', 18, 'base.Preconditions.checkNotNull', 'base.Preconditions'),
+         ('io/Files.java', 29, 'collect.ImmutableList', 'collect.ImmutableList')]
+def record(mode, path, line, spec):
+    item, = (r for r in facts[mode]['imports'] if
+             (r['from'], r['line'], r['specifier']) == (path, line, 'com.google.common.' + spec))
+    return item
+for mode, root in [('jre', 'guava/src'), ('android', 'android/guava/src')]:
+    for short, line, spec, owner in sites:
+        path = 'com/google/common/' + short
+        combined = record('both', root + '/' + path, line, spec)
+        single = record(mode, path, line, spec)
+        target = jdk[root, 'com.google.common.' + owner]
+        assert not combined['resolved'] and 'to' not in combined
+        assert single['resolved'] and root + '/' + single['to'] == target
+        print(f'{mode} {short}:{line} | combined: unresolved | single: {target}')
+for mode, raw in facts.items():
+    print(mode, 'files', len(raw['files']), 'parse_errors', len(raw['parse_errors']))
+PY
+```
+
+</details>
+
 [返回团队验证记录](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Validation)

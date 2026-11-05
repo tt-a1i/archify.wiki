@@ -30,7 +30,7 @@
 - 已有分工继续按原讨论推进。稳定 finding ID 修复已开 Draft PR。配置无效时的错误提示、解析失败与跳过语言的披露，由原协作者按 A1、A2 分别推进。[稳定 ID #1212](https://github.com/tt-a1i/archify/pull/1212) · [A1/A2 范围](https://github.com/tt-a1i/archify/issues/1182#issuecomment-6660571992)
 - 间接调用的两个对照分别跟踪了[EventEmitter3 的同名监听器](https://github.com/tt-a1i/archify/wiki/Code-Analysis-EventEmitter3)和[pluggy 的跨文件注册与排除](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Pluggy)。两个案例都区分了源码调用位置与实际选中的对象。
 - [Ansible 同名包与模块](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Python-Imports)核对了标为已解析的导入是否指对文件。[SymPy 全库与同名导出](https://github.com/tt-a1i/archify/wiki/Code-Analysis-SymPy)核对了 1,572 个 Python 文件的覆盖，以及 `simplify` 导入对象的身份。
-- [SLF4J 的 Java 服务选择](https://github.com/tt-a1i/archify/wiki/Code-Analysis-SLF4J)用两个版本、十次独立 JVM 运行，区分接口依赖、服务描述文件和运行时选中的实现。后续优先核对 Java 多模块构建中同名类型的可见范围。
+- [SLF4J 的 Java 服务选择](https://github.com/tt-a1i/archify/wiki/Code-Analysis-SLF4J)用两个版本、十次独立 JVM 运行，区分接口依赖、服务描述文件和运行时选中的实现。[Guava 的两套源码](https://github.com/tt-a1i/archify/wiki/Code-Analysis-SLF4J#guava)里，六处同名导入在合扫时都保留未解析，按 JRE、Android 分开扫描后全部与 JDK 指向的文件一致。两套源码各有七个文件因 Unicode 转义被跳过。
 
 <details>
 <summary>复现公开 Labs 对 Redux 和 Commander 的结果</summary>
