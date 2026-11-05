@@ -33,7 +33,7 @@ Maintainer：[@yijiez666-alt](https://github.com/yijiez666-alt)
 
 [README](https://github.com/tt-a1i/archify/blob/labs/code-analysis/archify/modules/code-analysis/README.md) · [使用说明](https://github.com/tt-a1i/archify/blob/labs/code-analysis/archify/modules/code-analysis/docs/USAGE.md) · [架构设计](https://github.com/tt-a1i/archify/blob/labs/code-analysis/archify/modules/code-analysis/ARCHITECTURE.md)
 
-11 月 5–6 日用六个固定开源样本核对了导入目标、公共导出、回调分派和整库扫描覆盖。源码位置、Python 与 Node 复现命令、Draft PR 见[团队验证记录](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Validation)。
+11 月 5–6 日的固定开源样本已覆盖 JS/TS、Python 和 Java。团队可复核导入目标、公共导出、回调与服务选择，以及整库扫描覆盖。源码位置、复现命令和 Draft PR 见[团队验证记录](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Validation)。
 
 ## TODO
 按[路线图](https://github.com/tt-a1i/archify/blob/labs/code-analysis/docs/designDoc/code-analysis-roadmap.md)分阶段推进，每个阶段过了门槛再进下一阶段。

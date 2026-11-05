@@ -28,10 +28,9 @@
 上层 `d2754f100` 继承下层条件导入修复 `5df422692`。它利用本轮已捕获的文件区分相对 CommonJS 引用和类型入口。Commander 单版的已解析导入由 16/174 增至 141/174，剩余 30 条外部依赖和 3 条未知项。该变化集中于测试和示例。233 项模块测试通过。解压后用 CLI 重跑 Commander 和 dotenv，原始分析结果均与源码版相同。修复已提交审查，详见[条件导入 Draft #1213](https://github.com/tt-a1i/archify/pull/1213)和[运行时入口 Draft #1214](https://github.com/tt-a1i/archify/pull/1214)。表中的 Labs 列可以直接按下方命令复现。[dotenv 配置入口](https://github.com/motdotla/dotenv/blob/a338d68264b00fafd1730233ff04127228908e9c/config.js#L2) · [dotenv 测试使用处](https://github.com/motdotla/dotenv/blob/a338d68264b00fafd1730233ff04127228908e9c/tests/test-config.js#L8) · [minimist 示例](https://github.com/minimistjs/minimist/blob/6901ee286bc4c16da6830b48b46ce1574703cea1/example/parse.js#L3)
 
 - 已有分工继续按原讨论推进。稳定 finding ID 修复已开 Draft PR。配置无效时的错误提示、解析失败与跳过语言的披露，由原协作者按 A1、A2 分别推进。[稳定 ID #1212](https://github.com/tt-a1i/archify/pull/1212) · [A1/A2 范围](https://github.com/tt-a1i/archify/issues/1182#issuecomment-6660571992)
-- EventEmitter3 的同名回调已复核。本地实验能定位 12 处执行监听器的代码，具体闭包要结合注册时的函数对象和上下文核对。两次分派的预期、实际输出和运行命令见[独立案例](https://github.com/tt-a1i/archify/wiki/Code-Analysis-EventEmitter3)。后续用 [pluggy #695](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Pluggy) 对照了跨文件注册和分派。已注册的别名、同名的无关方法和稍后才注册的插件给出了三种不同结果。
-
-- Python 导入还需比对实际加载目标。Ansible 的测试中有一处标为已解析的导入指错了文件，已用 CPython 复现并在本地修正。[Ansible 同名包与模块](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Python-Imports)
-- [SymPy 全库与同名导出](https://github.com/tt-a1i/archify/wiki/Code-Analysis-SymPy)记录了怎样保住全部 1,572 个 Python 文件，以及怎样核对 `simplify` 导入的是函数还是模块。
+- 间接调用的两个对照分别跟踪了[EventEmitter3 的同名监听器](https://github.com/tt-a1i/archify/wiki/Code-Analysis-EventEmitter3)和[pluggy 的跨文件注册与排除](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Pluggy)。两个案例都区分了源码调用位置与实际选中的对象。
+- [Ansible 同名包与模块](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Python-Imports)核对了标为已解析的导入是否指对文件。[SymPy 全库与同名导出](https://github.com/tt-a1i/archify/wiki/Code-Analysis-SymPy)核对了 1,572 个 Python 文件的覆盖，以及 `simplify` 导入对象的身份。
+- [SLF4J 的 Java 服务选择](https://github.com/tt-a1i/archify/wiki/Code-Analysis-SLF4J)用两个版本、十次独立 JVM 运行，区分接口依赖、服务描述文件和运行时选中的实现。后续优先核对 Java 多模块构建中同名类型的可见范围。
 
 <details>
 <summary>复现公开 Labs 对 Redux 和 Commander 的结果</summary>
