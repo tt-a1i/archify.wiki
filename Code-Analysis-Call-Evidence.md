@@ -190,4 +190,4 @@ JS
 
 ## Parameter-default scope correction
 
-[The current producer follow-up](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Parameter-Defaults) withdraws a compiler-symbol false target for valid JavaScript parameter defaults. Current #1225/#1226 use v1/revision10; #1227/#1229 use v2/revision11. The model contracts remain unchanged. Earlier results on this page retain their recorded source pins; the follow-up lists final revisions, focused/module checks and source/archive/public reproduction.
+[The current producer follow-up](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Parameter-Defaults) withdraws a compiler-symbol false target for valid JavaScript parameter defaults. Current #1225/#1226 use v1 / revision 10; #1227/#1229 use v2 / revision 11. The model contracts remain unchanged. Earlier results on this page retain their recorded source pins; the follow-up lists final revisions, focused/module checks and source/archive/public reproduction.
