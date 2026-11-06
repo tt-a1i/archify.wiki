@@ -4,6 +4,8 @@ This follow-up extends single-entry question orientation to a captured `.py` or 
 
 The public parent is #1229 at `3dda561d5db3323b00e8df20627ada96aec95900`. That parent intentionally rejects these languages with `task/entry-invalid`; this was a coverage opportunity, not a defect in the existing JS/TS contract. Candidate `29f73e9c30ee72b3f085a2b13caedcaa50d1d4da` is published as [Draft #1234](https://github.com/tt-a1i/archify/pull/1234), the seventh layer of native stack #1221. No lower branch changed and nothing was merged.
 
+A subsequent [pandas selection study](Code-Analysis-Pandas-Selection) exercises this saved Python entry on a 1,510-file capture. It separates source orientation from 14 finite runtime observations, records an error shared by both readers and provides a recipe for reading large JSON evidence by field.
+
 ## Two questions fixed before implementation
 
 | Captured source | Question and expected orientation | What requires source interpretation |
