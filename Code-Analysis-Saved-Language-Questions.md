@@ -6,6 +6,8 @@ The public parent is #1229 at `3dda561d5db3323b00e8df20627ada96aec95900`. That p
 
 A subsequent [pandas selection study](Code-Analysis-Pandas-Selection) exercises this saved Python entry on a 1,510-file capture. It separates source orientation from 14 finite runtime observations, records an error shared by both readers and provides a recipe for reading large JSON evidence by field.
 
+The [HTTPX lazy-loading study](Code-Analysis-HTTPX-Lazy-Imports) uses saved Python questions on two fixed source captures, then separately checks six process import states. It shows why a lazy file-import fact and a local constructor bypass do not determine all transitive package loading.
+
 ## Two questions fixed before implementation
 
 | Captured source | Question and expected orientation | What requires source interpretation |
