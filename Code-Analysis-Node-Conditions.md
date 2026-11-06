@@ -181,3 +181,59 @@ printf 'Published archive and source raw facts match.\n'
 Expected output includes `Four conditional references agree with independent Node execution.` and `Published archive and source raw facts match.` On the Labs base, the require reference is correct, while both ESM references and the CJS dynamic import point to `requirebranch.js`.
 
 Prepared with Codex assistance under @tt-a1i's direction. This record separates source inspection, authored probes, adapted upstream fixtures and real-project compatibility checks; it does not establish production completeness or a measured improvement in user outcomes.
+
+## Conditional-null upstream follow-up
+
+The direct resolver comparison now includes published TypeScript 6.0.3. It correctly blocks the authored `{import: null, default: './fallback.cjs'}` case, while locked 5.9.3 selects the fallback. However, 6.0.3 also stops at `null` inside an array, where Node continues to later alternatives.
+
+This is independently reproduced with Node's fixed upstream [pkgexports manifest](https://github.com/nodejs/node/blob/aa4c77582be995286fc6e00aaf530dc7ade102a9/test/fixtures/node_modules/pkgexports/package.json) and [asdf.js](https://github.com/nodejs/node/blob/aa4c77582be995286fc6e00aaf530dc7ade102a9/test/fixtures/node_modules/pkgexports/asdf.js). Those two files were copied unchanged; the import caller was authored. Importing `pkg-exports/fallbackfile` succeeds under official Node 22.23.2. TypeScript 5.9.3 selects `asdf.js`; 6.0.3 leaves it unresolved. The upstream array contains empty, null, object and invalid-target alternatives before the valid file.
+
+| Boundary | Node 22.23.2 | TypeScript 5.9.3 | TypeScript 6.0.3 |
+| --- | --- | --- | --- |
+| Matched object condition maps to null | Reject | Incorrect fallback | Reject |
+| Null within the upstream fallback array | Load asdf.js | Resolve asdf.js | Incorrectly unresolved |
+
+The implementation reason is visible in the [6.0 resolver](https://github.com/microsoft/TypeScript/blob/050880ce59e30b356b686bd3144efe24f875ebc8/src/compiler/moduleNameResolver.ts#L2814-L2859): null produces a blocking result; the array loop also returns that result. The experiment additionally checked a nested condition, an empty array and an inactive condition.
+
+The upgrade was **not adopted**. No production dependency or shipped archive changed in this follow-up, and no new PR was opened for it. The prior nested-null limitation remains explicit. The occurrence of this array form in application repositories has not been measured; the upstream fixture establishes a valid resolution boundary, not its prevalence. Retain both cases when evaluating a future fix.
+
+<details>
+<summary>Reproduce both boundaries with released packages and pinned Node source</summary>
+
+Requires Node 22, npm, curl and tar. Dependencies are unpacked into a fresh temporary directory. Python and Archify installation are not involved.
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+w=$(mktemp -d)
+for version in 5.9.3 6.0.3; do
+  npm pack "typescript@$version" --ignore-scripts --pack-destination "$w" --json > "$w/npm-$version.json"
+  mkdir "$w/ts-$version"
+  tar -xzf "$w/typescript-$version.tgz" -C "$w/ts-$version"
+done
+mkdir "$w/pkgexports"
+for file in package.json asdf.js; do
+  curl --fail --silent --show-error "https://raw.githubusercontent.com/nodejs/node/aa4c77582be995286fc6e00aaf530dc7ade102a9/test/fixtures/node_modules/pkgexports/$file" > "$w/pkgexports/$file"
+done
+node - "$w" <<'JS'
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{spawnSync}=require('node:child_process');
+const w=process.argv[2],conditional=path.join(w,'conditional');fs.mkdirSync(conditional);
+fs.writeFileSync(path.join(conditional,'package.json'),JSON.stringify({type:'module',imports:{'#blocked':{import:null,default:'./fallback.cjs'}}}));
+fs.writeFileSync(path.join(conditional,'fallback.cjs'),'exports.value=1;');
+const cases=[{root:conditional,specifier:'#blocked',expectedNode:1,expected5:'fallback.cjs',expected6:null},{root:path.join(w,'pkgexports'),specifier:'pkg-exports/fallbackfile',expectedNode:0,expected5:'asdf.js',expected6:null}];
+for(const c of cases){
+ const entry=path.join(c.root,'entry.mjs');fs.writeFileSync(entry,`import ${JSON.stringify(c.specifier)};\n`);
+ const run=spawnSync(process.execPath,[entry],{cwd:c.root,encoding:'utf8'});assert.equal(run.status,c.expectedNode,run.stderr);
+ if(run.status)assert.match(run.stderr,/ERR_PACKAGE_IMPORT_NOT_DEFINED/);
+ const targets={};
+ for(const[version,expected]of [['5.9.3',c.expected5],['6.0.3',c.expected6]]){
+  const ts=require(path.join(w,'ts-'+version,'package/lib/typescript.js'));
+  const r=ts.resolveModuleName(c.specifier,entry,{allowJs:true,module:ts.ModuleKind.NodeNext,moduleResolution:ts.ModuleResolutionKind.NodeNext},ts.sys,undefined,undefined,ts.ModuleKind.ESNext).resolvedModule;
+  targets[version]=r?path.relative(c.root,r.resolvedFileName):null;assert.equal(targets[version],expected);
+ }
+ console.log(JSON.stringify({specifier:c.specifier,nodeExit:run.status,targets}));
+}
+JS
+```
+
+</details>

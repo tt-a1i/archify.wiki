@@ -84,3 +84,5 @@ JS
 预期 Redux 的导入方从三个增加到四个，新增 `index.ts`。Commander 的 `commanderChecked` 在两版均为 125，公开 Labs 的 `commanderAgreed` 均为 0。复核上层 Draft 时，把 `pin archify` 一行的 SHA 换成 `d2754f10066980b9ce1e7c13f2f634e6cec67447`。从 GitHub 重新取得该提交后，两版均为 125/125，Redux 仍只增加 `index.ts`。
 
 </details>
+
+- [Resolver design research](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Resolver-Design) connects the TypeScript, dependency-cruiser, Pyright and JavaParser findings to source-context choices and accuracy checks. The TypeScript 6.0.3 upgrade experiment was not adopted because a valid Node array fallback regressed; both boundaries are reproducible.
