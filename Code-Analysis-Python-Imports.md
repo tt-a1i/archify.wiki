@@ -48,7 +48,7 @@ PYCODE
 
 ## Parent package and namespace follow-up
 
-Draft [#1216](https://github.com/tt-a1i/archify/pull/1216) now includes `fab79183128c2b63d203a87a40063a327772d137` on top of the first package-priority revision. It remains unmerged and based on #1213. This follow-up came from source inspection and authored probes, not a reported application incident.
+The absolute-namespace follow-up in Draft [#1216](https://github.com/tt-a1i/archify/pull/1216) was validated at `fab79183128c2b63d203a87a40063a327772d137` on top of the first package-priority revision. It remains unmerged and based on #1213. This follow-up came from source inspection and authored probes, not a reported application incident.
 
 A full dotted-path lookup could bypass a parent that Python had already chosen. With `pkg.py` beside `pkg/child.py`, for example, `import pkg.child` was marked resolved even though Python rejects it because `pkg` is not a package. A regular package in one search root could also be bypassed in favor of a child from another root. Conversely, `from ns import left, right` could miss a namespace portion under `src`.
 
@@ -72,7 +72,7 @@ Repository pins: Ansible `a7e289870529620963946ee00bbc374404d8ff4b`, pluggy `3d5
 
 Two new regression tests fail on the previous public head and pass here. The final module suite passes 233 tests on official Node 22.23.2. Its first complete run caught stale generated task examples after advancing Python's extraction revision to 4; those examples were regenerated and checked to differ only in revision, interpreter version and snapshot metadata. Two canonical archive builds matched SHA256 `a8001e4bd04132c6ad9ac8776b6481557c14d0429412b5c8c83b74dbce3b4266`. Normal source CLI and unpacked archive facts match byte for byte across all 13 inputs. A fresh public fetch reran the script below successfully.
 
-Boundaries remain explicit: root/src is a convention rather than an observed runtime `sys.path`; installed environments, import hooks, compiled modules and runtime `__path__` changes are not modeled. Relative imports keep their lexical directory model, including its cross-portion limitation. A failed full import does not yet retain partial initialization edges. This is not a complete Python execution model.
+Boundaries remain explicit: root/src is a convention rather than an observed runtime `sys.path`; installed environments, import hooks, compiled modules and runtime `__path__` changes are not modeled. At this revision, relative imports keep their lexical directory model, including its cross-portion limitation. A failed full import does not yet retain partial initialization edges. This is not a complete Python execution model.
 
 <details>
 <summary>Reproduce all four adapted Pyright cases on previous head, candidate and archive</summary>
@@ -141,3 +141,7 @@ PY
 </details>
 
 [返回团队验证记录](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Validation)
+
+## Relative namespace follow-up
+
+Current Draft #1216 head `48d31661fe941f7b1985c61484268e71fda6674e` follows inferred namespace portions for relative imports as well. Three missing and two wrong targets are corrected under the same root/src context, while regular-package and analyzed-root boundaries remain intact. All 235 module tests and ten source/archive scopes pass; Ansible, pluggy and pytest import records are unchanged. [Source expectations, limitations and executed public reproduction](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Python-Relative-Imports). Earlier results above retain their stated revisions.
