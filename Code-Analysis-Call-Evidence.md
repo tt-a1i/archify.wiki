@@ -91,3 +91,91 @@ for(const project of ['source','eventemitter3']) {
 JS
 
 ```
+
+## Single-entry question follow-up
+
+[Draft PR 1226](https://github.com/tt-a1i/archify/pull/1226), candidate `a16d94f78d2ae6b0b92d2e3785781d7e1944554a`, adds the consumer on top of #1225. `task --question` accepts a JS/TS implementation entry and an optional function name without a finding. The output is `orientation-only`: it supplies source identity, imports, scope and bounded call records for the host Agent to investigate, not a generated semantic answer.
+
+Six source questions were checked through the normal CLI and unpacked archive:
+
+| Fixed input | Expected source evidence and observed result |
+| --- | --- |
+| Archify Labs schema.mjs |14 calls for the file; 4 in `schemaErrors`; the named import points to `semanticErrors` at semantics.mjs:3. |
+| Same source, older #1220 facts | Entry source still matches, but call coverage is unavailable and total is null. The explicit call model prevents revision 6's empty array from becoming a known zero. |
+| EventEmitter3 registration | `on` contains one captured call to `addListener` at line 58. |
+| EventEmitter3 dispatch | All 14 calls inside `emit` stay unresolved, including its 12 stored-listener calls. No particular runtime listener is inferred. |
+| [Redux isPlainObject.ts](https://github.com/reduxjs/redux/blob/c9e06506f88926e252daf5275495eba0c04bf8e3/src/utils/isPlainObject.ts#L5-L14) | The function spans 5–14 and contains three `Object.getPrototypeOf` source callsites, all unresolved member dispatch. A loop can execute a source site multiple times; these are not execution counts. |
+
+The old local workflow rejected TypeScript entries despite already-captured TS facts. This layer accepts `.js`, `.mjs`, `.cjs`, `.jsx`, `.ts`, `.mts`, `.cts` and `.tsx`. Declaration files remain explicitly unsupported. Both the body and JSON receipt expose call coverage; a captured empty function remains available/0. Entry freshness determines whether the CLI returns 0 or 1, so exit 0 does not certify complete call coverage or a completed analysis.
+
+Forty focused and 264 module tests pass. The tests preserve finding export/verification and cover changed entry/target navigation, parse errors, omitted and nested calls, real empty coverage, historical unknown models, TS/JSX entries, declaration rejection and entry-output protection. Archive orientation agrees after normalizing the location of its bundled workflow document. Canonical archive SHA256: `cd4fe0089410abcc28790d112345354c5ced069bb043c29a70dbc26714a556d2`.
+
+Current navigation checks source text and coordinates; it does not re-resolve imports after other files/configuration change. Only 40 call records are projected; saved facts and scope metadata are not subject to that same limit. Paired change analysis and JSON inventory remain separate local work. CI status and limitations are recorded on the Draft.
+
+Fresh public-fetch reproduction passed with Node 22.23.2. The following script uses fixed public commits, installs dependencies only in temporary checkouts, and checks the six cases and source/archive parity without executing the analyzed applications.
+
+```sh
+#!/usr/bin/env bash
+set -euo pipefail
+w=$(mktemp -d)
+printf '%s\n' "$w"
+pin() {
+  git init -q "$w/$1"
+  git -c http.version=HTTP/1.1 -C "$w/$1" fetch -q --no-tags --depth=1 "https://github.com/$2.git" "$3"
+  git -C "$w/$1" checkout -q --detach FETCH_HEAD
+}
+pin analyzer tt-a1i/archify a16d94f78d2ae6b0b92d2e3785781d7e1944554a
+pin import_only tt-a1i/archify 06dd7340c44fc2bebafbbb897b86f9f789d303a1
+pin source tt-a1i/archify bf0a29e7664f52973d06a8e6a608df2db1ecbd39
+pin eventemitter3 primus/eventemitter3 a650549176ded0d0dcc52e27b03ae5669d7dcd7c
+pin redux reduxjs/redux c9e06506f88926e252daf5275495eba0c04bf8e3
+unzip -q "$w/analyzer/archify.zip" -d "$w/unpacked"
+for tool in analyzer import_only unpacked; do
+  (cd "$w/$tool/archify/modules/code-analysis" && npm ci --ignore-scripts --no-audit --no-fund)
+done
+for project in source eventemitter3 redux; do
+  root="$w/$project"
+  if [ "$project" = redux ]; then root="$root/src"; fi
+  node "$w/analyzer/archify/bin/archify.mjs" code-analysis check "$root" \
+    --language ts --fail-on never --out "$w/$project-out" --json > "$w/$project-receipt.json"
+done
+node "$w/import_only/archify/bin/archify.mjs" code-analysis check "$w/source" \
+  --language ts --fail-on never --out "$w/old-out" --json > "$w/old-receipt.json"
+node - "$w" <<'JS'
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{spawnSync}=require('node:child_process');
+const w=process.argv[2],schema='archify/modules/code-analysis/extract/shared/schema.mjs';
+const cases=[
+ ['schema-file','source','source-out',schema,null,14],
+ ['schema-function','source','source-out',schema,'schemaErrors',4],
+ ['old-facts','source','old-out',schema,null,null],
+ ['registration','eventemitter3','eventemitter3-out','index.js','on',1],
+ ['dispatch','eventemitter3','eventemitter3-out','index.js','emit',14],
+ ['typescript','redux/src','redux-out','utils/isPlainObject.ts','isPlainObject',3],
+];
+for(const[name,root,analysis,entry,symbol,total]of cases){
+ const results=[];
+ for(const tool of ['analyzer','unpacked']){
+  const output=path.join(w,tool+'-'+name+'.json');
+  const args=[path.join(w,tool,'archify/bin/archify.mjs'),'code-analysis','task',path.join(w,analysis),'--question','Which source sites support this path, and what remains unresolved?','--entry',entry,'--root',path.join(w,root),'--format','json','--out',output,'--json'];
+  if(symbol)args.push('--function',symbol);
+  const run=spawnSync(process.execPath,args,{encoding:'utf8'});assert.equal(run.status,0,run.stderr||run.stdout);
+  const receipt=JSON.parse(run.stdout),brief=JSON.parse(fs.readFileSync(output));
+  assert.equal(brief.stage,'orientation-only');assert.equal(brief.entry.factsStatus,'valid');
+  assert.equal(brief.calls.total,total);assert.equal(receipt.calls.total,total);
+  assert.equal(receipt.calls.coverage,total===null?'unavailable':'available');
+  if(total===null){assert.equal(receipt.calls.model,null);assert.deepEqual(brief.calls.records,[]);}
+  if(name.startsWith('schema-')){
+   const target=brief.calls.records.find(x=>x.fact.target?.name==='semanticErrors');
+   assert.equal(target.targetNavigation.status,'valid');assert.equal(target.targetNavigation.location.line,3);
+   assert.equal(target.targetNavigation.location.file,'archify/modules/code-analysis/extract/shared/semantics.mjs');
+  }
+  if(name==='registration'){assert.equal(brief.calls.records[0].fact.target.name,'addListener');assert.equal(brief.calls.records[0].targetNavigation.location.line,58);}
+  if(name==='dispatch'||name==='typescript')assert.ok(brief.calls.records.every(x=>x.fact.resolution==='unresolved'));
+  if(name==='typescript'){assert.equal(brief.entry.location.startLine,5);assert.equal(brief.entry.location.endLine,14);}
+  const {workflow,...normalized}=brief;results.push(normalized);
+ }
+ assert.deepEqual(results[0],results[1]);console.log(name,{coverage:results[0].calls.coverage,total,archiveParity:true});
+}
+JS
+
+```
