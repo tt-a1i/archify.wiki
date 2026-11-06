@@ -29,9 +29,98 @@ The archive was built twice with official Node 22.23.2, with SHA256 `650b2cfd38d
 
 For Archify's present per-import evidence, the useful design is to preserve the loading context of each reference and reuse the existing compiler API. Adding another resolver would create a second policy to maintain. Node execution or its resolver provides a separate oracle for the particular runtime case; TypeScript's source/declaration resolver answers a different question. A larger resolved count alone cannot establish accuracy.
 
+## JavaScript implementation follow-up
+
+The remaining declaration-shadow cases now have a separate candidate: [`06dd7340c`](https://github.com/tt-a1i/archify/commit/06dd7340c44fc2bebafbbb897b86f9f789d303a1), [Draft #1220](https://github.com/tt-a1i/archify/pull/1220), based on #1219. The two PRs form [native Stack #1221](https://github.com/tt-a1i/archify/stack/1221). Neither is merged.
+
+The follow-up performs an implementation lookup only when a non-type-only reference from `.js`, `.mjs` or `.cjs` selected a declaration and the reference is a package import or uses ESM resolution. It keeps TypeScript callers' type/source resolution and leaves relative CommonJS behavior to #1214. Missing or excluded implementations remain unresolved even when declarations are included.
+
+It reuses TypeScript's `noDtsResolution` option with the captured host and prevents TS substitutions during this JS-only fallback. The language service uses the same internal option for implementation lookup, but it is not part of the public CompilerOptions declaration. That dependency is an explicit maintenance cost: the locked version and implementation-selection regressions must be checked on parser upgrades. There is no second resolver dependency. Both target-boundary checks remain because the primary and fallback lookups can return different files.
+
+| Pinned source and scope | Files / references | Corrected references | Resolved count before → after |
+| --- | --- | --- | --- |
+| dependency-cruiser `e6517db0`, source/API-test scope above | 198 / 550 | 6 | 366 → 372 |
+| Same project, also selecting `types/**/*.d.mts` | 225 / 607 | Same 6 | 425 → 425 |
+| [chalk 6.0.1 `72110019`](https://github.com/chalk/chalk/tree/72110019e147683f60e13fa0ff5c14a0c27cd9fe), defaults | 16 / 40 | 13 | 1 → 14 |
+| Same chalk source, also selecting `.d.ts` | 20 / 46 | Same 13 | 19 → 19 |
+
+All **19 distinct** references agree with Node's independent resolver in both declaration-selection scopes. Counts that remain unchanged in the table still hide corrected targets: they previously pointed to declarations. Chalk contributes two package-import aliases and eleven relative ESM imports/re-exports from its implementation, tests, examples and benchmark. The broader ESM scope was added after independently verifying those eleven existing references; it is not a claim about CommonJS directories.
+
+The complete import records for kleur (10 files / 23 references), Commander #1763's head (149 / 174), and the adapted Node fixture (6 / 6) are unchanged. Commander retains the separate relative-require gap addressed by #1214. File records, function measurements and parse coverage stay unchanged across all seven scans, with zero parse errors. Packaged raw facts equal source-checkout facts byte for byte in every scan.
+
+Both new regressions fail on the parent and pass on the candidate; the final module suite passes 233/233 with no skips. It covers declaration inclusion/exclusion, adjacent TS implementation files, missing/excluded JS targets, unchanged TS/type-only selection and post-capture mutation. An earlier focused run under macOS's symlinked temporary path hit the existing configuration-mutation test's path-spelling mismatch; the same failure reproduces on the parent. The final suite uses the physical temporary directory, as in prior validation rounds. No product change was made for that environment issue.
+
+TS adapter revision is 6. Two canonical Node 22.23.2 archive builds have SHA256 `8ab3ecd38629b295fabd40d9dee2bd3e167bb5a4a276cda1888ff92158342202`. The published commit was fetched into a fresh checkout and the following four source/archive comparisons were rerun successfully. Node resolves the target paths without executing either analyzed application.
+
+<details>
+<summary>Reproduce the published JavaScript implementation follow-up</summary>
+
+```sh
+#!/usr/bin/env bash
+set -euo pipefail
+jsentries_tmp=$(mktemp -d)
+printf 'Reproduction directory: %s\n' "$jsentries_tmp"
+pin() {
+  git init -q "$jsentries_tmp/$1"
+  git -C "$jsentries_tmp/$1" fetch -q --no-tags --depth=1 "https://github.com/$2.git" "$3"
+  git -C "$jsentries_tmp/$1" checkout -q --detach FETCH_HEAD
+}
+pin archify tt-a1i/archify 06dd7340c44fc2bebafbbb897b86f9f789d303a1
+pin dependency-cruiser sverweij/dependency-cruiser e6517db02e169f3db5c838bb1565ebd0fefeb452
+pin chalk chalk/chalk 72110019e147683f60e13fa0ff5c14a0c27cd9fe
+(cd "$jsentries_tmp/archify/archify/modules/code-analysis" && npm ci --ignore-scripts --no-audit --no-fund)
+unzip -q "$jsentries_tmp/archify/archify.zip" -d "$jsentries_tmp/unpacked"
+node --experimental-import-meta-resolve --input-type=module - "$jsentries_tmp" <<'JS'
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import {pathToFileURL,fileURLToPath} from 'node:url';
+const w=process.argv[2];
+const defaults=JSON.parse(fs.readFileSync(path.join(w,'archify/archify/modules/code-analysis/config/defaults.json'),'utf8'));
+for(const project of ['dependency-cruiser','chalk']) {
+  for(const declarations of [false,true]) {
+    const root=fs.realpathSync(path.join(w,project));
+    const config=project==='dependency-cruiser'
+      ? {include:['src/**/*.mjs','bin/**/*.mjs','test/api.spec.mjs','test/report/mermaid/mermaid.spec.mjs',...(declarations?['types/**/*.d.mts']:[])]}
+      : {exclude:defaults.exclude.filter(x=>!declarations||x!=='**/*.d.ts')};
+    const configFile=path.join(w,project+'-'+declarations+'.json');
+    fs.writeFileSync(configFile,JSON.stringify(config));
+    const name=project+'-'+declarations;
+    for(const [label,cli] of [
+      ['source',path.join(w,'archify/archify/bin/archify.mjs')],
+      ['package',path.join(w,'unpacked/archify/bin/archify.mjs')],
+    ]) {
+      const out=path.join(w,name+'-'+label);
+      const result=spawnSync(process.execPath,[cli,'code-analysis','check',root,'--language','ts','--fail-on','never','--config',configFile,'--out',out,'--json'],{encoding:'utf8',timeout:180000});
+      fs.writeFileSync(out+'.stdout.json',result.stdout);
+      assert.equal(result.status,0,result.stderr||result.stdout);
+    }
+    const source=fs.readFileSync(path.join(w,name+'-source/raw-facts.json'),'utf8');
+    assert.equal(source,fs.readFileSync(path.join(w,name+'-package/raw-facts.json'),'utf8'));
+    const facts=JSON.parse(source);
+    assert.equal(facts.repository.adapterRevision,6);
+    const edges=facts.imports.filter(e=>/\.[cm]?js$/.test(e.from) && (project==='dependency-cruiser'
+      ? e.specifier.startsWith('dependency-cruiser')
+      : ['#ansi-styles','#supports-color'].includes(e.specifier)||e.specifier.endsWith('/index.js')));
+    assert.equal(edges.length,project==='dependency-cruiser'?6:13);
+    for(const edge of edges) {
+      const target=fileURLToPath(import.meta.resolve(edge.specifier,pathToFileURL(path.join(root,edge.from)).href));
+      assert.equal(edge.to,path.relative(root,target).split(path.sep).join('/'));
+    }
+    console.log(project,{declarations,matched:edges.length,packagedFactsMatch:true});
+  }
+}
+JS
+```
+
+Expected: six matches for dependency-cruiser and thirteen for chalk, each with declarations excluded and included; every line reports `packagedFactsMatch: true`.
+
+</details>
+
 ## Remaining gaps, with counterexamples
 
-1. **Declarations can conceal executable entries.** The six real self-imports in dependency-cruiser's API tests are still unresolved in the selected source scope. Its export map has `types` entries before `import`. TypeScript finds declaration files outside the selected set, while Node independently resolves all six imports to captured `.mjs` implementation files. Expanding the selected set to include declarations would answer a type-dependency question; it would not establish the runtime target. This is separate from #1214's relative CommonJS directory-entry fix.
+1. **Declarations can conceal executable entries.** The six real self-imports in dependency-cruiser's API tests are still unresolved in the selected source scope. Its export map has `types` entries before `import`. TypeScript finds declaration files outside the selected set, while Node independently resolves all six imports to captured `.mjs` implementation files. Expanding the selected set to include declarations would answer a type-dependency question; it would not establish the runtime target. The JavaScript cases are addressed by the follow-up above. TypeScript and JSX source-resolution semantics remain outside that fallback. This is separate from #1214's relative CommonJS directory-entry fix.
 2. **Matched null conditions can fall through.** With `"#blocked": {"import": null, "default": "./fallback.cjs"}`, TypeScript 5.9.3 resolves an ESM reference to the fallback. Node rejects it. The mode fix does not repair this resolver behavior. The same class of discrepancy is discussed in [TypeScript #62439](https://github.com/microsoft/TypeScript/issues/62439). A directly null-mapped import is covered by the passing negative control; the nested conditional-null case is retained as a separate failing research case.
 3. **Runtime context remains bounded.** User conditions, custom loaders, generated outputs and execution success are not established by these scans. The analyzer does not execute the analyzed application. Source location, type dependency and actual runtime target need to remain distinguishable in follow-up work.
 
