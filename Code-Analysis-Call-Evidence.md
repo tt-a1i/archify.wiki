@@ -183,3 +183,7 @@ JS
 ## Relative default function follow-up
 
 [Draft #1227](https://github.com/tt-a1i/archify/pull/1227) adds `js-ts-lexical-v2` with direct relative default function declarations and retains v1 saved-question support. Six preselected Redux callsites now point to their source declarations; EventEmitter3 and Archify Labs controls are unchanged. [Source expectations, boundaries and executed reproduction](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Default-Calls). This is a separate coverage extension; the v1 results above retain their original revision and meaning.
+
+## Paired-entry follow-up
+
+[Draft #1229](https://github.com/tt-a1i/archify/pull/1229) adds a fresh before/after question for one required JS/TS entry on top of #1227. [Source answers and executed reproduction](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Change-Questions) distinguish a public export, a behavior fix, formatting and unsupported declaration analysis. Member/callback dispatch remains unresolved; zero supported references is not zero callers. This slice is unmerged and does not include automatic entry selection or JSON inventory.
