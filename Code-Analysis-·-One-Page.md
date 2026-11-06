@@ -42,6 +42,8 @@ Maintainer：[@yijiez666-alt](https://github.com/yijiez666-alt)
 
 [Draft #1229](https://github.com/tt-a1i/archify/pull/1229) isolates fresh before/after investigation for one required JS/TS entry. [Seven source/archive checks](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Change-Questions) cover public exports, a behavior fix, formatting, unchanged inputs and unsupported declaration coverage. It remains an orientation aid with explicit unknowns, not a complete impact analysis.
 
+[Draft #1234](https://github.com/tt-a1i/archify/pull/1234) adds saved Python/Java source-question entry points with [SymPy/SLF4J validation](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Saved-Language-Questions). Calls remain unavailable; file dependencies do not establish Python object identity or Java runtime provider selection.
+
 ## TODO
 按[路线图](https://github.com/tt-a1i/archify/blob/labs/code-analysis/docs/designDoc/code-analysis-roadmap.md)分阶段推进，每个阶段过了门槛再进下一阶段。
 > 如需 claim TODO，请在对应条目末尾 @自己；有关联 Issue 或 PR 时，请附上链接。

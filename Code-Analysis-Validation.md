@@ -100,3 +100,5 @@ JS
 - [Vite configuration merge](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Vite-Config-Merge) follows a changed recursive helper through an unchanged wrapper and configuration caller. Frozen source answers, an 18-case helper matrix, explicit partial capture and source/archive/public replay are recorded; no new product fix was needed.
 
 - [Current review map](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Review-Map) links the open Drafts to their dependencies, evidence and remaining review decisions, with adjacent teammate work kept separate.
+
+- [Saved Python/Java source questions](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Saved-Language-Questions), [Draft #1234](https://github.com/tt-a1i/archify/pull/1234), reuses captured function/import evidence in SymPy and SLF4J while retaining unavailable calls and ambiguous-overload errors. Exact public capture recreation, normal CLI and unpacked-archive checks passed; no runtime selection or reader-effectiveness claim.
