@@ -86,3 +86,5 @@ JS
 </details>
 
 - [Resolver design research](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Resolver-Design) connects the TypeScript, dependency-cruiser, Pyright and JavaParser findings to source-context choices and accuracy checks. The TypeScript 6.0.3 upgrade experiment was not adopted because a valid Node array fallback regressed; both boundaries are reproducible.
+
+- [JS/TS lexical call evidence](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Call-Evidence) is now isolated in [Draft #1225](https://github.com/tt-a1i/archify/pull/1225): four fixed scopes preserve existing facts, selected direct targets agree with source, and dynamic EventEmitter3 dispatch remains unresolved. The page records the explicit call model, compatibility and output-size costs, and an executed public reproduction. Question orientation and paired investigation remain separate local work.
