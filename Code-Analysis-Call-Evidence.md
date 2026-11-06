@@ -187,3 +187,7 @@ JS
 ## Paired-entry follow-up
 
 [Draft #1229](https://github.com/tt-a1i/archify/pull/1229) adds a fresh before/after question for one required JS/TS entry on top of #1227. [Source answers and executed reproduction](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Change-Questions) distinguish a public export, a behavior fix, formatting and unsupported declaration analysis. Member/callback dispatch remains unresolved; zero supported references is not zero callers. This slice is unmerged and does not include automatic entry selection or JSON inventory.
+
+## Parameter-default scope correction
+
+[The current producer follow-up](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Parameter-Defaults) withdraws a compiler-symbol false target for valid JavaScript parameter defaults. Current #1225/#1226 use v1/revision10; #1227/#1229 use v2/revision11. The model contracts remain unchanged. Earlier results on this page retain their recorded source pins; the follow-up lists final revisions, focused/module checks and source/archive/public reproduction.

@@ -262,3 +262,7 @@ printf 'PASS: seven paired cases, two unchanged-fact controls, helper behavior a
 ```
 
 </details>
+
+## Inherited scope correction
+
+[Parameter-default scope verification](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Parameter-Defaults) records the inherited false-target correction and updated #1229 head3dda561d, v2/revision11. All280module tests, seven paired cases and two raw-fact controls pass; source/archive outputs agree. Earlier receipts above remain tied to their recorded head.

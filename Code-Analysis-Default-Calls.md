@@ -164,3 +164,7 @@ DEFAULT_CALL_VALIDATOR
 node "$w/validate.mjs" "$w/analyzer/archify/bin/archify.mjs" candidate
 node "$w/validate.mjs" "$w/unpacked/archify/bin/archify.mjs" archive
 ```
+
+## Inherited scope correction
+
+[Parameter-default scope verification](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Parameter-Defaults) records the inherited false-target correction and updated #1227 head6140a1c8, v2/revision11. The same three project controls and three consumer boundaries pass source/archive validation. Earlier receipts above remain tied to their recorded head.

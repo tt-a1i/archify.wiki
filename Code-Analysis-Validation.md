@@ -94,3 +94,5 @@ JS
 - [Relative Python namespace imports](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Python-Relative-Imports) extends Draft #1216 with ordered cross-portion lookup for relative imports. Independent CPython expectations, three real repository controls and ten source/archive comparisons are recorded, with a self-contained public reproduction.
 
 - [Java static value and type namespaces](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Java-Static-Imports), [Draft #1231](https://github.com/tt-a1i/archify/pull/1231), restores two missing type dependencies in a JDK-verified authored case. Guava and SLF4J preserve all existing records; the page includes an executed public compiler/CLI/archive reproduction and remaining parsing limits.
+
+- [JavaScript parameter-default scopes](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Parameter-Defaults) corrects a false body-local call target in Draft #1225 and propagates it through #1226/#1227/#1229. The authored Node oracle, unchanged real-source controls, final revision/validation table and executed public replay are recorded.
