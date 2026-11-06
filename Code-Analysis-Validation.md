@@ -92,3 +92,5 @@ JS
 - [Relative default function calls](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Default-Calls), [Draft #1227](https://github.com/tt-a1i/archify/pull/1227), adds six source-verified Redux targets while preserving all earlier call records in EventEmitter3 and Archify Labs. It records v1/v2 compatibility and an executed source/archive reproduction.
 
 - [Relative Python namespace imports](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Python-Relative-Imports) extends Draft #1216 with ordered cross-portion lookup for relative imports. Independent CPython expectations, three real repository controls and ten source/archive comparisons are recorded, with a self-contained public reproduction.
+
+- [Java static value and type namespaces](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Java-Static-Imports), [Draft #1231](https://github.com/tt-a1i/archify/pull/1231), restores two missing type dependencies in a JDK-verified authored case. Guava and SLF4J preserve all existing records; the page includes an executed public compiler/CLI/archive reproduction and remaining parsing limits.

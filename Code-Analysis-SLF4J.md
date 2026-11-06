@@ -171,3 +171,7 @@ PY
 </details>
 
 [返回团队验证记录](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Validation)
+
+## Static import namespace follow-up
+
+A separate [compiler-verified static-import case](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Java-Static-Imports) found that a field or method import could hide an unrelated same-name type from the analyzer. Draft #1231 corrects two authored missing targets. The pinned SLF4J and Guava scopes above are preservation controls: all their import/type-reference records remain unchanged, including existing parse-error counts. No occurrence of this trigger was found in the Guava audit.
