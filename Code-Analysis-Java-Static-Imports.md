@@ -46,7 +46,7 @@ The archive was built twice identically: SHA256 `d806b792ca954060d52b2abc1375de8
 
 The script below requires Git, Node 22, npm, Python 3 and JDK 17 or newer. It fetches fixed public sources and installs locked analyzer dependencies only in temporary copies. `JAVA_BIN` can select an existing JDK executable. It checks five compiler-attributed type references, both restored records, real-project preservation controls and source/archive byte parity. It does not build or execute Guava or SLF4J applications.
 
-A fresh public fetch passed this script with Node 22.23.2 and JDK 17.0.21. [Candidate CI](https://github.com/tt-a1i/archify/actions/runs/42183875779) is still running; local checks do not establish a green CI result.
+A fresh public fetch passed this script with Node 22.23.2 and JDK 17.0.21. [Candidate CI](https://github.com/tt-a1i/archify/actions/runs/42183875779) completed with the known README Classic digest failure, matching the exact Labs expected/actual hashes. The initial browser attempt also failed a short-wide Sequence fit check: unchanged relevant renderer/test sources passed on both exact revisions locally on macOS, and the targeted CI browser rerun passed. That initial failure is retained; the latest attempt has no other executed job failure apart from the README regression and its aggregate Node22 result. CI is not green.
 
 <details>
 <summary>Run the pinned compiler, CLI and archive comparison</summary>
