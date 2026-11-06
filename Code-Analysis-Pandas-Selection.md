@@ -20,6 +20,15 @@ The saved question selected the unique `DataFrame.__getitem__` range at lines 40
 
 The 38,240,651-byte raw facts file has SHA256 `c8660cb998c202b1432d8681949e386f91c0a5e7fa17babecfaf9c7bc206a5a5`. Fresh public capture reproduced this hash. A successful question receipt identifies a reading entry point; it does not answer the three semantic questions above.
 
+## Two cycle warnings in the same capture
+
+A later source audit selected only the two file-level warning findings, including the overview's first priority. It checked seven files and ten import sites against captured text: nine were genuinely unguarded module-scope imports, and a nearby `TYPE_CHECKING` control was correctly marked type-only. The other findings and the full 150-file strongly connected component were not independently adjudicated.
+
+- **`COUP-dfc0f62edb50`: real static cycle, unproven execution order.** Its displayed path goes from [`pandas/__init__.py:175`](https://github.com/pandas-dev/pandas/blob/0691c5cf90477d3503834d983f69350f250a6ff7/pandas/__init__.py#L175) to `_normalize.py`, then back through [`import pandas as pd`](https://github.com/pandas-dev/pandas/blob/0691c5cf90477d3503834d983f69350f250a6ff7/pandas/io/json/_normalize.py#L20). Its separate `BooleanDtype` partial-initialization hypothesis follows `core/api → algorithms → dtypes/cast → io/_util → pandas`. These source edges exist. But [`io/_util.py:7`](https://github.com/pandas-dev/pandas/blob/0691c5cf90477d3503834d983f69350f250a6ff7/pandas/io/_util.py#L7) only imports the package object; graph traversal does not establish that a cached package initializer runs again or reads a missing name. Ordinary dotted imports also load parent packages before children. The current [rule](https://github.com/tt-a1i/archify/blob/272f995b9a0a38789c1d7d8c76e73ce62636fe5b/archify/modules/code-analysis/evaluate/rules/coupling/import-cycle.mjs) already calls this a static hypothesis and explicitly leaves load-time behavior unverified. Python's [module-cache documentation](https://docs.python.org/3.13/reference/import.html#the-module-cache) explains why a file-graph path alone is insufficient.
+- **`COUP-4429223b198a`: package self-reference, uncaptured extension child.** [`tslibs/__init__.py:39`](https://github.com/pandas-dev/pandas/blob/0691c5cf90477d3503834d983f69350f250a6ff7/pandas/_libs/tslibs/__init__.py#L39-L41) imports `dtypes` from its own package. The Python adapter records the requested package initializer when no captured `.py` child exists. The actual child is built from [`dtypes.pyx`](https://github.com/pandas-dev/pandas/blob/0691c5cf90477d3503834d983f69350f250a6ff7/pandas/_libs/tslibs/meson.build#L1-L40), outside this Python-source capture. The following direct child import at line 41 remains unresolved. The self-edge therefore records a package-file dependency; it does not locate the imported object's implementation or prove recursive initializer execution.
+
+These are valid static facts with limited runtime-risk specificity, not demonstrated extraction defects. No new severity policy, import simulator or product patch follows from this check. This later audit parsed source and read CPython's import implementation; it did not rerun pandas, and the earlier successful finite runtime cases do not disprove static coupling.
+
 ## Independent finite runtime evidence
 
 A separate isolated environment installed binary wheels for pandas 2.2.3, NumPy 2.1.3, python-dateutil 2.9.0.post0, pytz 2024.2, tzdata 2024.2 and six 1.16.0. All six wheel hashes matched official PyPI metadata. pandas reported the exact pinned Git revision, and five inspected Python source files matched the checkout byte for byte. This does not establish identity of every compiled component.
@@ -325,6 +334,149 @@ assert [x['sharesMemoryBeforeWrite'] for x in r]==[False,True]
 assert all(x['manager']=='BlockManager' and x['originalValueAfterSelectedWrite']==10 and x['selectedValueAfterWrite']==999 for x in r)
 print('Post-reader follow-up: both finite BlockManager/CoW cases matched; separate from frozen 14.')
 PANDAS_POST_READER_CHECK
+```
+
+</details>
+
+### Verify the two cycle examples from the same replay
+
+Set `WORK` to the workspace path printed by the public replay above. Save the helper below as `verify-pandas-cycles.py`, then run `python3.13 -I -B verify-pandas-cycles.py "$WORK"`. It reads existing source, captured JSON and Git metadata; it does not execute pandas or rerun extraction. The command passed against the already completed fresh public replay: two finding identities, seven files and ten source sites, plus the native-child boundary. It does not verify the entire 150-file component. Helper SHA256: `10b15bf0f002ce56418053fde230033aa23607407903d1706b79fc198e8bdf00`.
+
+<details>
+<summary>Executed finite cycle-evidence check</summary>
+
+```python
+#!/usr/bin/env python3
+"""Verify two finite pandas v2.2.3 cycle examples after the public replay.
+
+Usage: python3.13 -I -B verify-pandas-cycles.py WORK
+WORK must contain the replay's pandas/ checkout and capture/ directory.
+Reads source/JSON/Git metadata only; never imports pandas or writes into WORK.
+This is a pinned evidence check, not a general cycle validator.
+"""
+import argparse
+import ast
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+TARGET = '0691c5cf90477d3503834d983f69350f250a6ff7'
+RAW_SHA256 = 'c8660cb998c202b1432d8681949e386f91c0a5e7fa17babecfaf9c7bc206a5a5'
+SNAPSHOT = 'f83d7b542dfce50f723d0d82406812e040e68b0512024f33b492efa9ece6ebb7'
+IDS = ['COUP-dfc0f62edb50', 'COUP-4429223b198a']
+# Displayed paths, binding-order candidate, and one nearby typing control only.
+SITES = [
+    ('pandas/__init__.py', 175, 'pandas/io/json/_normalize.py', False),
+    ('pandas/io/json/_normalize.py', 20, 'pandas/__init__.py', False),
+    ('pandas/io/json/_normalize.py', 21, 'pandas/__init__.py', False),
+    ('pandas/__init__.py', 49, 'pandas/core/api.py', False),
+    ('pandas/core/api.py', 23, 'pandas/core/algorithms.py', False),
+    ('pandas/core/algorithms.py', 36, 'pandas/core/dtypes/cast.py', False),
+    ('pandas/core/dtypes/cast.py', 86, 'pandas/io/_util.py', False),
+    ('pandas/io/_util.py', 7, 'pandas/__init__.py', False),
+    ('pandas/_libs/tslibs/__init__.py', 39, 'pandas/_libs/tslibs/__init__.py', False),
+    ('pandas/core/dtypes/cast.py', 103, 'pandas/__init__.py', True),
+]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('work', type=Path, help='existing public replay WORK directory')
+    work = parser.parse_args().work.resolve()
+    root = work / 'pandas'
+    raw = (work / 'capture/raw-facts.json').read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == RAW_SHA256, 'unexpected raw-facts hash'
+    facts = json.loads(raw)
+    repo = facts['repository']
+    assert repo['baseRevision'] == TARGET and repo['snapshotId'] == SNAPSHOT
+    assert (repo['language'], repo['adapter'], repo['adapterRevision']) == ('py', 'python@3.13.16', 5)
+    env = {**os.environ, 'GIT_OPTIONAL_LOCKS': '0'}
+    def git(*args):
+        return subprocess.run(['git', '-C', str(root), *args], check=True,
+                              capture_output=True, text=True, env=env).stdout.strip()
+    assert git('rev-parse', 'HEAD') == TARGET, 'unexpected pandas checkout'
+    assert not git('status', '--short'), 'pandas checkout must remain clean'
+
+    findings = json.loads((work / 'capture/findings.json').read_text(encoding='utf-8'))
+    selected = [next(d for d in findings['diagnostics'] if d['id'] == ident) for ident in IDS]
+    for finding, count in zip(selected, [150, 1]):
+        assert finding['code'] == 'coupling/import-cycle'
+        assert finding['severity'] == 'warning' and finding['evidence']['kind'] == 'eager'
+        assert len(finding['subject']['files']) == count
+    candidate = selected[0]['evidence']['partialInitCandidate']
+    assert candidate == {
+        'entry': 'pandas/core/api.py', 'module': 'pandas.core.api', 'name': 'BooleanDtype',
+        'boundAt': 29, 'viaLine': 23, 'importer': 'pandas/__init__.py', 'line': 49,
+        'chain': ['pandas/core/api.py', 'pandas/core/algorithms.py',
+                  'pandas/core/dtypes/cast.py', 'pandas/io/_util.py', 'pandas/__init__.py'],
+    }
+    assert selected[0]['evidence']['path'] == ['pandas/__init__.py', 'pandas/io/json/_normalize.py']
+    assert selected[1]['evidence']['path'] == ['pandas/_libs/tslibs/__init__.py']
+
+    captured = {f['path']: f for f in facts['files']}
+    texts, trees, parents = {}, {}, {}
+    rows = []
+    for file, line, target, type_only in SITES:
+        if file not in texts:
+            text = (root / file).read_text(encoding='utf-8')
+            assert text == captured[file]['sourceText'], f'changed captured text: {file}'
+            texts[file] = text
+            tree = trees[file] = ast.parse(text, filename=file)
+            parents[file] = {child: node for node in ast.walk(tree)
+                             for child in ast.iter_child_nodes(node)}
+        nodes = [n for n in ast.walk(trees[file])
+                 if isinstance(n, (ast.Import, ast.ImportFrom)) and n.lineno == line]
+        assert len(nodes) == 1, (file, line)
+        node = nodes[0]
+        chain = []
+        parent = parents[file].get(node)
+        while parent is not None:
+            item = {'kind': type(parent).__name__}
+            if isinstance(parent, ast.If):
+                item['test'] = ast.unparse(parent.test)
+            chain.append(item)
+            parent = parents[file].get(parent)
+        edges = [e for e in facts['imports'] if e['from'] == file and e['line'] == line
+                 and e.get('to') == target and not e.get('implicit')]
+        assert len(edges) == 1, (file, line, target)
+        edge = edges[0]
+        assert edge['resolved'] and bool(edge.get('typeOnly')) == type_only
+        if not type_only:
+            assert chain == [{'kind': 'Module'}], (file, line, chain)
+            assert not edge.get('lazy') and not edge.get('conditional')
+        else:
+            assert any(a.get('test') == 'TYPE_CHECKING' for a in chain)
+        rows.append({'file': file, 'line': line, 'to': target, 'typeOnly': type_only,
+                     'statement': ast.get_source_segment(texts[file], node)})
+
+    assert next(s for s in facts['symbols'] if s['file'] == 'pandas/core/api.py'
+                and s['name'] == 'BooleanDtype')['line'] == 29
+    child = 'pandas/_libs/tslibs/dtypes.pyx'
+    build = 'pandas/_libs/tslibs/meson.build'
+    assert (root / child).is_file() and child not in captured
+    assert not (root / 'pandas/_libs/tslibs/dtypes.py').exists()
+    assert "'dtypes': {'sources': ['dtypes.pyx']}" in (root / build).read_text(encoding='utf-8')
+    assert any(e['from'] == 'pandas/_libs/tslibs/__init__.py' and e['line'] == 41
+               and e['specifier'] == 'pandas._libs.tslibs.dtypes' and not e['resolved']
+               for e in facts['imports'])
+    print(json.dumps({
+        'status': 'ok', 'work': str(work), 'python': sys.version.split()[0],
+        'target': TARGET, 'rawFactsSha256': RAW_SHA256, 'snapshotId': SNAPSHOT,
+        'selectedFindingIds': IDS, 'reportedComponentSizes': [150, 1],
+        'inspectedPythonFiles': len(texts), 'verifiedImportSites': len(rows),
+        'unguardedSites': sum(not r['typeOnly'] for r in rows), 'typingControl': True,
+        'nativeChildExcluded': True, 'sites': rows,
+        'limits': ['Only these two findings and ten sites were checked; the whole 150-file SCC was not adjudicated.',
+                   'Static dependencies and a binding-order hypothesis are not a runtime failure proof.',
+                   'No pandas/fixture runtime, dependency installation, extraction, or product tests were run.'],
+    }, indent=2))
+
+
+if __name__ == '__main__':
+    main()
 ```
 
 </details>
