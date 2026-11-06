@@ -266,3 +266,7 @@ printf 'PASS: seven paired cases, two unchanged-fact controls, helper behavior a
 ## Inherited scope correction
 
 [Parameter-default scope verification](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Parameter-Defaults) records the inherited false-target correction and updated #1229 head `3dda561d`, v2 / revision 11. All 280 module tests, seven paired cases and two raw-fact controls pass; source/archive outputs agree. Earlier receipts above remain tied to their recorded head.
+
+## Vite follow-up
+
+[The Vite configuration study](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Vite-Config-Merge) uses current head `3dda561d` to follow one changed merge helper through unchanged wrappers. Two intentional error fixtures produce explicit partial capture; the helper matrix, independent source reading and fresh public archive comparison retain the distinction between merge values and application behavior.

@@ -9,6 +9,9 @@ Maintainer：[@yijiez666-alt](https://github.com/yijiez666-alt)
 - 为分析结果提供源码依据，便于核查。
 
 当前优先验证分析准确性和覆盖范围，暂不扩展前端展示。  
+
+[Current review map](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Review-Map) links the Draft PRs, dependency order, validation and remaining review decisions. [Vite configuration study](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Vite-Config-Merge) adds a source-backed example of following unchanged wrappers.
+
 文档归类:
  - 设计讨论: https://github.com/tt-a1i/archify/blob/labs/code-analysis/docs/designDoc/code-analysis-product-plan.md  
  - 路线图: https://github.com/tt-a1i/archify/blob/labs/code-analysis/docs/designDoc/code-analysis-roadmap.md
@@ -18,7 +21,7 @@ Maintainer：[@yijiez666-alt](https://github.com/yijiez666-alt)
 | --- | --- |
 | 源码分析 | 支持 JS/TS、Python、Java，每次分析一种语言；读取源码，不执行代码 |
 | 依赖检查 | 生成模块依赖图，检查文件与模块循环、高耦合枢纽（hub），以及绕过入口文件直接引用模块内部文件 |
-| 函数复杂度 | Python、JS/TS 的圈复杂度和嵌套深度 |
+| 函数复杂度 | Python、JS/TS、Java 的圈复杂度和嵌套深度；Java 包含方法与构造器 |
 | 架构边界 | 按配置的分层规则检查跨层引用，需要用户开启 |
 | 稳定 ID 与证据哈希 | 同一问题在多次运行间 ID 不变；代码一变就能察觉 |
 | 基线、对比、重新分析 | 基线按稳定 ID 记录已接受的问题和原因，证据变化后重新提示；对比两次分析结果并说明是否可比及原因；页面上可重新分析，失败时保留上一轮结果 |

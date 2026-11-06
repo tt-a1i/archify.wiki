@@ -96,3 +96,7 @@ JS
 - [Java static value and type namespaces](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Java-Static-Imports), [Draft #1231](https://github.com/tt-a1i/archify/pull/1231), restores two missing type dependencies in a JDK-verified authored case. Guava and SLF4J preserve all existing records; the page includes an executed public compiler/CLI/archive reproduction and remaining parsing limits.
 
 - [JavaScript parameter-default scopes](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Parameter-Defaults) corrects a false body-local call target in Draft #1225 and propagates it through #1226/#1227/#1229. The authored Node oracle, unchanged real-source controls, final revision/validation table and executed public replay are recorded.
+
+- [Vite configuration merge](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Vite-Config-Merge) follows a changed recursive helper through an unchanged wrapper and configuration caller. Frozen source answers, an 18-case helper matrix, explicit partial capture and source/archive/public replay are recorded; no new product fix was needed.
+
+- [Current review map](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Review-Map) links the open Drafts to their dependencies, evidence and remaining review decisions, with adjacent teammate work kept separate.
