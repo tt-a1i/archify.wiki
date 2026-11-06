@@ -102,3 +102,5 @@ JS
 - [Current review map](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Review-Map) links the open Drafts to their dependencies, evidence and remaining review decisions, with adjacent teammate work kept separate.
 
 - [Saved Python/Java source questions](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Saved-Language-Questions), [Draft #1234](https://github.com/tt-a1i/archify/pull/1234), reuses captured function/import evidence in SymPy and SLF4J while retaining unavailable calls and ambiguous-overload errors. Exact public capture recreation, normal CLI and unpacked-archive checks passed; no runtime selection or reader-effectiveness claim.
+
+- [Optional-chain CommonJS guards](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Optional-Chains) updates Draft #1213 and preserves its #1214/#1216 dependents. Eight authored cases separate short-circuited arguments/keys from eager bases/grouped boundaries; two real controls preserve facts and ten scopes match source/archive. Standalone public replay passed. No real-project trigger was found in the bounded inventory scan; current CI retains the known README baseline failure.
