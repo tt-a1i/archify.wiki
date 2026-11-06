@@ -72,3 +72,7 @@ Across local and fresh checkouts, eight raw-facts files are byte-identical. Four
 ## Next investigation
 
 The measured limitation is target coverage: 4/52 selected Python calls and 26/86 selected Java calls are resolved. The next proposal is a separate benchmark of Python imported aliases/callbacks and Java symbol-backed targets, with environment setup failures and unknowns retained. JavaParser and SCIP were researched, not validated as production replacements. No new implementation goal or release is implied by this handoff.
+
+## Final-head CI snapshot
+
+At the 7 November 2026 handoff, [CI run 42263100939](https://github.com/tt-a1i/archify/actions/runs/42263100939) on exact final head `16c23ff47d8328a05cf480e639aa6afabc03938c` has passed the Code Analysis module step, ZIP freshness, Node 18/20/24 compatibility and package smoke on Linux, macOS and Windows. Full regression and browser gates remain in progress. This is not overall CI success or merge readiness. The independently reproduced README baseline failure described above remains relevant to the broader run.
