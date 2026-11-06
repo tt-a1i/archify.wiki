@@ -179,3 +179,7 @@ for(const[name,root,analysis,entry,symbol,total]of cases){
 JS
 
 ```
+
+## Relative default function follow-up
+
+[Draft #1227](https://github.com/tt-a1i/archify/pull/1227) adds `js-ts-lexical-v2` with direct relative default function declarations and retains v1 saved-question support. Six preselected Redux callsites now point to their source declarations; EventEmitter3 and Archify Labs controls are unchanged. [Source expectations, boundaries and executed reproduction](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Default-Calls). This is a separate coverage extension; the v1 results above retain their original revision and meaning.

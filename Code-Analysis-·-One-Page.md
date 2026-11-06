@@ -35,7 +35,7 @@ Maintainer：[@yijiez666-alt](https://github.com/yijiez666-alt)
 
 11 月 5–6 日的固定开源样本已覆盖 JS/TS、Python 和 Java。团队可复核导入目标、公共导出、回调与服务选择，以及整库扫描覆盖。源码位置、复现命令和 Draft PR 见[团队验证记录](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Validation)。
 
-调用事实采集已从本地实验拆成 [Draft #1225](https://github.com/tt-a1i/archify/pull/1225)，基于 #1220，尚未合入 Labs。四个固定源码范围的结果、调用模型边界与复现命令见[调用证据验证](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Call-Evidence)。单入口问答线索已拆成 [Draft #1226](https://github.com/tt-a1i/archify/pull/1226)，支持 JS/TS 实现文件，并在回执中区分未采集与真实零调用；双版本调查仍为后续独立改动。
+调用事实采集已从本地实验拆成 [Draft #1225](https://github.com/tt-a1i/archify/pull/1225)，基于 #1220，尚未合入 Labs。四个固定源码范围的结果、调用模型边界与复现命令见[调用证据验证](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Call-Evidence)。单入口问答线索已拆成 [Draft #1226](https://github.com/tt-a1i/archify/pull/1226)，支持 JS/TS 实现文件，并在回执中区分未采集与真实零调用；双版本调查仍为后续独立改动。 [Draft #1227](https://github.com/tt-a1i/archify/pull/1227) adds direct relative default function targets, with [six Redux source checks and v1/v2 compatibility](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Default-Calls).
 
 ## TODO
 按[路线图](https://github.com/tt-a1i/archify/blob/labs/code-analysis/docs/designDoc/code-analysis-roadmap.md)分阶段推进，每个阶段过了门槛再进下一阶段。
