@@ -84,7 +84,7 @@ Guava v33.4.8 的 JRE 和 Android 发布物各有一个 `guava` 模块，分别�
 | 仅 JRE 源码目录 | 615 | 3/3 指向 JRE 文件，与 JDK 一致 | 7 |
 | 仅 Android 源码目录 | 614 | 3/3 指向 Android 文件，与 JDK 一致 | 7 |
 
-两边跳过的是相同的七个相对路径，诊断都指向 Java Unicode 转义预处理。例如 `Stopwatch` 的微秒字符串和 `Cut` 的无穷符号都触发了这一限制。即使 CLI 返回成功，这些文件的导入和方法仍缺席。复查覆盖时可以直接看 `raw-facts.json` 中的 `parse_errors`。后续已完成这七类文件的逐项验证，并准备了本地修复。[Unicode 转义案例](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Java-Unicode)。[Stopwatch 源码](https://github.com/google/guava/blob/f06690fa3e874f65515e8fd338a74d636e2c792f/guava/src/com/google/common/base/Stopwatch.java#L269-L273) · [Cut 源码](https://github.com/google/guava/blob/f06690fa3e874f65515e8fd338a74d636e2c792f/guava/src/com/google/common/collect/Cut.java#L166-L171) · [Labs 的跳过条件](https://github.com/tt-a1i/archify/blob/bf0a29e7664f52973d06a8e6a608df2db1ecbd39/archify/modules/code-analysis/extract/java/parse.mjs#L26-L35)
+两边跳过的是相同的七个相对路径，诊断都指向 Java Unicode 转义预处理。例如 `Stopwatch` 的微秒字符串和 `Cut` 的无穷符号都触发了这一限制。即使 CLI 返回成功，这些文件的导入和方法仍缺席。复查覆盖时可以直接看 `raw-facts.json` 中的 `parse_errors`。后续已完成这七类文件的逐项验证，并将修复提交为 Draft #1218。[Unicode 转义验证与 PR](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Java-Unicode) · [Stopwatch 源码](https://github.com/google/guava/blob/f06690fa3e874f65515e8fd338a74d636e2c792f/guava/src/com/google/common/base/Stopwatch.java#L269-L273) · [Cut 源码](https://github.com/google/guava/blob/f06690fa3e874f65515e8fd338a74d636e2c792f/guava/src/com/google/common/collect/Cut.java#L166-L171) · [Labs 的跳过条件](https://github.com/tt-a1i/archify/blob/bf0a29e7664f52973d06a8e6a608df2db1ecbd39/archify/modules/code-analysis/extract/java/parse.mjs#L26-L35)
 
 <details>
 <summary>复现 Guava 的三次扫描，逐处与 JDK 源码查询比对</summary>
