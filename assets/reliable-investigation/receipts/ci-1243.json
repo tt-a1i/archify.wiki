@@ -1,0 +1,150 @@
+{
+  "pr": 1243,
+  "run": 42260656265,
+  "head": "92606d7e8d1a55a800c0ee0ea34753630682c0f5",
+  "checkedAt": "2026-11-06T17:34:30.400Z",
+  "status": "completed",
+  "conclusion": "failure",
+  "jobs": [
+    {
+      "id": 128039405351,
+      "name": "scope",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 128039975814,
+      "name": "browser-regression (1)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 128039975865,
+      "name": "webm-decode",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 128039975889,
+      "name": "browser-regression (2)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 128039975902,
+      "name": "full-regression (2)",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 128039975920,
+      "name": "full-regression (1)",
+      "status": "completed",
+      "conclusion": "success",
+      "moduleStep": {
+        "name": "Code Analysis module suite",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      }
+    },
+    {
+      "id": 128039975939,
+      "name": "test (24)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 128039975974,
+      "name": "Windows test portability (Node 24)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 128039975980,
+      "name": "Windows test portability (Node 22)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 128039975986,
+      "name": "website",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 128039976009,
+      "name": "test (18)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 128039976062,
+      "name": "published-update-manifest",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 128039976092,
+      "name": "package smoke (macos-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 128039976112,
+      "name": "zip-freshness",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 128039976113,
+      "name": "test (20)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 128039976204,
+      "name": "package smoke (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 128039976534,
+      "name": "package smoke (windows-latest)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 128044265327,
+      "name": "webm-artifact",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 128044420752,
+      "name": "test (22)",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 128045198697,
+      "name": "deploy-cloudflare",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 128045200403,
+      "name": "deploy-pages",
+      "status": "completed",
+      "conclusion": "skipped"
+    }
+  ],
+  "failureExcerpt": [
+    "2026-11-06T17:22:06.5571021Z # fail 0",
+    "2026-11-06T17:25:40.4234377Z not ok 1165 - README motion proof is compact, looping, and backed by current gallery artifacts",
+    "2026-11-06T17:25:40.4240598Z   expected: 'ca273484a235600f96a74351ac3976cdb6bffb1cfb5d0b86f9ced8c21bd1aa80'",
+    "2026-11-06T17:25:40.4241350Z   actual: '7f68d7303c86988cfbe228202d25fc6da42fb174be47df5f637d57c39fbf5766'",
+    "2026-11-06T17:26:22.0064515Z # fail 1"
+  ]
+}
+

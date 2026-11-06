@@ -1,0 +1,348 @@
+{
+  "status": "passed",
+  "candidate": "92606d7e8d1a55a800c0ee0ea34753630682c0f5",
+  "archiveSha256": "5580acd25f745f34eb4d4f1e8e5f3d2cb0468ff76ba5baeefeb63417378e4ea3",
+  "environment": {
+    "node": "v22.23.2",
+    "python": "Python 3.13.16"
+  },
+  "execution": "fresh GitHub fetches of 12 pinned target roots and analyzer; source CLI and committed ZIP; target applications not run",
+  "scriptHashes": {
+    "evaluation/compare_runs.py": "e9b99633693af44c7057e84f0c82478ce7e28b10b36680a2e5d0e1ce78bf6776",
+    "evaluation/grade_adversarial.py": "42d01616a5fa6b9420ddeae6a1362d51d267401f744e9b197522643b8e96777d",
+    "evaluation/grading.py": "3acbbef3b9afe7d488a4c099a83bd2c1c01f04894714fe0bcbe6f633cee41594",
+    "evaluation/paired_adversarial.py": "e1a66c99f00126c56894320d1853f09f9146ac6ec70080335fcd420424f22087",
+    "evaluation/paired_gate.py": "59312e014c31ed4909ecd71a85620cb6a21d4566f7013e315c5929ba4667ea26",
+    "evaluation/run.py": "ef42b3b2b50a8708ba0336e7204670578f06a79ceb86b4ac9b4b2929d791d8d5",
+    "evaluation/score.py": "361a888aafc0da5c3e96c6cf233971e445610a797a8c4bf18ab8003337b58b80",
+    "replay.py": "3255016190826f97f6257b4f7a5512fa14d932d1ea934ce4e3c09b1ec4b70525"
+  },
+  "sourceAndArchive": {
+    "commands": 27,
+    "rawFactsByteEqual": 12,
+    "savedQuestionsEqual": 10,
+    "pairedQuestionsEqual": 5
+  },
+  "units": {
+    "source": {
+      "function-location": {
+        "correct-target": 8
+      },
+      "python-callsite": {
+        "correct-target": 4,
+        "explicit-unknown": 48
+      },
+      "javascript-boundary-callsite": {
+        "explicit-unknown": 2
+      },
+      "import-site": {
+        "correct-target": 7
+      },
+      "changed-definition": {
+        "correct-target": 8
+      },
+      "java-call-boundary": {
+        "explicit-unknown": 2
+      },
+      "paired-outgoing-import": {
+        "correct-target": 4
+      }
+    },
+    "archive": {
+      "function-location": {
+        "correct-target": 8
+      },
+      "python-callsite": {
+        "correct-target": 4,
+        "explicit-unknown": 48
+      },
+      "javascript-boundary-callsite": {
+        "explicit-unknown": 2
+      },
+      "import-site": {
+        "correct-target": 7
+      },
+      "changed-definition": {
+        "correct-target": 8
+      },
+      "java-call-boundary": {
+        "explicit-unknown": 2
+      },
+      "paired-outgoing-import": {
+        "correct-target": 4
+      }
+    }
+  },
+  "paired": {
+    "source": {
+      "redux": {
+        "exit": 0,
+        "receipt": {
+          "schemaVersion": 1,
+          "status": "ok",
+          "command": "task",
+          "action": "change-question",
+          "stage": "orientation-only",
+          "evidence": "ready",
+          "out": "<REPLAY_WORK>/outputs/source/paired-redux/result.json",
+          "workflow": "docs/FUNCTION-ANALYSIS.md",
+          "snapshots": {
+            "base": "c1a499633b8951bbbc47e955550ac6f05853daf605d886035aabe1e391cdd96a",
+            "head": "a86a6fb9de4c28609472b8416839a1a60d4df9ed1b52febc0e9f55468a7259c4"
+          },
+          "definitionCoverage": {
+            "base": "available",
+            "head": "available"
+          },
+          "reasons": [],
+          "meaning": "Source orientation status; partial means capture/configuration limits, not a finding gate failure."
+        }
+      },
+      "commander": {
+        "exit": 0,
+        "receipt": {
+          "schemaVersion": 1,
+          "status": "ok",
+          "command": "task",
+          "action": "change-question",
+          "stage": "orientation-only",
+          "evidence": "ready",
+          "out": "<REPLAY_WORK>/outputs/source/paired-commander/result.json",
+          "workflow": "docs/FUNCTION-ANALYSIS.md",
+          "snapshots": {
+            "base": "5eda1bca5805f80c241463cfba40f1270f10dd291265cc2fa4041fbb85664b9c",
+            "head": "0d606317f0b8c5fd50bde92287251b19fa4849e5be4e5249acc07391bfd698f9"
+          },
+          "definitionCoverage": {
+            "base": "available",
+            "head": "available"
+          },
+          "reasons": [],
+          "meaning": "Source orientation status; partial means capture/configuration limits, not a finding gate failure."
+        }
+      },
+      "httpx": {
+        "exit": 0,
+        "receipt": {
+          "schemaVersion": 1,
+          "status": "ok",
+          "command": "task",
+          "action": "change-question",
+          "stage": "orientation-only",
+          "evidence": "ready",
+          "out": "<REPLAY_WORK>/outputs/source/paired-httpx/result.json",
+          "workflow": "docs/FUNCTION-ANALYSIS.md",
+          "snapshots": {
+            "base": "67986e54e78ec7aa5f5bdb7ee1f9d2389e14ba2ecf96cb768042c2c8c6d0e7c4",
+            "head": "8c193e4adc9bd5ccc115a6b576fc7c4adb561e2895f0d15cc3404e517b6bee81"
+          },
+          "definitionCoverage": {
+            "base": "available",
+            "head": "available"
+          },
+          "reasons": [],
+          "meaning": "Source orientation status; partial means capture/configuration limits, not a finding gate failure."
+        }
+      },
+      "pluggy": {
+        "exit": 0,
+        "receipt": {
+          "schemaVersion": 1,
+          "status": "ok",
+          "command": "task",
+          "action": "change-question",
+          "stage": "orientation-only",
+          "evidence": "ready",
+          "out": "<REPLAY_WORK>/outputs/source/paired-pluggy/result.json",
+          "workflow": "docs/FUNCTION-ANALYSIS.md",
+          "snapshots": {
+            "base": "71abb750482a480d652c33b984a6fca612623382776e56264f30eb186621e27e",
+            "head": "650dc0017ce099ae3ea40e249761b968b03c1931849f485db4f4a2f55d3ba784"
+          },
+          "definitionCoverage": {
+            "base": "available",
+            "head": "available"
+          },
+          "reasons": [],
+          "meaning": "Source orientation status; partial means capture/configuration limits, not a finding gate failure."
+        }
+      },
+      "slf4j": {
+        "exit": 1,
+        "receipt": {
+          "schemaVersion": 1,
+          "status": "incomplete",
+          "command": "task",
+          "action": "change-question",
+          "stage": "orientation-only",
+          "evidence": "partial",
+          "out": "<REPLAY_WORK>/outputs/source/paired-slf4j/result.json",
+          "workflow": "docs/FUNCTION-ANALYSIS.md",
+          "snapshots": {
+            "base": "a075a55df68608c8c189b33d593322db26ea96d1197a69fbd8a26f46210d0401",
+            "head": "c66f8da2b1ea0a1d0b45cb8ce6c40e5417b6e5270b3703232c776ffa06e3610d"
+          },
+          "definitionCoverage": {
+            "base": "available",
+            "head": "available"
+          },
+          "reasons": [
+            {
+              "code": "source-regions-unavailable",
+              "side": "base",
+              "count": 1,
+              "message": "Some captured source regions failed parsing or freshness checks; other valid regions remain available."
+            },
+            {
+              "code": "source-regions-unavailable",
+              "side": "head",
+              "count": 1,
+              "message": "Some captured source regions failed parsing or freshness checks; other valid regions remain available."
+            }
+          ],
+          "meaning": "Source orientation status; partial means capture/configuration limits, not a finding gate failure."
+        }
+      }
+    },
+    "archive": {
+      "redux": {
+        "exit": 0,
+        "receipt": {
+          "schemaVersion": 1,
+          "status": "ok",
+          "command": "task",
+          "action": "change-question",
+          "stage": "orientation-only",
+          "evidence": "ready",
+          "out": "<REPLAY_WORK>/outputs/archive/paired-redux/result.json",
+          "workflow": "docs/FUNCTION-ANALYSIS.md",
+          "snapshots": {
+            "base": "c1a499633b8951bbbc47e955550ac6f05853daf605d886035aabe1e391cdd96a",
+            "head": "a86a6fb9de4c28609472b8416839a1a60d4df9ed1b52febc0e9f55468a7259c4"
+          },
+          "definitionCoverage": {
+            "base": "available",
+            "head": "available"
+          },
+          "reasons": [],
+          "meaning": "Source orientation status; partial means capture/configuration limits, not a finding gate failure."
+        }
+      },
+      "commander": {
+        "exit": 0,
+        "receipt": {
+          "schemaVersion": 1,
+          "status": "ok",
+          "command": "task",
+          "action": "change-question",
+          "stage": "orientation-only",
+          "evidence": "ready",
+          "out": "<REPLAY_WORK>/outputs/archive/paired-commander/result.json",
+          "workflow": "docs/FUNCTION-ANALYSIS.md",
+          "snapshots": {
+            "base": "5eda1bca5805f80c241463cfba40f1270f10dd291265cc2fa4041fbb85664b9c",
+            "head": "0d606317f0b8c5fd50bde92287251b19fa4849e5be4e5249acc07391bfd698f9"
+          },
+          "definitionCoverage": {
+            "base": "available",
+            "head": "available"
+          },
+          "reasons": [],
+          "meaning": "Source orientation status; partial means capture/configuration limits, not a finding gate failure."
+        }
+      },
+      "httpx": {
+        "exit": 0,
+        "receipt": {
+          "schemaVersion": 1,
+          "status": "ok",
+          "command": "task",
+          "action": "change-question",
+          "stage": "orientation-only",
+          "evidence": "ready",
+          "out": "<REPLAY_WORK>/outputs/archive/paired-httpx/result.json",
+          "workflow": "docs/FUNCTION-ANALYSIS.md",
+          "snapshots": {
+            "base": "67986e54e78ec7aa5f5bdb7ee1f9d2389e14ba2ecf96cb768042c2c8c6d0e7c4",
+            "head": "8c193e4adc9bd5ccc115a6b576fc7c4adb561e2895f0d15cc3404e517b6bee81"
+          },
+          "definitionCoverage": {
+            "base": "available",
+            "head": "available"
+          },
+          "reasons": [],
+          "meaning": "Source orientation status; partial means capture/configuration limits, not a finding gate failure."
+        }
+      },
+      "pluggy": {
+        "exit": 0,
+        "receipt": {
+          "schemaVersion": 1,
+          "status": "ok",
+          "command": "task",
+          "action": "change-question",
+          "stage": "orientation-only",
+          "evidence": "ready",
+          "out": "<REPLAY_WORK>/outputs/archive/paired-pluggy/result.json",
+          "workflow": "docs/FUNCTION-ANALYSIS.md",
+          "snapshots": {
+            "base": "71abb750482a480d652c33b984a6fca612623382776e56264f30eb186621e27e",
+            "head": "650dc0017ce099ae3ea40e249761b968b03c1931849f485db4f4a2f55d3ba784"
+          },
+          "definitionCoverage": {
+            "base": "available",
+            "head": "available"
+          },
+          "reasons": [],
+          "meaning": "Source orientation status; partial means capture/configuration limits, not a finding gate failure."
+        }
+      },
+      "slf4j": {
+        "exit": 1,
+        "receipt": {
+          "schemaVersion": 1,
+          "status": "incomplete",
+          "command": "task",
+          "action": "change-question",
+          "stage": "orientation-only",
+          "evidence": "partial",
+          "out": "<REPLAY_WORK>/outputs/archive/paired-slf4j/result.json",
+          "workflow": "docs/FUNCTION-ANALYSIS.md",
+          "snapshots": {
+            "base": "a075a55df68608c8c189b33d593322db26ea96d1197a69fbd8a26f46210d0401",
+            "head": "c66f8da2b1ea0a1d0b45cb8ce6c40e5417b6e5270b3703232c776ffa06e3610d"
+          },
+          "definitionCoverage": {
+            "base": "available",
+            "head": "available"
+          },
+          "reasons": [
+            {
+              "code": "source-regions-unavailable",
+              "side": "base",
+              "count": 1,
+              "message": "Some captured source regions failed parsing or freshness checks; other valid regions remain available."
+            },
+            {
+              "code": "source-regions-unavailable",
+              "side": "head",
+              "count": 1,
+              "message": "Some captured source regions failed parsing or freshness checks; other valid regions remain available."
+            }
+          ],
+          "meaning": "Source orientation status; partial means capture/configuration limits, not a finding gate failure."
+        }
+      }
+    }
+  },
+  "postflight": {
+    "productTrackedClean": true
+  },
+  "redaction": "Only execution directory and runtime binary prefixes replaced in published receipts; source facts and outcome statuses unchanged",
+  "limits": [
+    "targeted, previously exposed cases; not blind",
+    "selected-hit scoring does not measure all extra outputs",
+    "8 definition units belong to 4 projects; Redux export-only change is not a positive definition unit",
+    "Java calls unavailable in this composition; separate Java Draft not integrated"
+  ]
+}

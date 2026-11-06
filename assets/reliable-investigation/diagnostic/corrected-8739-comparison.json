@@ -1,0 +1,352 @@
+{
+  "source": "<source-run>",
+  "archive": "<archive-run>",
+  "raw_facts": {
+    "check-redux-base": {
+      "source_sha256": "30f8f34712b6c7c3441a1f7fa34c707acd9536e4558515459560c387b515aae9",
+      "archive_sha256": "30f8f34712b6c7c3441a1f7fa34c707acd9536e4558515459560c387b515aae9",
+      "byte_equal": true
+    },
+    "check-redux-head": {
+      "source_sha256": "720131b936e61b62ffe52ee26fc8ccf147ded32283424d0007d45f3f54d02e2a",
+      "archive_sha256": "720131b936e61b62ffe52ee26fc8ccf147ded32283424d0007d45f3f54d02e2a",
+      "byte_equal": true
+    },
+    "check-commander-base": {
+      "source_sha256": "672cdebd064bbf62a5bea423c656b6978b55b450e1e67dd9a7a4c5b305c4c584",
+      "archive_sha256": "672cdebd064bbf62a5bea423c656b6978b55b450e1e67dd9a7a4c5b305c4c584",
+      "byte_equal": true
+    },
+    "check-commander-head": {
+      "source_sha256": "2670c1f51bb0bfce34116fb73d11adfe30e6bd263b5782fb19ab5be2ad20e4e7",
+      "archive_sha256": "2670c1f51bb0bfce34116fb73d11adfe30e6bd263b5782fb19ab5be2ad20e4e7",
+      "byte_equal": true
+    },
+    "check-pluggy-base": {
+      "source_sha256": "33d8651cea3586c644efbea91fd6983513951ed6db201da1323e6f226aa1b956",
+      "archive_sha256": "33d8651cea3586c644efbea91fd6983513951ed6db201da1323e6f226aa1b956",
+      "byte_equal": true
+    },
+    "check-pluggy-head": {
+      "source_sha256": "8ac3e16dd4bce0fcc645af14fe2254cb89d1e873bcaca5eaa8fa16d1f1b58198",
+      "archive_sha256": "8ac3e16dd4bce0fcc645af14fe2254cb89d1e873bcaca5eaa8fa16d1f1b58198",
+      "byte_equal": true
+    },
+    "check-httpx-base": {
+      "source_sha256": "60a3eb7ba5edd8688984197f70bdfe89d89d1b0b3592d020cbb929794c137bc8",
+      "archive_sha256": "60a3eb7ba5edd8688984197f70bdfe89d89d1b0b3592d020cbb929794c137bc8",
+      "byte_equal": true
+    },
+    "check-httpx-head": {
+      "source_sha256": "702d02db9ee8efd10c7242dd7b19e3ad89ffa39550cd17596779236dfcb04dd8",
+      "archive_sha256": "702d02db9ee8efd10c7242dd7b19e3ad89ffa39550cd17596779236dfcb04dd8",
+      "byte_equal": true
+    },
+    "check-slf4j-base": {
+      "source_sha256": "31e9aea3b07241552243b234d5f1a2cf998be68ba5114b176549dd1e23be3be1",
+      "archive_sha256": "31e9aea3b07241552243b234d5f1a2cf998be68ba5114b176549dd1e23be3be1",
+      "byte_equal": true
+    },
+    "check-slf4j-head": {
+      "source_sha256": "3443a3036fbb1f9d79e95ea6541899555d633428c7c14f4b11fe6f8bf0be62a3",
+      "archive_sha256": "3443a3036fbb1f9d79e95ea6541899555d633428c7c14f4b11fe6f8bf0be62a3",
+      "byte_equal": true
+    },
+    "check-guava-head": {
+      "source_sha256": "d4117c2acd78a427c5e9804f93a9271313341fdabac63171b0aab84a6f7b01bc",
+      "archive_sha256": "d4117c2acd78a427c5e9804f93a9271313341fdabac63171b0aab84a6f7b01bc",
+      "byte_equal": true
+    },
+    "check-pandas-head": {
+      "source_sha256": "31b866a26a4bf9f39eed3e8c8949bf03b54a122bbe6e6993e87adb2149fbe379",
+      "archive_sha256": "31b866a26a4bf9f39eed3e8c8949bf03b54a122bbe6e6993e87adb2149fbe379",
+      "byte_equal": true
+    }
+  },
+  "commands": {
+    "check-redux-base": {
+      "equal": true,
+      "exit_source": 0,
+      "exit_archive": 0,
+      "status_source": "ok",
+      "status_archive": "ok"
+    },
+    "check-redux-head": {
+      "equal": true,
+      "exit_source": 0,
+      "exit_archive": 0,
+      "status_source": "ok",
+      "status_archive": "ok"
+    },
+    "check-commander-base": {
+      "equal": true,
+      "exit_source": 0,
+      "exit_archive": 0,
+      "status_source": "ok",
+      "status_archive": "ok"
+    },
+    "check-commander-head": {
+      "equal": true,
+      "exit_source": 0,
+      "exit_archive": 0,
+      "status_source": "ok",
+      "status_archive": "ok"
+    },
+    "check-pluggy-base": {
+      "equal": true,
+      "exit_source": 0,
+      "exit_archive": 0,
+      "status_source": "ok",
+      "status_archive": "ok"
+    },
+    "check-pluggy-head": {
+      "equal": true,
+      "exit_source": 0,
+      "exit_archive": 0,
+      "status_source": "ok",
+      "status_archive": "ok"
+    },
+    "check-httpx-base": {
+      "equal": true,
+      "exit_source": 0,
+      "exit_archive": 0,
+      "status_source": "ok",
+      "status_archive": "ok"
+    },
+    "check-httpx-head": {
+      "equal": true,
+      "exit_source": 0,
+      "exit_archive": 0,
+      "status_source": "ok",
+      "status_archive": "ok"
+    },
+    "check-slf4j-base": {
+      "equal": true,
+      "exit_source": 0,
+      "exit_archive": 0,
+      "status_source": "ok",
+      "status_archive": "ok"
+    },
+    "check-slf4j-head": {
+      "equal": true,
+      "exit_source": 0,
+      "exit_archive": 0,
+      "status_source": "ok",
+      "status_archive": "ok"
+    },
+    "check-guava-head": {
+      "equal": true,
+      "exit_source": 0,
+      "exit_archive": 0,
+      "status_source": "ok",
+      "status_archive": "ok"
+    },
+    "check-pandas-head": {
+      "equal": true,
+      "exit_source": 0,
+      "exit_archive": 0,
+      "status_source": "ok",
+      "status_archive": "ok"
+    },
+    "question-0": {
+      "equal": true,
+      "exit_source": 0,
+      "exit_archive": 0,
+      "status_source": "ok",
+      "status_archive": "ok"
+    },
+    "question-1": {
+      "equal": true,
+      "exit_source": 0,
+      "exit_archive": 0,
+      "status_source": "ok",
+      "status_archive": "ok"
+    },
+    "question-2": {
+      "equal": true,
+      "exit_source": 0,
+      "exit_archive": 0,
+      "status_source": "ok",
+      "status_archive": "ok"
+    },
+    "question-3": {
+      "equal": true,
+      "exit_source": 0,
+      "exit_archive": 0,
+      "status_source": "ok",
+      "status_archive": "ok"
+    },
+    "question-4": {
+      "equal": true,
+      "exit_source": 0,
+      "exit_archive": 0,
+      "status_source": "ok",
+      "status_archive": "ok"
+    },
+    "question-5": {
+      "equal": true,
+      "exit_source": 0,
+      "exit_archive": 0,
+      "status_source": "ok",
+      "status_archive": "ok"
+    },
+    "question-6": {
+      "equal": true,
+      "exit_source": 0,
+      "exit_archive": 0,
+      "status_source": "ok",
+      "status_archive": "ok"
+    },
+    "question-7": {
+      "equal": true,
+      "exit_source": 0,
+      "exit_archive": 0,
+      "status_source": "ok",
+      "status_archive": "ok"
+    },
+    "question-8": {
+      "equal": true,
+      "exit_source": 0,
+      "exit_archive": 0,
+      "status_source": "ok",
+      "status_archive": "ok"
+    },
+    "question-9": {
+      "equal": true,
+      "exit_source": 0,
+      "exit_archive": 0,
+      "status_source": "ok",
+      "status_archive": "ok"
+    },
+    "paired-redux": {
+      "equal": true,
+      "exit_source": 0,
+      "exit_archive": 0,
+      "status_source": "ok",
+      "status_archive": "ok"
+    },
+    "paired-commander": {
+      "equal": true,
+      "exit_source": 0,
+      "exit_archive": 0,
+      "status_source": "ok",
+      "status_archive": "ok"
+    },
+    "paired-httpx": {
+      "equal": true,
+      "exit_source": 2,
+      "exit_archive": 2,
+      "status_source": "error",
+      "status_archive": "error"
+    },
+    "paired-pluggy": {
+      "equal": true,
+      "exit_source": 2,
+      "exit_archive": 2,
+      "status_source": "error",
+      "status_archive": "error"
+    },
+    "paired-slf4j": {
+      "equal": true,
+      "exit_source": 2,
+      "exit_archive": 2,
+      "status_source": "error",
+      "status_archive": "error"
+    }
+  },
+  "questions": {
+    "question-0": {
+      "normalized_equal": true,
+      "present_source": true,
+      "present_archive": true,
+      "matching_unsupported_receipts": false
+    },
+    "question-1": {
+      "normalized_equal": true,
+      "present_source": true,
+      "present_archive": true,
+      "matching_unsupported_receipts": false
+    },
+    "question-2": {
+      "normalized_equal": true,
+      "present_source": true,
+      "present_archive": true,
+      "matching_unsupported_receipts": false
+    },
+    "question-3": {
+      "normalized_equal": true,
+      "present_source": true,
+      "present_archive": true,
+      "matching_unsupported_receipts": false
+    },
+    "question-4": {
+      "normalized_equal": true,
+      "present_source": true,
+      "present_archive": true,
+      "matching_unsupported_receipts": false
+    },
+    "question-5": {
+      "normalized_equal": true,
+      "present_source": true,
+      "present_archive": true,
+      "matching_unsupported_receipts": false
+    },
+    "question-6": {
+      "normalized_equal": true,
+      "present_source": true,
+      "present_archive": true,
+      "matching_unsupported_receipts": false
+    },
+    "question-7": {
+      "normalized_equal": true,
+      "present_source": true,
+      "present_archive": true,
+      "matching_unsupported_receipts": false
+    },
+    "question-8": {
+      "normalized_equal": true,
+      "present_source": true,
+      "present_archive": true,
+      "matching_unsupported_receipts": false
+    },
+    "question-9": {
+      "normalized_equal": true,
+      "present_source": true,
+      "present_archive": true,
+      "matching_unsupported_receipts": false
+    }
+  },
+  "paired": {
+    "paired-redux": {
+      "normalized_equal": true,
+      "present_source": true,
+      "present_archive": true,
+      "matching_unsupported_receipts": false
+    },
+    "paired-commander": {
+      "normalized_equal": true,
+      "present_source": true,
+      "present_archive": true,
+      "matching_unsupported_receipts": false
+    },
+    "paired-httpx": {
+      "normalized_equal": true,
+      "present_source": false,
+      "present_archive": false,
+      "matching_unsupported_receipts": true
+    },
+    "paired-pluggy": {
+      "normalized_equal": true,
+      "present_source": false,
+      "present_archive": false,
+      "matching_unsupported_receipts": true
+    },
+    "paired-slf4j": {
+      "normalized_equal": true,
+      "present_source": false,
+      "present_archive": false,
+      "matching_unsupported_receipts": true
+    }
+  },
+  "normalization": "CLI and per-run output paths in command argv; rawFactsPath and absolute workflow in result JSON; no other result fields"
+}

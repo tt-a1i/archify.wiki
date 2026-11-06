@@ -1,0 +1,301 @@
+[
+  {
+    "pr": 1235,
+    "run": 42259535367,
+    "head": "7fa882747cda2fc150c120b62a039c6d783d1ccf",
+    "checkedAt": "2026-11-06T17:24:08.846Z",
+    "status": "completed",
+    "conclusion": "failure",
+    "jobs": [
+      {
+        "id": 128035519461,
+        "name": "scope",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 128035636538,
+        "name": "zip-freshness",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 128035636557,
+        "name": "webm-decode",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 128035636622,
+        "name": "full-regression (1)",
+        "status": "completed",
+        "conclusion": "success",
+        "moduleStep": {
+          "name": "Code Analysis module suite",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        }
+      },
+      {
+        "id": 128035636644,
+        "name": "browser-regression (2)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 128035636667,
+        "name": "browser-regression (1)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 128035636680,
+        "name": "full-regression (2)",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 128035636703,
+        "name": "test (24)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 128035636753,
+        "name": "test (18)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 128035636813,
+        "name": "published-update-manifest",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 128035637004,
+        "name": "test (20)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 128035637048,
+        "name": "package smoke (windows-latest)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 128035637081,
+        "name": "package smoke (macos-latest)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 128035637118,
+        "name": "package smoke (ubuntu-latest)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 128035637184,
+        "name": "Windows test portability (Node 22)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 128035637207,
+        "name": "website",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 128035637282,
+        "name": "Windows test portability (Node 24)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 128038143947,
+        "name": "test (22)",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 128038246874,
+        "name": "webm-artifact",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 128039416318,
+        "name": "deploy-pages",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 128039416809,
+        "name": "deploy-cloudflare",
+        "status": "completed",
+        "conclusion": "skipped"
+      }
+    ],
+    "failureExcerpt": [
+      "2026-11-06T17:13:18.2193267Z # fail 0",
+      "2026-11-06T17:16:51.9370781Z not ok 1165 - README motion proof is compact, looping, and backed by current gallery artifacts",
+      "2026-11-06T17:16:51.9378795Z   expected: 'ca273484a235600f96a74351ac3976cdb6bffb1cfb5d0b86f9ced8c21bd1aa80'",
+      "2026-11-06T17:16:51.9379658Z   actual: '7f68d7303c86988cfbe228202d25fc6da42fb174be47df5f637d57c39fbf5766'",
+      "2026-11-06T17:17:34.1622857Z # fail 1"
+    ]
+  },
+  {
+    "pr": 1236,
+    "run": 42259552840,
+    "head": "8739a9769e69eb822ad9459eb15baa2884b35209",
+    "checkedAt": "2026-11-06T17:24:08.853Z",
+    "status": "completed",
+    "conclusion": "failure",
+    "jobs": [
+      {
+        "id": 128035582813,
+        "name": "scope",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 128035686782,
+        "name": "browser-regression (2)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 128035686813,
+        "name": "published-update-manifest",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 128035686831,
+        "name": "full-regression (2)",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 128035686887,
+        "name": "test (18)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 128035686925,
+        "name": "browser-regression (1)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 128035686939,
+        "name": "test (24)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 128035686978,
+        "name": "webm-decode",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 128035686998,
+        "name": "zip-freshness",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 128035687003,
+        "name": "Windows test portability (Node 24)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 128035687006,
+        "name": "full-regression (1)",
+        "status": "completed",
+        "conclusion": "success",
+        "moduleStep": {
+          "name": "Code Analysis module suite",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        }
+      },
+      {
+        "id": 128035687014,
+        "name": "website",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 128035687054,
+        "name": "test (20)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 128035687198,
+        "name": "Windows test portability (Node 22)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 128035687250,
+        "name": "package smoke (windows-latest)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 128035687274,
+        "name": "package smoke (macos-latest)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 128035687289,
+        "name": "package smoke (ubuntu-latest)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 128038357740,
+        "name": "webm-artifact",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 128039019254,
+        "name": "test (22)",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 128039887666,
+        "name": "deploy-pages",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 128039888917,
+        "name": "deploy-cloudflare",
+        "status": "completed",
+        "conclusion": "skipped"
+      }
+    ],
+    "failureExcerpt": [
+      "2026-11-06T17:13:25.0001457Z # fail 0",
+      "2026-11-06T17:17:50.8834257Z not ok 1165 - README motion proof is compact, looping, and backed by current gallery artifacts",
+      "2026-11-06T17:17:50.8843425Z   expected: 'ca273484a235600f96a74351ac3976cdb6bffb1cfb5d0b86f9ced8c21bd1aa80'",
+      "2026-11-06T17:17:50.8844407Z   actual: '7f68d7303c86988cfbe228202d25fc6da42fb174be47df5f637d57c39fbf5766'",
+      "2026-11-06T17:18:40.0626221Z # fail 1"
+    ]
+  }
+]
+

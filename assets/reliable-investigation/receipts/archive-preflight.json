@@ -1,0 +1,183 @@
+{
+  "sources": {
+    "<REPLAY_WORK>/sources/pandas-head/pandas/core/frame.py": {
+      "expected": "9b813159606b62af03bfe76a7089da282d2d6091f308cf2f4d90dd0661a01105",
+      "actual": "9b813159606b62af03bfe76a7089da282d2d6091f308cf2f4d90dd0661a01105",
+      "match": true
+    },
+    "<REPLAY_WORK>/sources/pandas-head/pandas/core/indexing.py": {
+      "expected": "4d1adbb41794ac42e2b85882a4056e3f4c88b1faf154bbc16d3f5b3ef9420266",
+      "actual": "4d1adbb41794ac42e2b85882a4056e3f4c88b1faf154bbc16d3f5b3ef9420266",
+      "match": true
+    },
+    "<REPLAY_WORK>/sources/pandas-head/pandas/core/dtypes/common.py": {
+      "expected": "d0a4137e31c2e9f85ca5783af7e68c179e12b9121015e887cd4ff55415721b38",
+      "actual": "d0a4137e31c2e9f85ca5783af7e68c179e12b9121015e887cd4ff55415721b38",
+      "match": true
+    },
+    "<REPLAY_WORK>/sources/pandas-head/pandas/util/_exceptions.py": {
+      "expected": "1fa4f3e97d4fa8f569eb01bfeceb231c4a93bd333d23749e6c5e7e59c4dd64e7",
+      "actual": "1fa4f3e97d4fa8f569eb01bfeceb231c4a93bd333d23749e6c5e7e59c4dd64e7",
+      "match": true
+    },
+    "<REPLAY_WORK>/sources/httpx-head/httpx/_transports/default.py": {
+      "expected": "6c9692828e7570cbb3b38b8d8ed24988210e9ca46396fa8bf1f73f9f3661826b",
+      "actual": "6c9692828e7570cbb3b38b8d8ed24988210e9ca46396fa8bf1f73f9f3661826b",
+      "match": true
+    },
+    "<REPLAY_WORK>/sources/httpx-head/httpx/_client.py": {
+      "expected": "763ae09f3366e533e1b7a60ff162cb309c3c7a71aa57cd48ff5f58da7a272e1a",
+      "actual": "763ae09f3366e533e1b7a60ff162cb309c3c7a71aa57cd48ff5f58da7a272e1a",
+      "match": true
+    },
+    "<REPLAY_WORK>/sources/redux-base/src/index.ts": {
+      "expected": "e519cdb09e56e1e7a7948334f4987959832cce3e39bb8f2041ada7538149e4ad",
+      "actual": "e519cdb09e56e1e7a7948334f4987959832cce3e39bb8f2041ada7538149e4ad",
+      "match": true
+    },
+    "<REPLAY_WORK>/sources/redux-base/src/utils/isPlainObject.ts": {
+      "expected": "16406a47eb701a7512915722e206fc1c97e7c1da94bce2cf27717cba7eb48976",
+      "actual": "16406a47eb701a7512915722e206fc1c97e7c1da94bce2cf27717cba7eb48976",
+      "match": true
+    },
+    "<REPLAY_WORK>/sources/redux-head/src/index.ts": {
+      "expected": "3ddccd7d7c48398ade88d3700966abd07ed8171ec38c665f5f60193bd3cded3a",
+      "actual": "3ddccd7d7c48398ade88d3700966abd07ed8171ec38c665f5f60193bd3cded3a",
+      "match": true
+    },
+    "<REPLAY_WORK>/sources/redux-head/src/utils/isPlainObject.ts": {
+      "expected": "16406a47eb701a7512915722e206fc1c97e7c1da94bce2cf27717cba7eb48976",
+      "actual": "16406a47eb701a7512915722e206fc1c97e7c1da94bce2cf27717cba7eb48976",
+      "match": true
+    },
+    "<REPLAY_WORK>/sources/commander-base/lib/command.js": {
+      "expected": "66e2ddd6c75b450db9f9861bb2d2c86c2319788a2f556fab013aefbc2afead8b",
+      "actual": "66e2ddd6c75b450db9f9861bb2d2c86c2319788a2f556fab013aefbc2afead8b",
+      "match": true
+    },
+    "<REPLAY_WORK>/sources/commander-head/lib/command.js": {
+      "expected": "4a7a41a5d5c9fbd133956e540ef369464d7183ccb6f8a132cc7874e4ab5b217b",
+      "actual": "4a7a41a5d5c9fbd133956e540ef369464d7183ccb6f8a132cc7874e4ab5b217b",
+      "match": true
+    },
+    "<REPLAY_WORK>/sources/slf4j-base/slf4j-api/src/main/java/org/slf4j/LoggerFactory.java": {
+      "expected": "048a4e60d8a81e4a11dc56288a5f1f62b965d2066c1ff86a9ec05a3bbb44d540",
+      "actual": "048a4e60d8a81e4a11dc56288a5f1f62b965d2066c1ff86a9ec05a3bbb44d540",
+      "match": true
+    },
+    "<REPLAY_WORK>/sources/slf4j-head/slf4j-api/src/main/java/org/slf4j/LoggerFactory.java": {
+      "expected": "472b6e31dd6d3010bc6aa61de2b84f78429bfd77514d696b4ac7d65bc41e2dcb",
+      "actual": "472b6e31dd6d3010bc6aa61de2b84f78429bfd77514d696b4ac7d65bc41e2dcb",
+      "match": true
+    },
+    "<REPLAY_WORK>/sources/pluggy-base/src/pluggy/_manager.py": {
+      "expected": "081d801bcbf385529b5d0d82ec7d40e4767d279452f5bfdf8ad1daf07278cca7",
+      "actual": "081d801bcbf385529b5d0d82ec7d40e4767d279452f5bfdf8ad1daf07278cca7",
+      "match": true
+    },
+    "<REPLAY_WORK>/sources/pluggy-head/src/pluggy/_manager.py": {
+      "expected": "50c04db12ef81c0425624b30c78d818016c381c7999afd3308c2f07192f5229c",
+      "actual": "50c04db12ef81c0425624b30c78d818016c381c7999afd3308c2f07192f5229c",
+      "match": true
+    },
+    "<REPLAY_WORK>/sources/httpx-base/httpx/_config.py": {
+      "expected": "35062499fd8c36ea00c642737d3ea44fb6ee2423338cdcbc7a44b2859bebd629",
+      "actual": "35062499fd8c36ea00c642737d3ea44fb6ee2423338cdcbc7a44b2859bebd629",
+      "match": true
+    },
+    "<REPLAY_WORK>/sources/httpx-base/httpx/_transports/default.py": {
+      "expected": "aa729f3a31244eb23f7ac9b3da3360c7915fa9f9d9c75143727abaa8c729781f",
+      "actual": "aa729f3a31244eb23f7ac9b3da3360c7915fa9f9d9c75143727abaa8c729781f",
+      "match": true
+    },
+    "<REPLAY_WORK>/sources/httpx-head/httpx/_config.py": {
+      "expected": "ec55ce10c6ed02984f1bb6158badd6591bfc39e9fff5c1520c3f6e573bd6b795",
+      "actual": "ec55ce10c6ed02984f1bb6158badd6591bfc39e9fff5c1520c3f6e573bd6b795",
+      "match": true
+    },
+    "<REPLAY_WORK>/sources/guava-head/guava/src/com/google/common/base/Stopwatch.java": {
+      "expected": "03f8a78aa3312a21b110195bd0665a1647e475aed5c37a48063f2cca011c61ca",
+      "actual": "03f8a78aa3312a21b110195bd0665a1647e475aed5c37a48063f2cca011c61ca",
+      "match": true
+    }
+  },
+  "commits": {
+    "redux-base": {
+      "root": "<REPLAY_WORK>/sources/redux-base",
+      "expected": "85d7f27a0f017c80798207b5e799899078a90ca0",
+      "actual": "85d7f27a0f017c80798207b5e799899078a90ca0",
+      "clean_tracked": true
+    },
+    "redux-head": {
+      "root": "<REPLAY_WORK>/sources/redux-head",
+      "expected": "c9e06506f88926e252daf5275495eba0c04bf8e3",
+      "actual": "c9e06506f88926e252daf5275495eba0c04bf8e3",
+      "clean_tracked": true
+    },
+    "commander-base": {
+      "root": "<REPLAY_WORK>/sources/commander-base",
+      "expected": "3ae30a291a777ad1f748d86f49903579277f9ea0",
+      "actual": "3ae30a291a777ad1f748d86f49903579277f9ea0",
+      "clean_tracked": true
+    },
+    "commander-head": {
+      "root": "<REPLAY_WORK>/sources/commander-head",
+      "expected": "2c7f687eaea6e7b29b917db8d71a06fe6fbfb53e",
+      "actual": "2c7f687eaea6e7b29b917db8d71a06fe6fbfb53e",
+      "clean_tracked": true
+    },
+    "pluggy-base": {
+      "root": "<REPLAY_WORK>/sources/pluggy-base",
+      "expected": "2e916c21f3e5b60865d3f1f2d6f0932d61c77707",
+      "actual": "2e916c21f3e5b60865d3f1f2d6f0932d61c77707",
+      "clean_tracked": true
+    },
+    "pluggy-head": {
+      "root": "<REPLAY_WORK>/sources/pluggy-head",
+      "expected": "3d5417a4eff449e17e5bb3e1545b63cbf0e0c768",
+      "actual": "3d5417a4eff449e17e5bb3e1545b63cbf0e0c768",
+      "clean_tracked": true
+    },
+    "httpx-base": {
+      "root": "<REPLAY_WORK>/sources/httpx-base",
+      "expected": "eeb5e3c2a3ff2403ec47b5926715ecd61143d92d",
+      "actual": "eeb5e3c2a3ff2403ec47b5926715ecd61143d92d",
+      "clean_tracked": true
+    },
+    "httpx-head": {
+      "root": "<REPLAY_WORK>/sources/httpx-head",
+      "expected": "e9cabc8e1deb6548c5c5e2f453e343d39a2a5321",
+      "actual": "e9cabc8e1deb6548c5c5e2f453e343d39a2a5321",
+      "clean_tracked": true
+    },
+    "slf4j-base": {
+      "root": "<REPLAY_WORK>/sources/slf4j-base",
+      "expected": "aa13da39edd4195c25eecb1263c4bf3f8902a3e4",
+      "actual": "aa13da39edd4195c25eecb1263c4bf3f8902a3e4",
+      "clean_tracked": true
+    },
+    "slf4j-head": {
+      "root": "<REPLAY_WORK>/sources/slf4j-head",
+      "expected": "9783320b6c4411a0b120cad9e32cd9a981b1dac2",
+      "actual": "9783320b6c4411a0b120cad9e32cd9a981b1dac2",
+      "clean_tracked": true
+    },
+    "guava-head": {
+      "root": "<REPLAY_WORK>/sources/guava-head",
+      "expected": "f06690fa3e874f65515e8fd338a74d636e2c792f",
+      "actual": "f06690fa3e874f65515e8fd338a74d636e2c792f",
+      "clean_tracked": true
+    },
+    "pandas-head": {
+      "root": "<REPLAY_WORK>/sources/pandas-head",
+      "expected": "0691c5cf90477d3503834d983f69350f250a6ff7",
+      "actual": "0691c5cf90477d3503834d983f69350f250a6ff7",
+      "clean_tracked": true
+    }
+  },
+  "node": "v22.23.2",
+  "python": "Python 3.13.16",
+  "cli": "<REPLAY_WORK>/product-archive/archify/bin/archify.mjs",
+  "product_revision": "archive; see archive_sha256",
+  "archive_sha256": "5580acd25f745f34eb4d4f1e8e5f3d2cb0468ff76ba5baeefeb63417378e4ea3"
+}

@@ -110,3 +110,8 @@ JS
 - [HTTPX deferred imports](https://github.com/tt-a1i/archify/wiki/Code-Analysis-HTTPX-Lazy-Imports) follows a real change from module-scope dependencies to constructor/helper imports. Ten selected import facts and six source/archive question pairs agree with source; a separate six-process oracle shows why bypassing HTTPX’s SSL constructor still allows httpcore to import certifi. Executed standalone replay included; no requests, benchmark or new product defect.
 
 - [Conditional null package targets](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Conditional-Null) updates Draft #1220 and its existing dependents. A frozen 16-site authored matrix corrects nine prior wrong targets, preserves type-only and array-selection boundaries, and passes a public source/archive replay. Seven fixed real scopes preserve their earlier facts; the final top passes 287 module tests. Current heads, archive identities, evidence reuse and CI outcomes are recorded separately from human review.
+
+
+### Fixed investigation evaluation — 7 November 2026
+
+[Seven projects, five changes, source/ZIP replay and per-unit results](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Reliable-Investigation) now compare Labs, the combined Draft baseline, Python calls and cross-language definition comparisons. These are experimental Draft results with explicit unknowns and partial coverage, not an integrated release.
