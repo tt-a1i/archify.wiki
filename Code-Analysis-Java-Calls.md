@@ -53,3 +53,9 @@ A source target is offered only for a bare invocation inside a top-level ordinar
 The [research comparison](https://github.com/tt-a1i/archify/blob/110b8dec29333b97b2a9071b65df8b629ad8360a/benchmarks/code-analysis-java-calls/RESEARCH.md) separates executed javac evidence from documentation-only research into JavaParser, SCIP and Tree-sitter. No additional compiler/indexer dependency was added.
 
 The standalone change passed 22 affected tests and independent Java/shared checks. One full-run TypeScript temp-path failure reproduced on unchanged base and passed with a canonical temporary directory; it was not fixed by unrelated source edits. An isolated Python+Java source composition passed 325 module tests, but that does not prove the forthcoming paired-change composition or its package. Human review, final combined validation and remote CI status remain distinct from this bounded result.
+
+## Combined validation follow-up
+
+The Java slice is now composed with Python calls and multi-language paired definitions in [Draft #1244](https://github.com/tt-a1i/archify/pull/1244). The [combined evidence report](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Combined-Language-Calls) supersedes the earlier pending-composition note above: 338 module tests and normal source/ZIP replay of seven projects and five changes, with explicit partial coverage and unsupported targets.
+
+Standalone [CI run 42259764551](https://github.com/tt-a1i/archify/actions/runs/42259764551) failed on the README showcase freshness assertion. That same failure reproduced on the unchanged Java base and head, with identical relevant files; module, ZIP freshness and package checks passed. This does not make the complete CI run green. Human review remains pending and neither Draft is merged.
