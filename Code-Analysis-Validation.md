@@ -139,3 +139,9 @@ serde_json 的 `value/from.rs:60 Number::from_f64` 以前停在未知目标，�
 本地完整模块 380/380，解包 Rust/question/change 测试 42/42，三个原始捕获与四个问题完成源码/ZIP 对比。远端 CI 与合并状态另列，未把 Draft 算入 Labs，也未发布或安装。[固定版本、复现方法、工具链成本及未证明范围](Code-Analysis-Rust-Inherent-Functions)。
 
 [#1265 最终 head CI](https://github.com/tt-a1i/archify/actions/runs/42410170694) 已结束并通过；完整回归、浏览器、ZIP、三平台打包及 Windows 检查通过，部署任务跳过。仍是未合并 Draft。独立 rust-analyzer 复核在发布后另行开始，安装成本及工作区配置另记，不将尚未完成的审核算作准确性证据。
+
+### Rust 独立 LSP 位置复核（#1265 后续证据）
+
+独立 rust-analyzer1.89.0 复核的 1,250 个目标观测覆盖 1,230 个实际调用点，定义位置均一致；它包含先前有限样本，不能累加成新的独立样本。预留 Map 两个实际遗漏在两个 feature 配置下也都能由 RA 定位。逐项请求、函数范围、返回位置、依赖锁与复现脚本现已公开，错误的 string/bytes 目标对照能被校验器拒绝。[证据和限制](Code-Analysis-Rust-Inherent-Functions)。这仍不证明完整编译、运行行为或全仓召回率。
+
+[证据 head1788ace7a 的 CI](https://github.com/tt-a1i/archify/actions/runs/42412123205) 已结束并通过，实际模块日志 380/380、零跳过。发布代码和 ZIP 字节未改变，RA 复核属于另行执行的本地验证；未合并、发布或安装。
