@@ -153,3 +153,9 @@ Chi `mux.go:82 rctx.Reset()` 原先停在未知接收者；现在通过真实 SD
 本地模块383/383，解包相关测试40/40；四份原始捕获和六个问题完成源码/ZIP对比，实际历史v2结果仍可读取。冷本地Go缓存的正常CLI运行6.90秒、154952KiB，工具链已预装；不作为一般性能结论。远端CI与实际合并状态另列。[固定来源、复现、范围与成本](Code-Analysis-Go-SDK-Types)。
 
 [#1266 最终 head CI](https://github.com/tt-a1i/archify/actions/runs/42415994037) 已完成并通过，实际模块日志383/383、零跳过。完整回归、浏览器、ZIP/WebM、三平台包和两条Windows检查均通过，部署跳过。完整项目调用目标归属复核仍单列为本地验证；未合并、发布或安装。
+
+### Java 固定参数个数（Draft #1267）
+
+Commons Lang 的 `ExceptionUtils.java:287 StringUtils.defaultString(...)` 原先停在重载歧义，现在能跳到 `StringUtils.java:1553`；SLF4J 的 `MessageFormatter.java:124 arrayFormat(...)` 能跳到两参数声明154。内部 Throwable.getMessage 调用和完整重载适用性仍缺乏证据。最初冻结的五处测试调用仍受继承或静态通配导入限制，全部保留为已知遗漏。
+
+本地模块386/386、零跳过，核心19/19；解包相关测试41/41、零跳过。两份原始捕获及问题完成源码/ZIP一致性核对，旧Java2结果可读。新增292个目标中289个与独立JDK归属一致，另3个仅做源码复核，不能算编译器确认。现有SLF4J迁移文件解析失败仍可见。远端CI正在运行，未合并、发布或安装。[固定版本、复现与边界](Code-Analysis-Java-Fixed-Arity)。
