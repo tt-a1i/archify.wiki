@@ -40,9 +40,9 @@ Go 1.18+ compiler required; only installed 1.27.2 tested locally. Missing Go giv
 | Local module suite | 349 pass / 1 fail / 0 skipped. ts-snapshot.test.mjs:89 installed-configuration assertion fails identically on the fixed parent; cause unresolved. |
 | Source/ZIP CLI | Six commands per distribution, all exit 0. Four raw-facts files byte-identical; saved/paired questions equal after only installation/output/workflow path normalization. |
 | Package | 160 tracked module files match; six Go checks pass from extracted ZIP. Two canonical builds equal, SHA-256 `534a2a17a2f7b813270878a8de47e9914126535fe591bcd441475760a915b85a`. |
-| Remote CI | In progress at publication. Check exact #1256 head; local passes do not establish green CI. |
+| Remote CI | [Run 42383373703](https://github.com/tt-a1i/archify/actions/runs/42383373703), exact head `561957dd2`: Linux/Node 22 module suite **350/350 pass**, including six Go checks. Overall run failed only README Classic artifact drift in full-regression (2) plus its aggregate Node 22 gate; exact expected/actual hashes match parent run 42381100752. All other executed jobs passed. |
 | Merge/release/install | None; maintainer decision remains required. |
 
-Runtime CLI Node 26.12.0; canonical build Node 22.23.3 / bundled zlib. Local macOS only; Windows path normalization is implemented but runtime validation is left to the remote checks. Development fixture/audit corrections and the superseded first candidate ZIP are retained/disclosed in the full report.
+Runtime CLI Node 26.12.0; canonical build Node 22.23.3 / bundled zlib. Local macOS only; Windows path normalization is implemented; remote package-smoke/portability checks passed, but their logs do not establish Go-specific runtime tests. Local macOS TS snapshot assertion failure does not reproduce in Linux/Node22 CI; its cause remains unestablished. Development fixture/audit corrections and the superseded first candidate ZIP are retained/disclosed in the full report.
 
 Next: frozen Rust crate-local explicit/use/use-as paths, then Cargo workspace boundary; report cfg/features, macros and trait dispatch from evidence. After both first rounds, prioritize actual wrong targets, misses and interrupted investigations across all supported languages.
