@@ -46,7 +46,11 @@ Existing rustc/cargo 1.89.0; declared floor remains 1.71+. No new toolchain or d
 
 - **Local:** full six-language module suite 380/380 and Rust 14/14, zero skips; core smoke 19/19 and release identity pass. Runtime commit `1a1f6677e`; later commits only freeze replay/evidence and archive.
 - **Package:** extracted Rust/question/change selection 42/42, zero skips; source/ZIP questions, paired references, exit statuses and v1 reader parity pass.
-- **Remote:** final-head CI pending at initial publication; follow #1265 checks. Local/package results do not establish remote or Windows success.
+- **Remote:** [final-head CI 42410170694](https://github.com/tt-a1i/archify/actions/runs/42410170694) completed **success** at20ce8f32ad9002c408abeb11a6fedec539aba004. Both full-regression and browser shards, WebM, ZIP freshness, maintained Node lanes, three-platform package jobs and both Windows lanes passed. Deployment jobs skipped. Analysis-suite execution counts are reported separately from overall CI.
 - **Integration:** Draft, not Labs/approved/merged/released/installed. Original PRs remain separately owned.
 
 Next: independently grade additional source candidates, investigate generic/type-alias owner paths, and retain Go's 37 known compiler-confirmed method misses alongside the JS/TS/Python/Java source-backed backlog.
+
+## Optional independent audit started after publication
+
+After this Draft evidence was frozen, the optional official rust-analyzer1.89.0 component was installed into the existing stable toolchain (executable35,248,592 bytes; rust-src was already present). Audit-only copies use separately generated Cargo.lock files because the fixed originals contain none; default offline setup initially failed for an uncached automod dependency, so explicit lock generation/fetch was needed. Further LSP definition comparisons are in progress, with check-on-save, build scripts and proc macros disabled. These setup facts are separate from the Draft's earlier no-new-toolchain validation and do not yet establish an accuracy result.

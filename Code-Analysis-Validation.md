@@ -137,3 +137,5 @@ JS
 serde_json 的 `value/from.rs:60 Number::from_f64` 以前停在未知目标，现在可以沿 Number 导入跳到 `number.rs:183`。真实版本中移除 inline 属性的定义调查，两侧各找回 3 处源码确认的引用，位置均有效；函数体没有改变，整体调查仍为 partial、退出码 1。regex 两个模块中的同名 Regex::new 分别指到自己的定义。预留 Map 泛型样本仍有 2 个实际调用点遗漏，不能算作合理未知。
 
 本地完整模块 380/380，解包 Rust/question/change 测试 42/42，三个原始捕获与四个问题完成源码/ZIP 对比。远端 CI 与合并状态另列，未把 Draft 算入 Labs，也未发布或安装。[固定版本、复现方法、工具链成本及未证明范围](Code-Analysis-Rust-Inherent-Functions)。
+
+[#1265 最终 head CI](https://github.com/tt-a1i/archify/actions/runs/42410170694) 已结束并通过；完整回归、浏览器、ZIP、三平台打包及 Windows 检查通过，部署任务跳过。仍是未合并 Draft。独立 rust-analyzer 复核在发布后另行开始，安装成本及工作区配置另记，不将尚未完成的审核算作准确性证据。
