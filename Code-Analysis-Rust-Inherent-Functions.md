@@ -46,7 +46,7 @@ Existing rustc/cargo 1.89.0; declared floor remains 1.71+. No new toolchain or d
 
 - **Local:** full six-language module suite 380/380 and Rust 14/14, zero skips; core smoke 19/19 and release identity pass. Runtime commit `1a1f6677e`; later commits only freeze replay/evidence and archive.
 - **Package:** extracted Rust/question/change selection 42/42, zero skips; source/ZIP questions, paired references, exit statuses and v1 reader parity pass.
-- **Remote:** [final-head CI 42410170694](https://github.com/tt-a1i/archify/actions/runs/42410170694) completed **success** at20ce8f32ad9002c408abeb11a6fedec539aba004. Both full-regression and browser shards, WebM, ZIP freshness, maintained Node lanes, three-platform package jobs and both Windows lanes passed. Deployment jobs skipped. Analysis-suite execution counts are reported separately from overall CI.
+- **Remote:** [final-head CI 42410170694](https://github.com/tt-a1i/archify/actions/runs/42410170694) completed **success** at20ce8f32ad9002c408abeb11a6fedec539aba004. Both full-regression and browser shards, WebM, ZIP freshness, maintained Node lanes, three-platform package jobs and both Windows lanes passed. Deployment jobs skipped. The actual Code Analysis module job reports **380/380 passed, zero skips**.
 - **Integration:** Draft, not Labs/approved/merged/released/installed. Original PRs remain separately owned.
 
 Next: independently grade additional source candidates, investigate generic/type-alias owner paths, and retain Go's 37 known compiler-confirmed method misses alongside the JS/TS/Python/Java source-backed backlog.
