@@ -84,3 +84,7 @@ Shared `archify.zip` edits are generated-artifact overlap, not proof that source
 ## Java fixed-arity follow-up — 8 November 2026
 
 [Draft #1267](https://github.com/tt-a1i/archify/pull/1267), `bbfa46ce6bee206f1bf17267168539902d36ab40`, extends #1266 as the seventh native stack #1262 layer. It preserves every lower head, original contributor commit and PR ownership. [Source-first questions, compiler audit and source/ZIP parity](Code-Analysis-Java-Fixed-Arity). Two supplemental production questions now resolve; five original independently guarded test calls remain known misses. Local/module and extracted-package checks passed; [final-head remote CI](https://github.com/tt-a1i/archify/actions/runs/42418191792) completed successfully (actual module386/386, zero skips). No approval, formal merge, release or installation.
+
+## Independent Python API reexports — 8 November 2026
+
+[Draft #1268](https://github.com/tt-a1i/archify/pull/1268), `b7495c1d73736a81c8e58d9763bfdea3e2d8e579`, targets original #1252 and preserves its team/Python history. It is independent of the seven-layer native stack #1262; no existing head/PR ownership changed. [Source-first Jinja/Flask questions and source/ZIP evidence](Code-Analysis-Python-Reexports). Four known misses now resolve; generated/proxy calls remain unknown. Local Python/paired38/38 and extracted38/38 pass. Complete module345pass/1fail retains the independently reproduced baseline TypeScript failure. Final-head CI is in progress; no approval, merge, release or installation.

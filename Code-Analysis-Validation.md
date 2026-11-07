@@ -161,3 +161,9 @@ Commons Lang 的 `ExceptionUtils.java:287 StringUtils.defaultString(...)` 原先
 本地模块386/386、零跳过，核心19/19；解包相关测试41/41、零跳过。两份原始捕获及问题完成源码/ZIP一致性核对，旧Java2结果可读。新增292个目标中289个与独立JDK归属一致，另3个仅做源码复核，不能算编译器确认。现有SLF4J迁移文件解析失败仍可见。远端最终结果另列；未合并、发布或安装。[固定版本、复现与边界](Code-Analysis-Java-Fixed-Arity)。
 
 [#1267 最终 head CI](https://github.com/tt-a1i/archify/actions/runs/42418191792) 已完成并通过；实际模块日志386/386、零跳过。执行的完整回归、浏览器、ZIP/WebM、三平台打包与Windows检查通过，部署跳过。独立JDK目标归属属于本地验证，Draft仍未合并、发布或安装。
+
+### Python 显式 API 重导出（Draft #1268）
+
+Jinja 的 `tests/test_api.py:100 is_undefined(...)` 原先有调用点但没有目标；现在能沿 `jinja2/__init__.py:32` 跳到 `utils.py:104`。内部 `expr2()` 仍是动态生成的调用对象，不能确定实现。另一个 Jinja 调用和预留的两个 Flask 调用也能定位定义，四个固定问题从0正确/4遗漏变为4正确/0遗漏；两个未知对照保持未知。
+
+本地 Python/成对调查38/38，解包38/38，核心19/19；两个原始捕获与四个问题完成源码/ZIP对比，实际旧v1结果保持原覆盖语义。全模块345通过/1失败，TypeScript配置快照失败已在未修改的#1252基线上重现，不能记为全绿。35个新增目标均有显式源码链核对，其中包含四个固定问题；没有编译器归属或运行时身份保证。远端CI状态另列；未合并、发布或安装。[固定版本、成本、复现和边界](Code-Analysis-Python-Reexports)。
