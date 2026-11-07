@@ -33,3 +33,6 @@ Adjacent teammate work remains separately owned: [#1222](https://github.com/tt-a
 ## Team-wide refresh — 7 November 2026
 
 See the [collaboration overview](Code-Analysis-Collaboration-Overview) for original contributor attribution, A1/A2 packaging updates, #1224 scope deferral, Atlas and source-review work, the #1244 composition and separate green-but-unmerged CI repair #1242.
+
+
+[Draft #1250](https://github.com/tt-a1i/archify/pull/1250) now composes #1222/#1223 onto #1244, preserving original commit ancestry and attribution. See the [team overview](Code-Analysis-Collaboration-Overview) for exact heads, scope and the reproduced baseline test failure. Original PRs remain open; no merge or approval occurred.

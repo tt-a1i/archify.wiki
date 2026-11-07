@@ -2,6 +2,14 @@
 
 Snapshot: 7 November 2026 (Asia/Taipei). This is a contribution inventory and coordination plan, not code-review approval, integration, or release. Refreshed public PR metadata, human comments, changed-file lists, head-specific workflow results, relevant remote refs and Wiki. The search covered 177 open PRs and 61 all-state PR matches for `code-analysis`; it is not a review of every unpublished branch or contributor fork.
 
+## Composition follow-up — 7 November 2026
+
+[Draft #1250](https://github.com/tt-a1i/archify/pull/1250), head `764a53907f8c5209280f100a4901bd457dd982e0`, now combines #1222 and #1223 with #1244 on a separate branch. It targets `codex/code-analysis-investigation-final`; Labs and all original PRs remain unchanged and unmerged. Both contributor heads are retained as ancestors, preserving @outlier27-cell's original source commits and author metadata plus the maintainer packaging commits. This is a multi-parent consolidation PR, not a change to existing native stack membership.
+
+Source combined without conflicts; the ZIP was regenerated for each binary conflict. [Attribution and fixed-revision evidence](https://github.com/tt-a1i/archify/blob/764a53907f8c5209280f100a4901bd457dd982e0/benchmarks/code-analysis-team-composition/README.md): 18 public CLI invocations across before/source/archive, matching source/archive results for all six commands, 18/18 focused tests in each distribution, deterministic ZIP rebuild. Full module suite: **342 pass, 1 fail, 0 skipped**. The installed configuration-package snapshot test fails identically on the #1244 base and candidate; cause remains unresolved. Remote CI and human acceptance are separate. Original contributor disclosure/personal-confirmation gaps are not waived.
+
+The inventory below describes the prior snapshot: #1222/#1223 remain absent from #1244 itself, but are present in #1250. #1224, #1203 and #1242 are not included in #1250.
+
 ## Shared baseline and original contributors
 
 `labs/code-analysis` remains `bf0a29e7664f52973d06a8e6a608df2db1ecbd39`. [#998](https://github.com/tt-a1i/archify/pull/998) is still the Draft integration proposal into dev. The newer investigation capabilities below are not installed in this shared baseline.
