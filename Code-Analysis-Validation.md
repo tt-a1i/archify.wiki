@@ -167,3 +167,5 @@ Commons Lang 的 `ExceptionUtils.java:287 StringUtils.defaultString(...)` 原先
 Jinja 的 `tests/test_api.py:100 is_undefined(...)` 原先有调用点但没有目标；现在能沿 `jinja2/__init__.py:32` 跳到 `utils.py:104`。内部 `expr2()` 仍是动态生成的调用对象，不能确定实现。另一个 Jinja 调用和预留的两个 Flask 调用也能定位定义，四个固定问题从0正确/4遗漏变为4正确/0遗漏；两个未知对照保持未知。
 
 本地 Python/成对调查38/38，解包38/38，核心19/19；两个原始捕获与四个问题完成源码/ZIP对比，实际旧v1结果保持原覆盖语义。全模块345通过/1失败，TypeScript配置快照失败已在未修改的#1252基线上重现，不能记为全绿。35个新增目标均有显式源码链核对，其中包含四个固定问题；没有编译器归属或运行时身份保证。远端CI状态另列；未合并、发布或安装。[固定版本、成本、复现和边界](Code-Analysis-Python-Reexports)。
+
+[#1268 最终 head CI](https://github.com/tt-a1i/archify/actions/runs/42419781139) 已结束，整体失败。实际 Code Analysis 日志346/346、零跳过；失败为完整回归第二分片中的 README classic 素材摘要漂移，未修改的#1252基线同样失败，Node22最终汇总门因此失败。浏览器、ZIP/WebM、网站、三平台包和两条Windows移植性检查通过，部署跳过。这里的远端失败与本地 TypeScript 快照失败分开保留，均未豁免；未合并、发布或安装。

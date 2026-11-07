@@ -48,4 +48,4 @@ Next: record actual final-head CI separately and continue real-source wrong-targ
 
 ## Remote CI
 
-[Run 42419781139](https://github.com/tt-a1i/archify/actions/runs/42419781139) is in progress at the published head. The local baseline TypeScript failure is recorded above; remote results will be reported after terminal completion.
+[Final-head CI 42419781139](https://github.com/tt-a1i/archify/actions/runs/42419781139) completed **failure** at b7495c1d73736a81c8e58d9763bfdea3e2d8e579. Actual Code Analysis logs report346tests/346pass/0fail/0skip. Full-regression(2) fails README motion proof with classic source artifact drift; the same check fails at untouched #1252 (whose head CI42371910923 also failed overall). Node22 final gate consequently fails. Browser, ZIP/WebM, website, three-platform package and both Windows portability checks pass; deployments skip. This does not waive failed CI or the separate local TypeScript snapshot failure. Draft remains unmerged/unreleased/uninstalled.
