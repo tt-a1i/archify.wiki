@@ -1,6 +1,6 @@
 # Rust explicit inherent-function source candidates
 
-[Draft #1265](https://github.com/tt-a1i/archify/pull/1265), head `20ce8f32ad9002c408abeb11a6fedec539aba004`, extends Go Draft #1264 in native stack #1262. Original Rust/Go, #1252 and team commits/authorship/PR ownership are preserved. **Not in Labs**, approved, merged, released or installed. Labs remains `bf0a29e7664f52973d06a8e6a608df2db1ecbd39`.
+[Draft #1265](https://github.com/tt-a1i/archify/pull/1265), original runtime-bearing head `20ce8f32ad9002c408abeb11a6fedec539aba004`, with evidence-only follow-up `1788ace7a692586332bdb7ceabf17ec8eab3d54e`, extends Go Draft #1264 in native stack #1262. Original Rust/Go, #1252 and team commits/authorship/PR ownership are preserved. **Not in Labs**, approved, merged, released or installed. Labs remains `bf0a29e7664f52973d06a8e6a608df2db1ecbd39`.
 
 ## Developer investigation
 
@@ -19,7 +19,7 @@ Regex's string and bytes modules have distinct `Regex::new` functions: `src/rege
 
 Pins: regex `9870c06e6c772daaad7ab612faab29130753e41c`; serde_json `d2fce19685bf0e3d493a9d785665137654c79e6d → 4d4f53c3b7de3259b6a8a15ef4d5f4edb47af32f`. Both projects were exposed in earlier free-function studies. Source answers precede rule design; the map file was reserved before implementation and inspected after the first rule, before extraction. These are not blind repositories. The supplemental pair's initial source list omitted old value/de.rs:54; its direct-source correction is retained explicitly. Paired observations overlap the design corpus and must not be added as independent accuracy evidence.
 
-Additional output contains 1,205 regex / 22 default-serde / 23 arbitrary-serde inherent source candidates without independent whole-project grading. All old correct targets and function inventories remain. Six calls inside an arbitrary_precision nested method are now excluded under default features, with the exact excluded region disclosed. [Pinned answers, commands, source/ZIP scores, correction and preservation records](https://github.com/tt-a1i/archify/tree/20ce8f32ad9002c408abeb11a6fedec539aba004/benchmarks/code-analysis-rust-inherent-functions).
+A later independent rust-analyzer audit checks all 1,205 regex / 22 default-serde / 23 arbitrary-serde emitted source-target observations: 1,250 declaration locations agree, zero different/unavailable, across 1,230 physical sites. It includes earlier finite cases and is not whole-project precision/recall or rustc compilation. All old correct targets and function inventories remain. Six calls inside an arbitrary_precision nested method are now excluded under default features, with the exact excluded region disclosed. [Pinned answers, commands, source/ZIP scores, correction and preservation records](https://github.com/tt-a1i/archify/tree/20ce8f32ad9002c408abeb11a6fedec539aba004/benchmarks/code-analysis-rust-inherent-functions).
 
 ## Language contract
 
@@ -53,4 +53,12 @@ Next: independently grade additional source candidates, investigate generic/type
 
 ## Optional independent audit started after publication
 
-After this Draft evidence was frozen, the optional official rust-analyzer1.89.0 component was installed into the existing stable toolchain (executable35,248,592 bytes; rust-src was already present). Audit-only copies use separately generated Cargo.lock files because the fixed originals contain none; default offline setup initially failed for an uncached automod dependency, so explicit lock generation/fetch was needed. Further LSP definition comparisons are in progress, with check-on-save, build scripts and proc macros disabled. These setup facts are separate from the Draft's earlier no-new-toolchain validation and do not yet establish an accuracy result.
+After this Draft evidence was frozen, the optional official rust-analyzer1.89.0 component was installed into the existing stable toolchain (executable35,248,592 bytes; rust-src was already present). Audit-only copies use separately generated Cargo.lock files because the fixed originals contain none; default offline setup initially failed for an uncached automod dependency, so explicit lock generation/fetch was needed. Further LSP definition comparisons are in progress, with check-on-save, build scripts and proc macros disabled. These setup facts are separate from the Draft's earlier no-new-toolchain acceptance. The independent audit is now complete; results and limits follow below.
+
+## Published independent audit follow-up
+
+[Immutable scripts, audit locks, exact query/target rows, effective settings and costs](https://github.com/tt-a1i/archify/tree/1788ace7a692586332bdb7ceabf17ec8eab3d54e/benchmarks/code-analysis-rust-inherent-functions/audit). Every returned declaration selection lies inside the expected captured function range. The two known generic Map misses are independently located under both profiles (four observations); they remain product misses. A deliberately wrong bytes target for string::Regex::new is rejected by the grader. Neither control is added to product accuracy denominators.
+
+RA prefers CARGO_HOME/bin/cargo, so both proxy entrypoints are guarded; effective checkOnSave/buildScripts/procMacro settings are verified disabled. Metadata is locked/offline, and build/check/test/Cargo rustc requests are blocked, with direct rustc cfg fallback. Offline stdlib metadata lacks cc1.2.0 and retries no-deps; this is recorded, not a full compiler environment claim. Twenty-three crate archives were observed downloading during setup (1,000,993 cached compressed bytes); this reused existing caches and is not a fresh-install cost measurement. Raw replay timings are not comparable to full product analysis.
+
+This follow-up changes no shipped runtime file or ZIP byte. The earlier runtime-head CI remains successful; [evidence-head CI42412123205](https://github.com/tt-a1i/archify/actions/runs/42412123205) is separately in progress. No approval, formal merge, release or live installation.
