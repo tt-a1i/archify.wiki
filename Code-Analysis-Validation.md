@@ -119,3 +119,5 @@ JS
 [Language capability table: Labs, Draft validation and unsupported scope](Code-Analysis-Language-Capabilities).
 
 [Go first source/ZIP investigation](Code-Analysis-Go-Direct-Calls): exact root-module source bindings and known callers in Draft #1256, with build/typing scope, finite score, Chi oracle correction and remote CI kept separate.
+
+- [Rust source paths and direct callers](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Rust-Direct-Calls), Draft #1258, follows changed regex/serde_json definitions and real workspace/use-as paths. Six source/ZIP fact captures match byte-for-byte; both paired profiles remain partial. Local tests, remote CI, package verification and unmerged status are explicitly separate.
