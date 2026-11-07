@@ -129,3 +129,5 @@ JS
 - [Configured captured-alias calls, Draft #1261](Code-Analysis-Captured-Alias-Calls): Redux source-first aliases, retained known barrel miss, eleven independent signature attributions, source/ZIP parity and separate local/CI/integration states. Native JS→TS stack #1262; no Labs merge.
 
 - [Cumulative six-language candidate, Draft #1263](Code-Analysis-Six-Language-Candidate): original Go/Rust/Java/JS/TS/Python histories,17captures/20questions source/ZIP parity,373/373local module passes, explicit archive Git-only test limitation and separate final-head CI/DSH checks. No Labs merge.
+
+- [Concrete Go methods, Draft #1264](Code-Analysis-Go-Concrete-Methods): three fixed direct targets, real Chi changed-method callers, 9,281 independently attributed new targets and 37 retained known misses. Source/ZIP parity and local/CI/merge states remain separate.

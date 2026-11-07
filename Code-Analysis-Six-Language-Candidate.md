@@ -47,3 +47,7 @@ Expected replay layout: `/runs/combined-<language>-source` and `-zip`, plus both
 - **Integration/release:**Draft only. None of these candidate capabilities has newly entered Labs. No approval, formal PR merge, release or live installation.
 
 Next: observe final-head remote checks, then continue bounded real source-known misses and wrong targets across supported languages. Go concrete receiver calls and Rust method/trait boundaries merit separate source-first questions; Redux re-export traversal remains a visible known miss.
+
+## Go method follow-up
+
+Dependent [Draft #1264](https://github.com/tt-a1i/archify/pull/1264) adds concrete Go method evidence above this unchanged cumulative head. Its own package, attribution and final-head checks are [recorded separately](Code-Analysis-Go-Concrete-Methods). The original table above remains evidence for #1263, not a rewritten result for the later model.
