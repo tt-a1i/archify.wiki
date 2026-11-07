@@ -121,3 +121,5 @@ JS
 [Go first source/ZIP investigation](Code-Analysis-Go-Direct-Calls): exact root-module source bindings and known callers in Draft #1256, with build/typing scope, finite score, Chi oracle correction and remote CI kept separate.
 
 - [Rust source paths and direct callers](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Rust-Direct-Calls), Draft #1258, follows changed regex/serde_json definitions and real workspace/use-as paths. Six source/ZIP fact captures match byte-for-byte; both paired profiles remain partial. Local tests, remote CI, package verification and unmerged status are explicitly separate.
+
+- [Java explicit class-qualified static paths](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Java-Qualified-Calls), Draft #1259, follows SLF4J and Commons source targets. Source/ZIP parity, compiler-agreed new targets and remaining compiler-known misses are separate from local tests and final remote CI.
