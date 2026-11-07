@@ -80,4 +80,4 @@ Scoped test-value review adds one concrete-source navigation boundary, one compi
 
 ## Remote CI
 
-[Final-head run42424137953](https://github.com/tt-a1i/archify/actions/runs/42424137953) is in progress. Local module391/391 and extracted46/46 are complete; actual remote results remain separate.
+[Final-head CI42424137953](https://github.com/tt-a1i/archify/actions/runs/42424137953) completed success at3f42ee34b920b15cdd808fc54928e653f883cae1. Actual Code Analysis logs report391tests/391pass/0fail/0skip. Executed full regression, browsers, ZIP/WebM, website, three-platform package and both Windows portability checks passed; deployments skipped. Optional RA definition agreement remains separately executed local evidence. No approval, formal merge, release or installation.
