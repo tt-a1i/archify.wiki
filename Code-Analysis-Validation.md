@@ -169,3 +169,9 @@ Jinja 的 `tests/test_api.py:100 is_undefined(...)` 原先有调用点但没有�
 本地 Python/成对调查38/38，解包38/38，核心19/19；两个原始捕获与四个问题完成源码/ZIP对比，实际旧v1结果保持原覆盖语义。全模块345通过/1失败，TypeScript配置快照失败已在未修改的#1252基线上重现，不能记为全绿。35个新增目标均有显式源码链核对，其中包含四个固定问题；没有编译器归属或运行时身份保证。远端CI状态另列；未合并、发布或安装。[固定版本、成本、复现和边界](Code-Analysis-Python-Reexports)。
 
 [#1268 最终 head CI](https://github.com/tt-a1i/archify/actions/runs/42419781139) 已结束，整体失败。实际 Code Analysis 日志346/346、零跳过；失败为完整回归第二分片中的 README classic 素材摘要漂移，未修改的#1252基线同样失败，Node22最终汇总门因此失败。浏览器、ZIP/WebM、网站、三平台包和两条Windows移植性检查通过，部署跳过。这里的远端失败与本地 TypeScript 快照失败分开保留，均未豁免；未合并、发布或安装。
+
+### 当前六语言组合（Draft #1269）
+
+同一份正常 CLI 和 ZIP 现在既保留 Chi Reset、serde_json Number、Java固定参数个数、JS默认导出、TS别名路径，也能沿 Jinja API重导出找到函数。Jinja动态表达式、Go接口及Rust泛型Map仍保留未知或已知遗漏，未按组合结果豁免。
+
+原始提交作为父历史保留，原PR归属不变。九组固定案例完成26份原始捕获、32份问题和每种分发58次CLI对比；五个预期partial成对调查仍退出1。本地完整模块388/388、零跳过，解包两组非重叠选择52/52及26/26；核心19/19、两次ZIP一致。原有独立编译器/LSP审计只按原版本复用，没有当成新准确率。远端CI状态另列；未合并、发布或安装。[复现、逐语言结果与边界](Code-Analysis-Unified-Investigation)。
