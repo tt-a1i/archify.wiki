@@ -25,7 +25,7 @@ Answers froze at `580b50393` before the eight unchanged CLI runs at `b37f67c49`.
 
 Chi and serde_json were partly source-inspected to establish answers. Their reserved questions are held out from initial implementation tuning, with this exposure disclosed. Go 1.27.2 and rustc/cargo 1.89.0 are present locally; rust-analyzer is not installed in the selected official toolchain. No extra toolchain was installed for this baseline.
 
-Reproduce the current unsupported baseline with `node archify/bin/archify.mjs code-analysis check <fixed-checkout> --language go --fail-on never --json --out <output>`, substituting `rust` for Rust. Expect exit 2, not a successful empty analysis. Development proceeds Go first, then Rust, with wrong targets prioritized before deterministic coverage expansion.
+Reproduce the historical #1255 unsupported baseline with `node archify/bin/archify.mjs code-analysis check <fixed-checkout> --language go --fail-on never --json --out <output>`, substituting `rust` for Rust. Expect exit 2, not a successful empty analysis. Development proceeds Go first, then Rust, with wrong targets prioritized before deterministic coverage expansion.
 
 Local baseline CLI evidence is recorded above. Implementation tests, full source/ZIP acceptance and new head CI remain pending; #1252's remote run is failed overall despite several passing checks. No PR was approved or merged, and no release/live installation occurred.
 

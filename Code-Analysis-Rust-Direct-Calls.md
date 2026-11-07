@@ -1,6 +1,6 @@
 # Rust direct source paths and known callers
 
-Validated in **Draft**, not Labs: [#1258](https://github.com/tt-a1i/archify/pull/1258), runtime `bf147b0f58fad007e7aa464ad7edf90806aa9dfc`, evidence/package head `e48965e49`. [Native stack #1257](https://github.com/tt-a1i/archify/stack/1257): frozen baseline #1255 → Go #1256 → Rust #1258 on top of #1252. Original team authors, commits and PR ownership remain intact. No approval, merge, release or live installation.
+Validated in **Draft**, not Labs: [#1258](https://github.com/tt-a1i/archify/pull/1258), runtime `bf147b0f58fad007e7aa464ad7edf90806aa9dfc`, evidence/package head `9e41b7483`. [Native stack #1257](https://github.com/tt-a1i/archify/stack/1257): frozen baseline #1255 → Go #1256 → Rust #1258 on top of #1252. Original team authors, commits and PR ownership remain intact. No approval, merge, release or live installation.
 
 ## A developer can follow one more source step
 
@@ -17,7 +17,7 @@ Both paired outputs remain **partial / exit 1**, because captured Cargo/crate/fe
 - regex 1.7.0 `f871a8eb1d725a8aaa56e2ceea57c24fce74b5fd` → 1.11.1 `9870c06e6c772daaad7ab612faab29130753e41c`.
 - serde_json 1.0.100 `d2fce19685bf0e3d493a9d785665137654c79e6d` → 1.0.139 `4d4f53c3b7de3259b6a8a15ef4d5f4edb47af32f`.
 
-[Full evidence and commands](https://github.com/tt-a1i/archify/blob/e48965e49/benchmarks/code-analysis-go-rust/RUST.md) · [immutable original manifest](https://github.com/tt-a1i/archify/blob/e48965e49/benchmarks/code-analysis-go-rust/manifest.json) · [executed public CLI replay](https://github.com/tt-a1i/archify/blob/e48965e49/benchmarks/code-analysis-go-rust/run-rust.py) · [source/ZIP parity](https://github.com/tt-a1i/archify/blob/e48965e49/benchmarks/code-analysis-go-rust/evidence/rust/parity.json).
+[Full evidence and commands](https://github.com/tt-a1i/archify/blob/9e41b7483/benchmarks/code-analysis-go-rust/RUST.md) · [immutable original manifest](https://github.com/tt-a1i/archify/blob/9e41b7483/benchmarks/code-analysis-go-rust/manifest.json) · [executed public CLI replay](https://github.com/tt-a1i/archify/blob/9e41b7483/benchmarks/code-analysis-go-rust/run-rust.py) · [source/ZIP parity](https://github.com/tt-a1i/archify/blob/9e41b7483/benchmarks/code-analysis-go-rust/evidence/rust/parity.json).
 
 Place the fixed checkouts in regex, regex-base, serde-json and serde-json-base under one directory. Run python3 benchmarks/code-analysis-go-rust/run-rust.py --cli archify/bin/archify.mjs --samples-root /path/to/samples --out /tmp/rust-source; repeat with the extracted ZIP entrypoint. The script uses offline helper builds, so cache the locked helper dependencies first. It asserts upstream revisions/source hashes and expected exit statuses.
 
@@ -39,8 +39,8 @@ Cargo/rustc 1.71+ declared; only 1.89.0 exercised. Fresh helper dependency-cache
 | --- | --- |
 | Local source | Ten Rust regressions pass; full module suite 359 pass / 1 inherited TS installed-config assertion failure / 0 skipped. Same assertion reproduced on fixed Go parent; cause unestablished. |
 | Normal source / ZIP CLI | Six raw-facts outputs byte-identical; saved question + two paired questions agree after installation/output path normalization. Checks/saved question exit 0; paired questions partial/exit 1. |
-| Package | Two canonical builds equal; all 167 tracked module files match. ZIP SHA-256 d0b45377d07bb09aa38b57ee73eca7147aab701e282a6c7c8845e677781c2760. Ten Rust regressions pass from extracted ZIP. |
-| Remote CI | Final evidence head CI is tracked separately on #1258; local/package results do not imply green CI. |
+| Package | Two canonical builds equal; all 167 tracked module files match. ZIP SHA-256 db5bd7ff103458f386ca1e5de6127abab638124bd3dbffe60066867d02f49a36. Ten Rust regressions pass from extracted ZIP. |
+| Remote CI | Initial CI failed ten Rust tests because they forced offline helper startup with an empty cache. Isolated CARGO_HOME reproduced the failure; normal first-use dependency acquisition makes all ten pass. The rebuilt final package repeats CLI parity. Final head 9e41b7483 CI is tracked separately on #1258; local/package passes do not imply green CI. |
 | Integration | Draft only; not merged into Labs, approved, released or installed live. |
 
 Next: prioritize real wrong targets, missed deterministic references and interrupted investigations across Go, Rust, JS/TS, Python and Java. Preserve explicit semantic unknowns rather than filling them with plausible source paths.
