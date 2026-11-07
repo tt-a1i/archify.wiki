@@ -49,7 +49,7 @@ Chi needs213 prepared SDK dependencies and reads33 exports totaling57067902bytes
 
 - **Local:** runtime61b28dc07: module383/383, focused Go12/12, core19/19, release identity pass; zero skips where applicable. 32/64-bit and invalid/disabled SDK scope tests protect profile boundaries.
 - **Package:** Go/question/change40/40, zero skips; source/ZIP, SDK-disabled questions and historical-v2 parity pass.
-- **Remote:** final-head CI pending at initial publication; follow #1266 checks. Local/package results do not establish remote or Windows success. Optional full-graph attribution is a separate local audit.
+- **Remote:** [final-head CI42415994037](https://github.com/tt-a1i/archify/actions/runs/42415994037) completed **success** atf8470917f7f80e279555025bee25af81f544c8f1. The actual module log reports **383/383 passed, zero skips**. Both complete regression/browser shards, maintained Node lanes, ZIP/WebM, all three platform packages and both Windows lanes passed; deployments skipped. Optional full-graph attribution is a separate local audit.
 - **Integration:** Draft only. No approval, formal merge, release or live installation.
 
 Next: source-backed third-party/build gaps and investigation interruptions, Rust generic/trait boundaries, and the JS/TS/Python/Java backlog. Resolving these37 recorded Go misses does not complete the persistent six-language objective.
