@@ -59,7 +59,7 @@ The product remains standard-library-only Go 1.18+, with no new dependency or la
 ## Separate validation states
 
 - **Local:** full module suite 376/376, zero skips, at `3429fef63`; later product edits clarify limitations. Final packaged Go/question/paired selection 37/37. Original Go source/ZIP regressions retain nine prior positives and seven GenMan references per side. The formerly scoped gRPC method unknown is now a source-known positive under v2.
-- **Remote:** [final-head CI](https://github.com/tt-a1i/archify/actions/runs/42405627168) is in progress at publication. The passing parent #1263 run does not validate this head.
+- **Remote:** [final-head CI](https://github.com/tt-a1i/archify/actions/runs/42405627168) completed **success** at `3b2bdd1aec833f85c51aaf8c2d8c711fb7083c32`. The actual analysis log reports **376/376 passed, zero skips**. Both regression shards, browser/WebM, ZIP, three-platform packages and Windows jobs passed; deployment jobs were skipped. This validates this Draft head, not Labs integration or runtime execution.
 - **Integration:** Draft only, not Labs, approved, merged, released or installed. No local Windows execution claim.
 
 Next: investigate the 37 concrete source-known misses and deepen Rust source semantics. Keep interface dispatch and incomplete build evidence separate from definite method bodies.
