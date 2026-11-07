@@ -75,3 +75,7 @@ python3.13 replay.py --revision paired --work /path/to/new-replay
 ```
 
 Inspect the preflight, command records, unit grades, paired contract and source/ZIP comparison in the work directory. A partial directory is not a successful run. The bundle's `README.md` describes the contract and oracle provenance. The recorded run completed on macOS with Node 22.23.2 / Python 3.13.16. See `receipts/public-replay-92606.json`, `receipts/unit-results.json`, `receipts/baseline-unit-results.json` and `receipts/source-vs-archive.json` in the bundle. Personal execution paths are replaced by placeholders; source facts and outcome statuses are unchanged.
+
+## Python explicit-import follow-up (2026-11-07)
+
+[Draft #1252](https://github.com/tt-a1i/archify/pull/1252) builds on fixed #1250 without rewriting the retained team contributions. A source-first Click/Jinja sample recovered three missed function-local explicit-import targets: selected correct targets increased from 2 to 5, with 0 wrong targets, 0 omitted calls and 5 expected unknowns in both candidate source and extracted ZIP. [The separate validation record](Code-Analysis-Python-Explicit-Imports) contains fixed commits, per-unit evidence, repeatable commands, the rejected initial package, and the retained baseline TypeScript test failure. This follow-up does not replace the historical matrix above or establish general call accuracy.
