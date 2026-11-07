@@ -131,3 +131,9 @@ JS
 - [Cumulative six-language candidate, Draft #1263](Code-Analysis-Six-Language-Candidate): original Go/Rust/Java/JS/TS/Python histories,17captures/20questions source/ZIP parity,373/373local module passes, explicit archive Git-only test limitation and separate final-head CI/DSH checks. No Labs merge.
 
 - [Concrete Go methods, Draft #1264](Code-Analysis-Go-Concrete-Methods): three fixed direct targets, real Chi changed-method callers, 9,281 independently attributed new targets and 37 retained known misses. Source/ZIP parity and local/CI/merge states remain separate.
+
+### Rust 显式固有函数路径（Draft #1265）
+
+serde_json 的 `value/from.rs:60 Number::from_f64` 以前停在未知目标，现在可以沿 Number 导入跳到 `number.rs:183`。真实版本中移除 inline 属性的定义调查，两侧各找回 3 处源码确认的引用，位置均有效；函数体没有改变，整体调查仍为 partial、退出码 1。regex 两个模块中的同名 Regex::new 分别指到自己的定义。预留 Map 泛型样本仍有 2 个实际调用点遗漏，不能算作合理未知。
+
+本地完整模块 380/380，解包 Rust/question/change 测试 42/42，三个原始捕获与四个问题完成源码/ZIP 对比。远端 CI 与合并状态另列，未把 Draft 算入 Labs，也未发布或安装。[固定版本、复现方法、工具链成本及未证明范围](Code-Analysis-Rust-Inherent-Functions)。

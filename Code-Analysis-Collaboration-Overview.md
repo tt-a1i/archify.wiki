@@ -72,3 +72,7 @@ Shared `archify.zip` edits are generated-artifact overlap, not proof that source
 ## Cumulative six-language Draft follow-up
 
 [Draft #1263](https://github.com/tt-a1i/archify/pull/1263), head68f54478ae16d824e43198ac94d6e05746510edf, composes the original Go/Rust#1255/#1256/#1258, Java#1259, JS#1260, TS#1261 and Python#1252/team histories, plus existing#1242CIbaseline repair. Actual native stack#1262 contains#1260→#1261→#1263; Go/Rust stack#1257 and independent Java PR are unchanged. Original commits/authors/PR ownership remain; reconcile combined/original overlap before eventual integration. [Source/ZIP evidence and limits](Code-Analysis-Six-Language-Candidate). No approval, formal merge, release or installation; remote final-head checks are recorded separately.
+
+## Rust inherent-function Draft follow-up
+
+[Draft #1265](https://github.com/tt-a1i/archify/pull/1265), head20ce8f32ad9002c408abeb11a6fedec539aba004, adds explicit monomorphic inherent source candidates above #1264. Actual native stack #1262 now has five layers: #1260 → #1261 → #1263 → #1264 → #1265. Original Go/Rust stack #1257 and the independent Java PR remain unchanged; all original histories and ownership remain. [Finite source answers, known misses, source/ZIP parity and separate validation states](Code-Analysis-Rust-Inherent-Functions). No formal merge, approval, release or live installation.
