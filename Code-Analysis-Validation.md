@@ -117,3 +117,5 @@ JS
 [Seven projects, five changes, source/ZIP replay and per-unit results](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Reliable-Investigation) now compare Labs, the combined Draft baseline, Python calls and cross-language definition comparisons. These are experimental Draft results with explicit unknowns and partial coverage, not an integrated release.
 
 [Language capability table: Labs, Draft validation and unsupported scope](Code-Analysis-Language-Capabilities).
+
+[Go first source/ZIP investigation](Code-Analysis-Go-Direct-Calls): exact root-module source bindings and known callers in Draft #1256, with build/typing scope, finite score, Chi oracle correction and remote CI kept separate.
