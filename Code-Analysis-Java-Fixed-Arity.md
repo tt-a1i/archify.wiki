@@ -64,4 +64,4 @@ Next: investigate inherited/static-wildcard source questions without guessing va
 
 ## Remote CI
 
-[Head-specific run 42418191792](https://github.com/tt-a1i/archify/actions/runs/42418191792) is in progress. Local and extracted-package results above are complete; remote results will be recorded after terminal completion.
+[Final-head CI 42418191792](https://github.com/tt-a1i/archify/actions/runs/42418191792) completed successfully at bbfa46ce6bee206f1bf17267168539902d36ab40. Actual Code Analysis logs: 386 tests, 386 passes, 0 failures, 0 skips. Executed regression/browser/ZIP/WebM/package/Windows checks passed; deployment jobs skipped. Optional compiler attribution remains separate local evidence. Draft remains unmerged, unreleased and uninstalled.

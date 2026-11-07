@@ -159,3 +159,5 @@ Chi `mux.go:82 rctx.Reset()` 原先停在未知接收者；现在通过真实 SD
 Commons Lang 的 `ExceptionUtils.java:287 StringUtils.defaultString(...)` 原先停在重载歧义，现在能跳到 `StringUtils.java:1553`；SLF4J 的 `MessageFormatter.java:124 arrayFormat(...)` 能跳到两参数声明154。内部 Throwable.getMessage 调用和完整重载适用性仍缺乏证据。最初冻结的五处测试调用仍受继承或静态通配导入限制，全部保留为已知遗漏。
 
 本地模块386/386、零跳过，核心19/19；解包相关测试41/41、零跳过。两份原始捕获及问题完成源码/ZIP一致性核对，旧Java2结果可读。新增292个目标中289个与独立JDK归属一致，另3个仅做源码复核，不能算编译器确认。现有SLF4J迁移文件解析失败仍可见。远端CI正在运行，未合并、发布或安装。[固定版本、复现与边界](Code-Analysis-Java-Fixed-Arity)。
+
+[#1267 最终 head CI](https://github.com/tt-a1i/archify/actions/runs/42418191792) 已完成并通过；实际模块日志386/386、零跳过。执行的完整回归、浏览器、ZIP/WebM、三平台打包与Windows检查通过，部署跳过。独立JDK目标归属属于本地验证，Draft仍未合并、发布或安装。
