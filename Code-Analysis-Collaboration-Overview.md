@@ -76,3 +76,7 @@ Shared `archify.zip` edits are generated-artifact overlap, not proof that source
 ## Rust inherent-function Draft follow-up
 
 [Draft #1265](https://github.com/tt-a1i/archify/pull/1265), head20ce8f32ad9002c408abeb11a6fedec539aba004, adds explicit monomorphic inherent source candidates above #1264. Actual native stack #1262 now has five layers: #1260 → #1261 → #1263 → #1264 → #1265. Original Go/Rust stack #1257 and the independent Java PR remain unchanged; all original histories and ownership remain. [Finite source answers, known misses, source/ZIP parity and separate validation states](Code-Analysis-Rust-Inherent-Functions). No formal merge, approval, release or live installation.
+
+## Go SDK typing Draft follow-up
+
+[Draft #1266](https://github.com/tt-a1i/archify/pull/1266), f8470917f7f80e279555025bee25af81f544c8f1, extends #1265 without rewriting lower heads. Actual native stack #1262 now has six layers: #1260 → #1261 → #1263 → #1264 → #1265 → #1266. All original contributor commits, original Go/Rust stack #1257 and independent Java ownership remain. [Normal CLI, source/ZIP and compiler evidence](Code-Analysis-Go-SDK-Types). The37 known misses remain historical facts about #1264; only this new Draft resolves their recorded cohort. No formal merge/approval/release/installation.
