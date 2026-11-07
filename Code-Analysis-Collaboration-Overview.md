@@ -96,3 +96,7 @@ Shared `archify.zip` edits are generated-artifact overlap, not proof that source
 ## Rust concrete-instantiation follow-up — 8 November 2026
 
 [Draft #1270](https://github.com/tt-a1i/archify/pull/1270), `3f42ee34b920b15cdd808fc54928e653f883cae1`, is the ninth native stack #1262 layer above #1269. All lower heads, original author metadata and PR ownership remain unchanged. [Five frozen physical cases, independent LSP results and package parity](Code-Analysis-Rust-Concrete-Instantiations). The earlier #1265 Map misses remain historical; this new model now reaches their concrete impl source. Local module391/391 and extracted46/46 pass. [Final-head CI42424137953](https://github.com/tt-a1i/archify/actions/runs/42424137953) completed success (actual module391/391, zero skips); no approval, formal merge, release or installation.
+
+## Explicit ESM forwarding follow-up — 8 November2026
+
+[Draft #1271](https://github.com/tt-a1i/archify/pull/1271), `28d5fe4674deb1cdbcac6638a29225717a564b2b`, is the tenth native stack #1262 layer above #1270. All nine lower heads and PR ownership remain unchanged. [Frozen Redux questions, implementation-body audit, real source change and ZIP evidence](Code-Analysis-ESM-Forwarding). Local module397/397, extracted62/62, zero skips; final-head CI42427586703 is in progress. Real source orientation gains API-barrel navigation and selected known callers; returned-function flow remains missing. No approval, merge, release or installation.

@@ -187,3 +187,7 @@ serde_json 的 `value/index.rs:98 Map::new()` 以前有调用点但没有目标�
 本地模块391/391、零跳过；解包46/46，核心19/19；源码/ZIP捕获与问题、实际旧v1/v2问题保持一致，三个partial版本对比仍退出1。远端CI另列，其他五语言的真实复跑仍按#1269版本引用；未合并、发布或安装。[固定版本、复现、工具成本与边界](Code-Analysis-Rust-Concrete-Instantiations)。
 
 [#1270 最终 head CI](https://github.com/tt-a1i/archify/actions/runs/42424137953) 已完成并通过，实际模块日志391/391、零跳过。执行的完整回归、浏览器、ZIP/WebM、网站、三平台打包及两条Windows移植性检查通过，部署跳过。RA定义位置核对仍单列为本地审计，未计为远端编译或运行时验证；未合并、发布或安装。
+
+## JS/TS explicit ESM forwarding — Draft #1271
+
+[Fixed Redux questions, full independent audit, real source pair, source/ZIP parity and limits](Code-Analysis-ESM-Forwarding). Candidate28d5fe467: local397/397, extracted62/62, zero skips; four selected source calls correct,205new body targets compiler-agreed (overlapping denominators). Two raw/four orientation payloads agree; six CLI commands per distribution exit0. [Final-head CI42427586703](https://github.com/tt-a1i/archify/actions/runs/42427586703) is in progress. Source targets/ready orientation are not compilation, runtime execution or complete impact. Not in Labs/merged/released/installed.
