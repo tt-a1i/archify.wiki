@@ -115,3 +115,5 @@ JS
 ### Fixed investigation evaluation — 7 November 2026
 
 [Seven projects, five changes, source/ZIP replay and per-unit results](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Reliable-Investigation) now compare Labs, the combined Draft baseline, Python calls and cross-language definition comparisons. These are experimental Draft results with explicit unknowns and partial coverage, not an integrated release.
+
+[Language capability table: Labs, Draft validation and unsupported scope](Code-Analysis-Language-Capabilities).
