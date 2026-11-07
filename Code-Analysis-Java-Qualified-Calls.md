@@ -21,14 +21,14 @@ Three frozen source targets: parent0correct/3missed → candidate3correct/0wrong
 
 ## Wider evidence and gaps kept visible
 
-Supplemental post-design javac attribution succeeds for all45SLF4J main sources and246Commons main sources, zero compiler errors. All112 newly emitted main-source qualified targets agree (7+105), zero disagree. Three additional SLF4J test-source targets were source-reviewed outside that compiler graph; they are not compiler-agreed results.
+Supplemental post-design javac attribution succeeds for all 45 SLF4J main sources and 246 Commons main sources, zero compiler errors. All 112 newly emitted main-source qualified targets agree (7+105), zero disagree. Three additional SLF4J test-source targets were source-reviewed outside that compiler graph; they are not compiler-agreed results.
 
 | Compiler-known project-static-call sites | Parent correct/missed | Candidate correct/missed | Wrong / omitted |
 | --- | ---: | ---: | ---: |
-| SLF4J main,115sites |45/70|52/63|0/0|
-| Commons main,2442sites |558/1884|663/1779|0/0|
+| SLF4J main, 115 sites |45/70|52/63|0/0|
+| Commons main, 2,442 sites |558/1884|663/1779|0/0|
 
-Compiler-known unresolved targets count as misses, not successful unknowns. This denominator excludes instance/virtual/external/runtime calls. It is additional attribution evidence, not an original pre-development oracle. All1492/8397 call ranges, all52/558 previously bound records, functions and imports remain unchanged across the captures.
+Compiler-known unresolved targets count as misses, not successful unknowns. This denominator excludes instance/virtual/external/runtime calls. It is additional attribution evidence, not an original pre-development oracle. All 1,492 / 8,397 call ranges, all 52 / 558 previously bound records, functions and imports remain unchanged across the captures.
 
 ## Supported boundary
 
@@ -42,10 +42,10 @@ Independent javac controls establish that a same-named variable can invoke anoth
 
 | Layer | Evidence |
 | --- | --- |
-| Local |347pass/1inherited TS installed-configuration assertion/0skip; exact parent reproduces same assertion. Targeted Java/question/change checks pass.|
-| Normal source / ZIP |Two raw-facts files byte-identical; four saved questions equal after installation/output/workflow path normalization. Authored paired regression finds foreign callers of a changed definition; not a new real-version-pair study.|
-| Package |Two canonical builds equal;157tracked module files match. Ten old/new Java checks pass from extracted ZIP. ZIP SHA256 6c58592ae3c4f9d913c966f3af52eaa1ed338ebf6cf1a0b2222f7800a6275735.|
-| Remote CI |Final-head run tracked separately on #1259; pending, not inferred from local/package passes.|
-| Integration |Draft only; not approved/merged/released/installed.|
+| Local | 347 pass / 1 inherited TS installed-configuration assertion / 0 skipped; exact parent reproduces same assertion. Targeted Java/question/change checks pass.|
+| Normal source / ZIP | Two raw-facts files byte-identical; four saved questions equal after installation/output/workflow path normalization. Authored paired regression finds foreign callers of a changed definition; not a new real-version-pair study.|
+| Package | Two canonical builds equal;157 tracked module files match. Ten old/new Java checks pass from extracted ZIP. ZIP SHA256 6c58592ae3c4f9d913c966f3af52eaa1ed338ebf6cf1a0b2222f7800a6275735.|
+| Remote CI | Final head ddfd56830 [run 42392549030](https://github.com/tt-a1i/archify/actions/runs/42392549030) completed: Code Analysis 348/348 pass; full regression shard 1 passes. Overall fails only on inherited README Classic artifact drift in shard 2 (same expected ca273484… / actual 7f68d730… hashes) and its test(22) aggregate. All other executed jobs pass; deployments skipped.|
+| Integration | Draft only; not approved/merged/released/installed.|
 
 Next: use compiler-known misses and actual investigation interruptions to choose the next bounded problem. Preserve wrong-target guards, clarify missing dependency edges and retain explicit dynamic/semantic unknowns across languages.
