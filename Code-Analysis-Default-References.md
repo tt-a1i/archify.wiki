@@ -1,6 +1,6 @@
 # Stable default function references
 
-**Draft validated, not Labs**: [#1260](https://github.com/tt-a1i/archify/pull/1260), runtime e6778b531, evidence/package head 80875e5e75d3a9e1a91a50a51a56a0315550a19f. Ordinary independent PR based on preserved #1252; original team commits/authors/PR ownership retained. Java #1259 and Go/Rust #1256/#1258 remain separate. This is this JS branch's package, not an integrated all-language release. No approval, merge, release or live installation.
+**Draft validated, not Labs**: [#1260](https://github.com/tt-a1i/archify/pull/1260), runtime e6778b531, evidence/package head 80875e5e75d3a9e1a91a50a51a56a0315550a19f. Now the lower layer of actual [native stack #1262](https://github.com/tt-a1i/archify/stack/1262), followed by configured-alias [#1261](https://github.com/tt-a1i/archify/pull/1261), based on preserved #1252; original team commits/authors/PR ownership retained. Java #1259 and Go/Rust #1256/#1258 remain separate. This is this JS branch's package, not an integrated all-language release. No approval, merge, release or live installation.
 
 ## One more evidenced source step
 

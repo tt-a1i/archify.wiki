@@ -125,3 +125,5 @@ JS
 - [Java explicit class-qualified static paths](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Java-Qualified-Calls), Draft #1259, follows SLF4J and Commons source targets. Source/ZIP parity, compiler-agreed new targets and remaining compiler-known misses are separate from local tests and final remote CI.
 
 - [Stable default ordinary-function references](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Default-References), Draft #1260, restores Prettier source jumps and real version-pair known callers while retaining factory/callback unknowns. Signature audit diagnostics, source/ZIP parity, local tests and final remote CI are explicitly separate.
+
+- [Configured captured-alias calls, Draft #1261](Code-Analysis-Captured-Alias-Calls): Redux source-first aliases, retained known barrel miss, eleven independent signature attributions, source/ZIP parity and separate local/CI/integration states. Native JS→TS stack #1262; no Labs merge.
