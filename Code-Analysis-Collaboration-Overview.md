@@ -1,0 +1,62 @@
+# Code Analysis collaboration overview
+
+Snapshot: 7 November 2026 (Asia/Taipei). This is a contribution inventory and coordination plan, not code-review approval, integration, or release. Refreshed public PR metadata, human comments, changed-file lists, head-specific workflow results, relevant remote refs and Wiki. The search covered 177 open PRs and 61 all-state PR matches for `code-analysis`; it is not a review of every unpublished branch or contributor fork.
+
+## Shared baseline and original contributors
+
+`labs/code-analysis` remains `bf0a29e7664f52973d06a8e6a608df2db1ecbd39`. [#998](https://github.com/tt-a1i/archify/pull/998) is still the Draft integration proposal into dev. The newer investigation capabilities below are not installed in this shared baseline.
+
+- **yijiez666-alt** established the module ([#979](https://github.com/tt-a1i/archify/pull/979)), threshold completion semantics (#1009), extractor revision tracking (#1096), Atlas (#1103), module-entry and bypass-import evidence (#1206), product priorities (#1205), roadmap (#1210), and document organization (#1211). These PRs merged into Labs. The 3D proof of concept [#1207](https://github.com/tt-a1i/archify/pull/1207) merged into `claude/code-atlas`, a different experimental branch; do not count it as Labs delivery.
+- **CheeseMiao0520** supplied the original [Java adapter #1075](https://github.com/tt-a1i/archify/pull/1075), merged into Labs. Later Java Unicode, namespace and call-evidence work extends that foundation.
+- Closed proposals are not necessarily integrated: #992, #1165 and #1209 have no PR merge recorded. In particular, #1165 does not establish that Atlas was reverted.
+
+## Other members' active work
+
+All rows are unmerged. Evidence attributed to an author or prior maintainer receipt was inspected, not independently rerun in this inventory.
+
+| Owner / PR | Contribution and relationship | Latest head / observed state | Next coordination step |
+| --- | --- | --- | --- |
+| **outlier27-cell [#1222](https://github.com/tt-a1i/archify/pull/1222)** | A1: reject invalid complexity thresholds instead of silently suppressing findings. Directly improves trustworthy analysis configuration. | `f0b53b72`, Labs, non-Draft. Author reports 15 focused tests. Latest CI failed overall; ZIP/package checks passed per maintainer receipt. | Scope agreed in #1182. AI disclosure and accountable contributor's personal review confirmation remain outstanding. The maintainer already refreshed the ZIP; do not repeat the stale request to rebuild it. |
+| **outlier27-cell [#1223](https://github.com/tt-a1i/archify/pull/1223)** | A2: expose parse failures and unanalyzed-language counts in text/JSON summary. Complements the investigation output's explicit uncertainty. | `2b43eb36`, Labs, non-Draft. Author reports two focused tests and a mixed-language CLI case. Latest CI failed overall. | Same disclosure/confirmation gap. ZIP refresh already completed. Preserve the browser failure and passing targeted retry; cause remains unconfirmed. |
+| **outlier27-cell [#1224](https://github.com/tt-a1i/archify/pull/1224)** | Accept/revoke one finding with a reason through a baseline write endpoint. Governance workflow, not improved source extraction. No page control yet. | `408873db`, Labs, **Draft**; latest CI failed, generated ZIP still stale in the recorded review. | Maintainer deferred detailed review pending a proposal for the complete workflow beyond agreed A1/A2, contributor confirmation and applicable evidence. Reconcile with stable finding IDs before integration. |
+| **Momoyeyu [#1203](https://github.com/tt-a1i/archify/pull/1203)** | Atlas sector expansion, background dimming, hit detection and transitions; related #1197. Presentation only; does not change analysis results. | `12446e28`, Labs, non-Draft; head CI passed. AI assistance disclosed; final personal code-review checkbox remains unchecked. | Preserve authorship and visual evidence. Lower priority than analysis correctness/coverage; later verify composition with current Atlas baseline. |
+| **testikun [#1201](https://github.com/tt-a1i/archify/pull/1201)** | Separate source-review-discovery workflow and evidence package. OpenPI trigger/control experiments are useful investigation-method evidence. | `1fbedb6e`, **dev**, Draft; head CI passed. | Reuse question/answer and trigger/control methodology where useful. Do not count manual/tool-assisted discoveries as Code Analysis resolver capability or assume the separate package is integrated. |
+
+The latest #1222/#1223 commits are maintainer ZIP refreshes, not additional source features. Their source heads were `6e123ea0` / `8de4ee39`. Their overall failures include the separately tracked README baseline problem. #1223 additionally retains the observed browser retry history.
+
+## Our two investigation workstreams
+
+Both use the `tt-a1i` account; these are separate workstreams, not separate human contributors.
+
+1. **Reliability and source investigation:** stable IDs; JS/TS conditional/runtime/package imports; Python package/namespace and deep-expression handling; Java Unicode/static namespaces; JS/TS call evidence; saved and paired source questions. Fourteen original Draft slices remain attributed in the [review map](Code-Analysis-Review-Map). [#1235](https://github.com/tt-a1i/archify/pull/1235) combines these, [#1236](https://github.com/tt-a1i/archify/pull/1236) adds Python calls, and [#1243](https://github.com/tt-a1i/archify/pull/1243) adds Python/Java definition comparisons and reproducible investigation evaluation.
+2. **Java call investigation:** [#1239](https://github.com/tt-a1i/archify/pull/1239) adds invocation sites, exact ranges, conservative target resolution and independent javac comparisons. [#1244](https://github.com/tt-a1i/archify/pull/1244) composes this with the preceding Python/definition work and publishes the public-fetch replay.
+
+Dependency path (all unmerged Drafts):
+
+```
+Labs bf0a29e7
+  -> #1235 7fa88274 (combined reliability baseline)
+     -> #1236 8739a976 (Python calls)
+        -> #1243 92606d7e (Python/Java paired definitions)
+           -> #1244 16c23ff4 (combined Java calls + public replay)
+     -> #1239 110b8dec (independent Java slice; composed into #1244)
+```
+
+#1235/#1236/#1243 are in native stack #1237. #1244 is a dependent PR, not automatically a member of that native stack. Do not merge both the combined implementation and its original slices without reconciling duplicated changes.
+
+[Combined evidence](Code-Analysis-Combined-Language-Calls): seven projects, twelve pinned snapshots, five paired changes, 338 reused module-test passes and 27 source/ZIP command comparisons. Selected units improved from 7/8 to 8/8 function locations and 0/8 to 8/8 changed definitions. Java has 86 captured call sites, 26 resolved targets and 60 unknown; Python has 4 resolved targets and 48 unknown among 52 selected calls. These are bounded, non-blind samples, not whole-repository accuracy. Shared samples and combined tests must not be added again across the two workstreams.
+
+The latest final-head [#1244 CI](https://github.com/tt-a1i/archify/actions/runs/42263100939) completed with **failure**. Earlier passing module/package steps and local validation do not make the overall run green.
+
+## Separate CI baseline repair
+
+Maintainer Draft [#1242](https://github.com/tt-a1i/archify/pull/1242), `ced8cc44`, targets Labs. It carries README motion-proof work attributed to **BlueboxC #1174** and DSH documentation-contract work from **tt-a1i #1187**. It changes documentation/proof inputs and the DSH contract test, not analyzer semantics. Head-specific [CI](https://github.com/tt-a1i/archify/actions/runs/42259942807) and [DSH integration](https://github.com/tt-a1i/archify/actions/runs/42259942896) both passed. It is an available unmerged repair, not a repair already applied to #1244 or Labs.
+
+## Coordination order and remaining work
+
+1. Complete accountable review of A1/A2 and the combined investigation candidate. #1222/#1223 are **not included in #1244**. Their check/summary contracts merit a combined fixture covering invalid configuration, parse failure, partial analysis, known references and explicit unknowns after readiness requirements are met.
+2. Keep #1242 as the separate baseline CI repair; verify exact final composition and required checks if an integration candidate is later prepared. No merge is authorized by this inventory.
+3. Expand call-target coverage using newly fixed source answers and explicit wrong/omitted/unknown counts. Prioritize one bounded Python alias/cross-file case or Java symbol/overload case before adding a heavier semantic backend. Preserve the current source/ZIP replay.
+4. Coordinate #1224 against stable IDs and accepted-changed semantics only after its end-to-end scope is agreed. Keep #1203 visual work and #1201 standalone investigation workflow separate from analyzer capability claims.
+
+Shared `archify.zip` edits are generated-artifact overlap, not proof that source changes conflict or compose correctly. This inventory inspected file lists and existing evidence; it did not perform a new code merge, independent contributor test run, approval, release or installation.

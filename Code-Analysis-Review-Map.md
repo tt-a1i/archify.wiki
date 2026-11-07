@@ -20,7 +20,7 @@ Snapshot: 6 November 2026. These links organize review questions and evidence; t
 
 The native stack #1221 contains #1219 → #1220 → #1225 → #1226 → #1227 → #1229 → #1234. #1214 and #1216 both target #1213; their common base is not evidence that they belong to stack #1221. The other rows target Labs independently. Recheck actual base and stack membership before any integration decision.
 
-Adjacent teammate work remains separately owned: [#1222](https://github.com/tt-a1i/archify/pull/1222) addresses invalid complexity thresholds, [#1223](https://github.com/tt-a1i/archify/pull/1223) parse/unanalyzed-language disclosure, and [#1224](https://github.com/tt-a1i/archify/pull/1224) baseline accept/revoke. They are open, non-draft PRs against Labs; coordinate overlapping validation and generated artifacts with their authors rather than treating them as dependencies or as part of this stack.
+Adjacent teammate work remains separately owned: [#1222](https://github.com/tt-a1i/archify/pull/1222) addresses invalid complexity thresholds, [#1223](https://github.com/tt-a1i/archify/pull/1223) parse/unanalyzed-language disclosure, and [#1224](https://github.com/tt-a1i/archify/pull/1224) baseline accept/revoke. At the 7 November refresh, #1222 and #1223 are non-Draft, while #1224 is Draft pending scope agreement; all remain open against Labs; coordinate overlapping validation and generated artifacts with their authors rather than treating them as dependencies or as part of this stack.
 
 
 ## Combined investigation follow-up — 7 November 2026
@@ -28,3 +28,8 @@ Adjacent teammate work remains separately owned: [#1222](https://github.com/tt-a
 [Native stack #1237](https://github.com/tt-a1i/archify/stack/1237) contains [#1235](https://github.com/tt-a1i/archify/pull/1235) (combined baseline), [#1236](https://github.com/tt-a1i/archify/pull/1236) (Python call evidence), and [#1243](https://github.com/tt-a1i/archify/pull/1243) (Python/Java definition comparisons). All are unmerged Drafts; the original contributions above remain open and attributed. [Fixed evaluation, replay and limitations](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Reliable-Investigation). Review exact source/header ranges, conservative targets, source freshness, explicit partial coverage and the bounded grading denominator.
 
 [Java calls #1239](https://github.com/tt-a1i/archify/pull/1239) is a separately developed slice based on #1235; its [own evidence](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Java-Calls) is not proof of the combined paired-definition composition.
+
+
+## Team-wide refresh — 7 November 2026
+
+See the [collaboration overview](Code-Analysis-Collaboration-Overview) for original contributor attribution, A1/A2 packaging updates, #1224 scope deferral, Atlas and source-review work, the #1244 composition and separate green-but-unmerged CI repair #1242.
