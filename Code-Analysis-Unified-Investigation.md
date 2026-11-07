@@ -72,4 +72,4 @@ Scoped review traces shared schema/semantic validation into saved and paired que
 
 ## Remote CI
 
-[Final-head run42420773645](https://github.com/tt-a1i/archify/actions/runs/42420773645) is in progress. Local and extracted-package evidence is complete; actual remote results will be recorded after terminal completion.
+[Final-head CI42420773645](https://github.com/tt-a1i/archify/actions/runs/42420773645) completed success at1fa3cd0a097e973d653376721e6b8447f2be12b0. Actual Code Analysis logs report388tests/388pass/0fail/0skip. Executed full regression, browsers, ZIP/WebM, website, three-platform packages and both Windows portability checks passed; deployment jobs skipped. This does not rewrite independent #1268 failures. No approval, formal merge, release or installation.

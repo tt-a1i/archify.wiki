@@ -175,3 +175,5 @@ Jinja 的 `tests/test_api.py:100 is_undefined(...)` 原先有调用点但没有�
 同一份正常 CLI 和 ZIP 现在既保留 Chi Reset、serde_json Number、Java固定参数个数、JS默认导出、TS别名路径，也能沿 Jinja API重导出找到函数。Jinja动态表达式、Go接口及Rust泛型Map仍保留未知或已知遗漏，未按组合结果豁免。
 
 原始提交作为父历史保留，原PR归属不变。九组固定案例完成26份原始捕获、32份问题和每种分发58次CLI对比；五个预期partial成对调查仍退出1。本地完整模块388/388、零跳过，解包两组非重叠选择52/52及26/26；核心19/19、两次ZIP一致。原有独立编译器/LSP审计只按原版本复用，没有当成新准确率。远端CI状态另列；未合并、发布或安装。[复现、逐语言结果与边界](Code-Analysis-Unified-Investigation)。
+
+[#1269 最终 head CI](https://github.com/tt-a1i/archify/actions/runs/42420773645) 已完成并通过；实际模块日志388/388、零跳过。执行的完整回归、浏览器、ZIP/WebM、网站、三平台打包和两条Windows移植性检查通过，部署跳过。#1268旧基线上的失败记录继续单列，未被组合候选的通过结果覆盖。未合并、发布或安装。
