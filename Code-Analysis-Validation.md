@@ -127,3 +127,5 @@ JS
 - [Stable default ordinary-function references](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Default-References), Draft #1260, restores Prettier source jumps and real version-pair known callers while retaining factory/callback unknowns. Signature audit diagnostics, source/ZIP parity, local tests and final remote CI are explicitly separate.
 
 - [Configured captured-alias calls, Draft #1261](Code-Analysis-Captured-Alias-Calls): Redux source-first aliases, retained known barrel miss, eleven independent signature attributions, source/ZIP parity and separate local/CI/integration states. Native JS→TS stack #1262; no Labs merge.
+
+- [Cumulative six-language candidate, Draft #1263](Code-Analysis-Six-Language-Candidate): original Go/Rust/Java/JS/TS/Python histories,17captures/20questions source/ZIP parity,373/373local module passes, explicit archive Git-only test limitation and separate final-head CI/DSH checks. No Labs merge.

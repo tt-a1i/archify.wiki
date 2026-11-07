@@ -2,7 +2,9 @@
 
 Snapshot: 8 November 2026. **In Labs**, **validated in Draft**, and **unsupported** are distinct states. A Draft result is not approval, merge, release or installation.
 
-Shared Labs: `bf0a29e7664f52973d06a8e6a608df2db1ecbd39`. Current investigation candidate: [Draft #1252](https://github.com/tt-a1i/archify/pull/1252), `93378351dc97768fd7e0882a50f32ecc7a34e2a6`. It retains [#1250](https://github.com/tt-a1i/archify/pull/1250), the original A1/A2 contributor commits and previous language contributions. The [collaboration overview](Code-Analysis-Collaboration-Overview) records original contributors and separately owned work. Those PRs remain unchanged.
+Shared Labs: `bf0a29e7664f52973d06a8e6a608df2db1ecbd39`. Preserved shared baseline: [Draft #1252](https://github.com/tt-a1i/archify/pull/1252), `93378351dc97768fd7e0882a50f32ecc7a34e2a6`. It retains [#1250](https://github.com/tt-a1i/archify/pull/1250), the original A1/A2 contributor commits and previous language contributions. The [collaboration overview](Code-Analysis-Collaboration-Overview) records original contributors and separately owned work. Those PRs remain unchanged.
+
+Latest cumulative validation: [Draft #1263](https://github.com/tt-a1i/archify/pull/1263), `68f54478ae16d824e43198ac94d6e05746510edf`, composes the Draft capabilities below with original histories and one source/ZIP replay. [Six-language evidence, source scopes and separate validation states](Code-Analysis-Six-Language-Candidate). This does not move a capability into Labs or add a new independent accuracy denominator.
 
 | Language / capability | In Labs | Validated in Draft | Unsupported / remaining boundary |
 | --- | --- | --- | --- |

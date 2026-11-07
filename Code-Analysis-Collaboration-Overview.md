@@ -68,3 +68,7 @@ Maintainer Draft [#1242](https://github.com/tt-a1i/archify/pull/1242), `ced8cc44
 4. Coordinate #1224 against stable IDs and accepted-changed semantics only after its end-to-end scope is agreed. Keep #1203 visual work and #1201 standalone investigation workflow separate from analyzer capability claims.
 
 Shared `archify.zip` edits are generated-artifact overlap, not proof that source changes conflict or compose correctly. This inventory inspected file lists and existing evidence; it did not perform a new code merge, independent contributor test run, approval, release or installation.
+
+## Cumulative six-language Draft follow-up
+
+[Draft #1263](https://github.com/tt-a1i/archify/pull/1263), head68f54478ae16d824e43198ac94d6e05746510edf, composes the original Go/Rust#1255/#1256/#1258, Java#1259, JS#1260, TS#1261 and Python#1252/team histories, plus existing#1242CIbaseline repair. Actual native stack#1262 contains#1260→#1261→#1263; Go/Rust stack#1257 and independent Java PR are unchanged. Original commits/authors/PR ownership remain; reconcile combined/original overlap before eventual integration. [Source/ZIP evidence and limits](Code-Analysis-Six-Language-Candidate). No approval, formal merge, release or installation; remote final-head checks are recorded separately.
