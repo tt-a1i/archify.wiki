@@ -60,7 +60,9 @@ Used only as a comparison oracle, not added as a product dependency.
 ## Validation states
 
 - **Local:** `npm test --prefix archify/modules/code-analysis` passed 417/417 with zero skips at the Draft head; `gofmt` clean.
+- **Package:** canonical `archify.zip` rebuilt with Node 22.23.3; website distribution tests passed 59 with one skip.
 - **ZIP:** unpacked archives of `ebbb855` and `8f7c887` produce identical call totals and resolution counts, including 734 and 501 interface bindings.
-- **Remote:** not yet run for this Draft head. No merge, approval, release, installation or Labs update.
+- **Remote:** [final-head CI 42453029671](https://github.com/tt-a1i/archify/actions/runs/42453029671) completed success at `59f1a8005`; website and `zip-freshness` both passed.
+- **Integration:** Draft only; no merge, approval, release, installation or Labs update.
 
 Decision input: keep improving the built-in parser. The next step is implementation edges for changed concrete methods, not adopting gopls. No PR merge and no `labs/code-analysis` update in this round.
