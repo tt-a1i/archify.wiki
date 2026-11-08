@@ -1,6 +1,6 @@
 # Rust trait impl call evidence
 
-**Validated in Draft, not Labs:** [#1286](https://github.com/tt-a1i/archify/pull/1286), head `38f82efd2efc7a8ad4733a7a12477fda09c52684`, targets the #1283 source branch `codex/code-analysis-labs-integration-review-20261108`. No merge, approval, release, installation or `labs/code-analysis` update. Final CI [run 42467009838](https://github.com/tt-a1i/archify/actions/runs/42467009838) succeeded at `38f82efd2` (all test versions, both full-regression shards, browser-regression, Windows portability, package smoke, zip-freshness, website); deploy jobs were skipped by design.
+**Validated in Draft, not Labs:** [#1286](https://github.com/tt-a1i/archify/pull/1286), final head `0e1fe6f4cd8b4484f0595ceda3e56f455fb2b80d`, targets the #1283 source branch `codex/code-analysis-labs-integration-review-20261108`. No merge, approval, release, installation or `labs/code-analysis` update. Validation commit `38f82efd2` passed run [42467009838](https://github.com/tt-a1i/archify/actions/runs/42467009838) in full. Final head `0e1fe6f4c` (report/evidence only) passed run [42467648337](https://github.com/tt-a1i/archify/actions/runs/42467648337) on attempt 2; attempt 1 hit one unrelated browser layout flake. Deploy jobs were skipped by design.
 
 ## Question
 
@@ -53,7 +53,7 @@ The log reference-self impl (`src/__private_api.rs:25`) is head-only because its
 
 ## CI record
 
-Run 42465518271 at `3a1ac77a` first failed in `full-regression (2)` because the self-bootstrap test's `spawnSync` hit its 20 s limit (`ETIMEDOUT`, assertion `null !== 0`); no byte or schema comparison ran. The same commit passed on rerun, including the downstream `test (22)` gate. Final commit `38f82efd2` passed run 42467009838 in full. The 36.19 s timeout cause is unknown; concurrent shard load is suspected but not measured. The failure excerpt is in `benchmarks/code-analysis-rust-trait-change/evidence/ci-full-regression-2-attempt1.txt`.
+Run 42465518271 at `3a1ac77a` first failed in `full-regression (2)` because the self-bootstrap test's `spawnSync` hit its 20 s limit (`ETIMEDOUT`, assertion `null !== 0`); no byte or schema comparison ran. The same commit passed on rerun, including the downstream `test (22)` gate. Validation commit `38f82efd2` passed run 42467009838 in full. Final head `0e1fe6f4c` passed run 42467648337 on attempt 2; attempt 1 failed one browser layout assertion (`reader-layout-browser.test.mjs:657`, compact Sequence SVG bottom 557.5 outside a 480 px viewport) that also passed at `38f82efd2`. The module-suite timeout cause and the browser first-attempt cause remain unknown. The failure excerpt is in `benchmarks/code-analysis-rust-trait-change/evidence/ci-full-regression-2-attempt1.txt`.
 
 ## Limits
 
