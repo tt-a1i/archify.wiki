@@ -42,3 +42,8 @@ See the [collaboration overview](Code-Analysis-Collaboration-Overview) for origi
 
 [Draft #1284](https://github.com/tt-a1i/archify/pull/1284), head `59f1a80058c5e5fd8859be960b436a05a799d8e7`, starts at #1283/`0c81af0ea` and targets the #1283 source branch, not Labs. [Fixed Echo/client_golang questions, gopls comparison and reproduction](Code-Analysis-Go-Interface-Methods). Six and nine interface-mediated references now reach the captured declaration with no wrong targets; the changed concrete implementation still reports only direct callers. Review: is a declaration anchor with explicitly unknown runtime dispatch useful without implying implementation impact?
 
+
+## Go interface candidates for a changed concrete method — 8 November 2026
+
+[Draft #1285](https://github.com/tt-a1i/archify/pull/1285), head `e44da789cc52480bf56aac44ef9dbac6bdd9f499`, starts at #1284's source branch `codex/code-analysis-go-gopls-eval` from `59f1a8005` and targets that branch, not Labs. [Fixed Echo/client_golang/afero questions, method-set rules, gopls comparison and reproduction](Code-Analysis-Go-Interface-Candidates). The change question now separates direct calls from interface candidates: 3 direct + 6 candidates, 47 direct + 9 candidates, 0 direct + 38 candidates, wrong = 0 and missed = 0. `T`/`*T`, full method sets, promoted wrappers and old captures without evidence are explicit; `runtimeTarget` is never asserted. Afero was the uninvolved repository (`HttpFs` excluded as a same-name non-implementation). Remote CI succeeded at the final head. Review: does the per-candidate chain justify each interface position without being read as runtime dispatch, and are the incomplete-interface/generic/alias unknowns declared clearly enough?
+

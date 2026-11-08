@@ -43,6 +43,8 @@ Every new target matched a captured `InterfaceMethod` record. `go-direct-functio
 
 A paired change question for a changed concrete implementation still reports only direct callers: Echo `*context.RealIP` reports 3 instead of 9, and client_golang `*Registry.Gather` reports 47 instead of 56. The interface callers are visible from the interface declaration but are not attached to the implementation. Closing that gap needs captured interface-to-implementation edges or gopls method-set references; name matching alone would pick the wrong implementation when several exist.
 
+Follow-up: [#1285](https://github.com/tt-a1i/archify/pull/1285) closes this gap with captured method-set edges and separate interface candidates. See [Go interface candidates](Code-Analysis-Go-Interface-Candidates).
+
 ## Model and delivery
 
 Adapter revision 4, `go-source-direct-v3`, adds `InterfaceMethod` records and the `go-interface-method` resolution. Schema and semantics require the new resolution to match a captured `InterfaceMethod` definition start. Change questions include `InterfaceMethod` in Go definition pairing.
