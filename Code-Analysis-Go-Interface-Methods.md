@@ -1,6 +1,6 @@
 # Go interface method declaration anchors
 
-**Validated in Draft, not Labs:** [#1284](https://github.com/tt-a1i/archify/pull/1284), head `a54a75edf3d985f22ece5e49034112b96dd35488`, starts from candidate #1283 at `0c81af0ea` and targets the #1283 source branch, not `labs/code-analysis`. No approval, formal merge, release or installation. The six-language improvements and Labs remain unchanged.
+**Validated in Draft, not Labs:** [#1284](https://github.com/tt-a1i/archify/pull/1284), head `59f1a80058c5e5fd8859be960b436a05a799d8e7`, starts from candidate #1283 at `0c81af0ea` and targets the #1283 source branch, not `labs/code-analysis`. No approval, formal merge, release or installation. The six-language improvements and Labs remain unchanged.
 
 ## The next source step
 
@@ -47,7 +47,7 @@ A paired change question for a changed concrete implementation still reports onl
 
 Adapter revision 4, `go-source-direct-v3`, adds `InterfaceMethod` records and the `go-interface-method` resolution. Schema and semantics require the new resolution to match a captured `InterfaceMethod` definition start. Change questions include `InterfaceMethod` in Go definition pairing.
 
-Reproduction: [fixed inputs, per-reference tables and gopls commands](https://github.com/tt-a1i/archify/tree/a54a75edf3d985f22ece5e49034112b96dd35488/benchmarks/code-analysis-go-interface-methods). `run.py` takes both CLI entrypoints, both preserved heads and gopls explicitly, matches the innermost containing call range, and writes per-repository JSON plus `summary.json`. The checked-in summary replaces local paths with commit labels.
+Reproduction: [fixed inputs, per-reference tables and gopls commands](https://github.com/tt-a1i/archify/tree/59f1a80058c5e5fd8859be960b436a05a799d8e7/benchmarks/code-analysis-go-interface-methods). `run.py` takes both CLI entrypoints, both preserved heads and gopls explicitly, matches the innermost containing call range, and writes per-repository JSON plus `summary.json`. The checked-in summary replaces local paths with commit labels.
 
 ## gopls trial
 
