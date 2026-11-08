@@ -8,6 +8,8 @@
 
 - [Code Analysis 团队协作总览](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Collaboration-Overview)
 
+- [Go/Rust 真实变更调查批次](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Go-Rust-Investigation-Batch)
+
 ### 项目入口
 
 [代码仓库](https://github.com/tt-a1i/archify) · [贡献指南](https://github.com/tt-a1i/archify/blob/dev/CONTRIBUTING.md) · [Issues](https://github.com/tt-a1i/archify/issues) · [Pull requests](https://github.com/tt-a1i/archify/pulls)
