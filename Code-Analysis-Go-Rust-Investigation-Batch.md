@@ -1,8 +1,8 @@
-# Go/Rust real-change investigation batch (2026-11-08)
+# Go/Rust real-change investigation batch (2026-11-09)
 
-**Draft, not merged:** [#1290](https://github.com/tt-a1i/archify/pull/1290), head `ac36a4ab0`, base `codex/go-rust-batch-baseline` (`70bdf0227`, merge of Go #1285 and Rust #1288). Review order: #1289 merges both baselines; this PR targets that merged branch. No merge, no `labs/code-analysis` update, no live installation.
+**Draft, not merged:** [#1290](https://github.com/tt-a1i/archify/pull/1290), head `c10ea384c`, base `codex/go-rust-batch-baseline` (`70bdf0227`, merge of Go #1285 and Rust #1288). Review order: #1289 merges both baselines; this PR targets that merged branch. Started from the reviewed head `ac36a4ab0`. No merge, no `labs/code-analysis` update, no live installation.
 
-This revision started from `c5616d34d` and does four things: it reproduces and fixes a Rust wrong-target, replaces the batch scorer with a counterexample-checked entry, reruns baseline and candidate on the same questions, and replays the final ZIP. The fix changes no real-question hit; it removes a wrong target that the previous heuristic produced on a cargo-check-valid case.
+This stage reproduces and fixes a wrong Rust target, extends generic field receivers and defaulted owner methods, keeps Go interface evidence for external embedded methods, and re-runs the same 20 real questions on both revisions. Every number below comes from the same query set, sample roots and call positions.
 
 ## Question
 
@@ -12,17 +12,15 @@ On real Go and Rust changes, does the normal change query answer four things: wh
 
 | Line | Commit | Meaning |
 | --- | --- | --- |
-| Go | `209f4857c` | #1285 accepted interface-candidate work |
-| Rust | `fef42b806` | #1288 fixed commit |
-| Batch base | `70bdf0227` | merge of both lines; this branch reuses it instead of duplicating history |
-| Stage baseline | `c5616d34d` | same 12 questions before the accessor/v7 revision |
-| Candidate | `ac36a4ab0` | Rust v7, scorer, comparison and replay |
+| Batch base | `70bdf0227` | merge of Go #1285 and Rust #1288 |
+| Reviewed head / stage baseline | `ac36a4ab0` | Rust v7 / adapter 7, Go v3 / adapter 6 |
+| Candidate | `c10ea384c` | Rust v8 / adapter 8, Go v4 / adapter 6 |
 
-Sample trees are independent `git worktree` checkouts at the fixed base/head commits. No project build or test was executed. Go used Go 1.27.2, default `GOOS/GOARCH`, cgo disabled. `clap` and `tracing` were read with a generated `Cargo.lock` because the extractor uses `--locked`.
+Sample trees are independent `git worktree` checkouts at fixed base/head commits. No project build or test was executed. Go used Go 1.27.2, default `GOOS/GOARCH`, cgo disabled. `clap`, `tracing`, `ripgrep` and `bytes` were read with a generated `Cargo.lock` because the extractor uses `--locked`.
 
 ## Cases and change groups
 
-Five previously unused repositories: `caddyserver/certmagic`, `gin-gonic/gin`, `clap-rs/clap`, `tokio-rs/tracing`, `hashicorp/raft`. `marshallpierce/rust-base64` is regression only. Twelve cases form six independent new base/head groups; two questions from one pair count once.
+Twenty cases and 86 expected call positions: the earlier 12 plus 8 new/frozen cases. New repositories relative to the 12-case batch: `spf13/cobra`, `labstack/echo`, `urfave/cli`, `BurntSushi/ripgrep`, `tokio-rs/bytes`. Eleven new base/head groups plus two regression groups; two questions from one pair count once.
 
 | Group | Cases |
 | --- | --- |
@@ -32,99 +30,72 @@ Five previously unused repositories: `caddyserver/certmagic`, `gin-gonic/gin`, `
 | clap `b55ebc9f`→`67202405` | clap-any-value-parser, clap-typed-value-parser (reserved Rust) |
 | tracing `d3eb109e`→`f42e7e6d` | tracing-layer-event-enabled, tracing-subscriber-event-enabled |
 | raft `d3c91249`→`a2e87783` | raft-stage-commit-index |
+| cobra `f2878bab`→`746ef071` | cobra-get-completions |
+| echo `4f7bea5d`→`29682401` | echo-remove-custom-method (reserved Go) |
+| cli `d854bb40`→`ca8f45a9` | cli-wrap-line |
+| ripgrep `4c2362d3`→`7155f640` | ripgrep-file-name |
+| ripgrep `1752fb78`→`6892bc2b` | ripgrep-parent-key |
+| bytes `002df10b`→`d5c8ad32` | bytes-truncate-zero (reserved Rust) |
+| bytes `d5c8ad32`→`7930d93d` | bytes-try-get-int |
+| http `c6af28b`→`3dd9f5e` | http-insert-occupied-mult (regression) |
+| rust-base64 `a8a60f43`→`9e9c7abe` | base64-inner-decode (regression) |
 
-The raft group adds a head-only `CommitTrackingLogStore` interface: `StageCommitIndex` is declared at `log.go:211`, called at `raft.go:1401` from `tryStageCommitIndex`, and implemented by `*InmemCommitTrackingStore.StageCommitIndex` at `inmem_store.go:156`.
-
-Reserved answers were committed in `cca4e8066` before any candidate run and executed only after the rules were final. They caused no rule change.
+Reserved answers were frozen by reviewers reading only upstream source/diff, before any candidate run. `echo-remove-custom-method` and `bytes-truncate-zero` matched other frozen keys.
 
 ## Whole-batch result
 
-| Scope | Definitions | Calls found | Wrong | Missed | Extras |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| All 12 cases | 12/12 | 56/73 | 0 | 17 | 0 |
-| Go (7) | 7/7 | 51/56 | 0 | 5 | 0 |
-| Rust (5) | 5/5 | 5/17 | 0 | 12 | 0 |
-| New repositories (9) | 9/9 | 39/55 | 0 | 16 | 0 |
-| Existing regression (1) | 1/1 | 4/4 | 0 | 0 | 0 |
-| Reserved Go (1) | 1/1 | 13/13 | 0 | 0 | 0 |
-| Reserved Rust (1) | 1/1 | 0/1 | 0 | 1 | 0 |
+| Scope | Definitions | Baseline found/wrong/missed | Candidate found/wrong/missed/extras |
+| --- | ---: | --- | --- |
+| All 20 cases | 20/20 | 66/1/20 | 78/0/8/2 |
+| Go (10) | 10/10 | 57/0/5 | 62/0/0/0 |
+| Rust (10) | 10/10 | 9/1/15 | 16/0/8/2 |
+| New (14) | 14/14 | 47/1/18 | 58/0/7/1 |
+| Regression (2) | 2/2 | 4/0/1 | 5/0/0/1 |
+| Reserved Go (2) | 2/2 | 14/0/0 | 14/0/0/0 |
+| Reserved Rust (2) | 2/2 | 1/0/1 | 1/0/1/0 |
 
-Target mix: 5 determined, 63 candidate (interface/trait declaration), 5 explicitly unknown. The candidate run displayed 5 determined and 51 candidate targets; the five unknown questions (`gin`) produced no call record, so no unknown row was displayed. Every candidate carries `runtimeTarget: "not-determined"`; none is presented as a definite implementation.
++13 correct call positions, 1 wrong target removed, missed positions 20 → 8, no previously correct hit lost. Target display moved from 15 determined / 51 candidate / 0 unknown to 16 / 57 / 5; every candidate still carries `runtimeTarget: "not-determined"`. The two extras are source-verified real calls omitted from the frozen keys, not false targets: `base64` `src/read/decoder.rs:146` calls through `E: Engine`; `tracing` `tracing-subscriber/src/layer/layered.rs:295` calls through `B: Layer<S>`.
 
-Baseline and candidate produced the same per-question counts, wrong/missed/extras and displayed target classes. `evidence/comparison/comparison.md` has the per-case table.
+Remaining misses: clap type-erased parser and `ok!` argument (2), bytes default-method and `&mut B` forwarding (2), tracing macro body/closure/`try_lock!` (3), tracing `feature!`-gated `fmt/mod.rs` (1). None points at a wrong target.
 
-## Wrong-target reproduction
+## Wrong-target fix
 
-Fixture (`benchmarks/.../fixtures/rust-accessor-shadow`):
+`fixtures/rust-local-asref` is a cargo-checkable pair with a local `trait AsRef<T>` whose `as_ref` returns `&Other` and `Wrap: AsRef<First>`. The test proves `rustc` dispatches `self.as_ref().enabled()` to `Other::enabled`.
 
-```rust
-pub trait Gate { fn enabled(&self) -> bool; }
-pub struct Other;
-impl Other { pub fn enabled(&self) -> bool { false } }
-pub struct Wrapper<T> { inner: T }
-impl<T: Gate> Wrapper<T> {
-    pub fn as_ref(&self) -> &Other { &Other }
-    pub fn check(&self) -> bool { self.as_ref().enabled() }
-}
-```
+| Query | `ac36a4ab0` (v7) | Candidate (v8) |
+| --- | --- | --- |
+| change `Other::enabled` | 0 references | 2: `src/lib.rs:32:9`, `37:5` → line 11 |
+| change `First::enabled` | 1 false reference: `32:9` → `First::enabled:5` | 0 references |
 
-The fixture passes `cargo check`. Baseline `c5616d34d` (adapter 6 / `rust-source-direct-v6`) reported zero references to `Other::enabled`; its raw facts at line 23 contained `unresolved` plus `rust-trait-method-candidate` → `Gate::enabled` line 2. A reader would be sent to the generic bound even though `as_ref` returns `Other`.
+The extractor now records trait method return hints, substitutes impl arguments, prefers a captured inherent accessor, accepts `Deref::Target`, and trusts std/core/alloc pointer semantics or aliases only when the path is proven. Otherwise the receiver stays unknown. Tests cover local same-name traits, std paths, aliases, inherent shadowing, `Borrow`/`Deref`, unresolved evidence, and renamed/swapped parameters.
 
-Candidate v7 (adapter 7 / `rust-source-direct-v7`) reports one `Other::enabled` reference from line 23 to `src/lib.rs:8`, via `rust-inherent-source-candidate`, with no trait candidate. The inner `self.as_ref()` is resolved to `Wrapper::as_ref` at line 18.
+## Other product fixes
 
-Targeted sibling checks in `test/rust-calls.test.mjs`: `AsRef<G>`, `Deref { type Target = G; }` and `Borrow<G>` each reach the trait bound; an inherent accessor shadows the wrapping traits; swapped parameters `impl<A: Right, B: Left> Pair<B, A>` map `first` to `Left::make` and `second` to `Right::make`. The old one-parameter-wrapper guess is gone: a `Borrowed<G>(G)` fixture with `self.as_ref()` and no inherent return, `AsRef`, `Borrow` or `Deref` evidence now stays `unresolved` instead of reaching `Gate`.
-
-## Product fixes
-
-1. **Evidence-based receiver typing (Rust v7).** Accessor receivers unwrap only with captured source evidence: an inherent method return type, an `AsRef`/`Borrow` generic target, or a `Deref::Target`. A unique inherent method shadows those wrapping traits. Generic fields are substituted by declaration position, not by parameter name, including swapped and differently instantiated parameters. Calls without evidence stay unresolved. `docs/RUST.md` and the raw-facts schema describe the v7 scope. The version bump is deliberate: baseline and candidate evidence now record different `adapterRevision` and `callModel` values.
-2. **Trait-default references.** Default bodies are registered at the `fn` keyword while trait calls target the method name. The change question unions both anchors, restricted to the declaring file. Trigger: `dispatcher.rs:514` resolves to `subscriber.rs:305:8`, caller `event` at line 513. Negative control: a concrete impl call stays resolved to the impl.
-
-## Scoring contract and counterexamples
-
-`run.py` has one `score_case(case, query)` entry. Real runs load the query saved under `<out>/queries`; the counterexample pass mutates that full query and sends it back through the same entry. Each run checked:
-
-- deleting a required target;
-- moving a declaration to a wrong line;
-- adding an extra call;
-- duplicating an existing call;
-- changing a direct caller;
-- promoting a candidate to a determined target.
-
-Two upstream omissions are preserved: an absent `target.file` means the call file, and end coordinates are compared only when both the frozen answer and the query provide them. Unlisted results are split into `proven-error` (duplicate record, unresolved record carrying a target, invalid navigation) and `needs-source-review`; only proven errors fail the case. Both baseline and candidate executed 56 checks, all passed, and every required kind was covered.
-
-The first baseline attempt aborted with `raft-stage-commit-index: missing sample roots` because the case id expects `raft-stage-commit-index-base/-head` but the worktrees had been created as `raft-stage-commit-base/-head`. The raw output and reason are kept in `evidence/stage-baseline/aborted-run.txt` and `aborted-run-reason.txt`; after `git worktree move`, both complete runs finished and agreed.
+1. **Defaulted and unsupported generic owners.** Impl where-clause bounds and default type parameters are recorded. Structs whose declarations cannot be modelled (defaults, where clauses, lifetimes) expose fields through `Binding::Fields`, so `HeaderMap<T = u8>` and `Layered<L, I, S = I>` field receivers resolve. Tuple-variant bindings and inherent methods on defaulted owners resolve; direct-caller kind distinguishes `function`, `method` and `trait-default-method`.
+2. **Go external embedded interfaces.** `interfaceComplete` no longer rejects an interface because it embeds an external named interface. go/types still proves the implementation relation; the edge names the external package and method, and the query emits a candidate at each unresolved call site with no target and an explicit reason. Evidence model `captured-interface-implementations-v2`; `go-source-direct-v4` / revision 6.
+3. **Coverage gates.** v4/v8 models are accepted by the shared semantics, call-question and change-question gates; the schema accepts external interface edges and the `go-interface-external-method` reason.
 
 ## Reader paths
 
-- **Go, raft:** start from `CommitTrackingLogStore.StageCommitIndex` at `log.go:211` (head-only definition), verify the call at `raft.go:1401` with direct caller `tryStageCommitIndex` at line 1393, and the captured implementation `*InmemCommitTrackingStore.StageCommitIndex` at `inmem_store.go:156`.
-- **Rust, accessor:** the baseline path said `Gate::enabled`; the candidate path says `Other::enabled` at `src/lib.rs:8`. A reader can open `Wrapper::as_ref` at line 18, see `&Other`, then verify `Other::enabled` at line 8. The question also leaves runtime dispatch unknown where the evidence is only a trait/interface declaration.
+- **Go, echo:** `*routeMethods.set` at `router.go:226` → direct call `router.go:860:2` in `(*node).setHandler` (line 859), determined `go-direct-method`. The nil-producing `(*DefaultRouter).Remove` call at `router.go:446` is one indirect hop away; the tool does not expand transitive callers.
+- **Rust, bytes:** `Bytes::truncate` at `src/bytes.rs:569` → `self.truncate(0)` at `src/bytes.rs:599:9` in `Bytes::clear` (line 598), `rust-inherent-source-candidate`.
+- **Go, gin interface:** `*responseWriter.Hijack` at `response_writer.go:111` → test calls at `response_writer_test.go:120:20`, `190:23`, `245:23`; three interface candidates with no concrete target because the static method is external `net/http.Hijacker.Hijack`.
+- **Rust, AsRef:** `Other::enabled` at the fixture `src/lib.rs:11` ← `32:9`, `37:5`; the baseline path pointed at `First::enabled:5`.
 
-## ZIP replay
+## Reserved and reader evidence
 
-The final ZIP was unpacked into a fresh directory, the Code Analysis module installed its locked dependencies with `npm ci` inside that disposable copy, and three questions were replayed: the Wrapper counterexample, `raft-stage-commit-index`, and `base64-inner-decode`.
-
-| Run | Rust identity | `Other::enabled` refs | raft result | base64 result |
-| --- | --- | ---: | --- | --- |
-| Stage baseline `c5616d34d` | adapter 6 / `rust-source-direct-v6` | 0 | raft.go:1401 → log.go:211 | 4 trait candidates |
-| Normal candidate | adapter 7 / `rust-source-direct-v7` | 1 at `src/lib.rs:8` | raft.go:1401 → log.go:211 | 4 trait candidates |
-| Fresh ZIP | adapter 7 / `rust-source-direct-v7` | 1 at `src/lib.rs:8` | raft.go:1401 → log.go:211 | 4 trait candidates |
-
-Normal and ZIP runs produced the same snapshot IDs and call results. The ZIP raw facts show `rust-inherent-source-candidate` for `as_ref` (line 18) and `enabled` (line 8), with no `Gate::enabled` candidate. ZIP SHA256 `6f6314c95b12a0249dcda61513c821622a53d718caab9cea2f193ae6a4bc3a60`.
+- `echo-remove-custom-method` (reserved Go) matched exactly: definition `router.go:226`, call `860:2`, caller `setHandler:859` method.
+- `bytes-truncate-zero` (reserved Rust) matched exactly: definition `src/bytes.rs:569`, call `599:9`, caller `clear:598` method.
+- Two readers who had not seen answer keys reproduced both keys from CLI output and source alone. Their reported gaps were display limits (no transitive callers, no argument analysis, tests outside the capture profile), not coordinate errors. Reports: `evidence/readers`.
 
 ## Verification
 
-- `node --test modules/code-analysis/test/*.test.mjs`: 435 pass, 0 fail, 0 skipped.
-- Full batch: 56/73 calls found, 0 wrong, 17 missed, 0 extras; 56 counterexample checks passed with full coverage.
-- Baseline and candidate used the same cases, sample roots and call positions; the per-case comparison is committed.
-- ZIP replay matches the normal candidate CLI for the counterexample and both representative real questions.
-- CI run [42496860443](https://github.com/tt-a1i/archify/actions/runs/42496860443) for head `ac36a4ab0` completed successfully; only the deploy jobs were skipped. PR stays Draft and unmerged.
+- `node --test modules/code-analysis/test/*.test.mjs`: 444 pass, 0 fail, 0 skipped.
+- Counterexamples: baseline 102/104 (two non-discriminative preservation checks on an already-wrong item); candidate 136/136 with all eight kinds covered.
+- Canonical ZIP `/tmp/archify-stage2.zip`, SHA256 `5b3ee9f516b19c20004b36f32313f3650a820a446e6ca9d9907f89cb7e18e58e`, built with official Node 22 / zlib `1.3.1-e00f703`, committed as `archify.zip` in `c10ea384c`.
+- Fresh unpack + `npm ci` replayed the AsRef fixture, `gin-hijack`, `echo-remove-custom-method` and `tracing-subscriber-event-enabled`. Identities `rust-syn@2.0.119` rev 8 / `rust-source-direct-v8` and `go-parser@1.27.2` rev 6 / `go-source-direct-v4`; positions matched the batch runs. `fmt/mod.rs:402` remains the documented miss.
+- Evidence: `evidence/stage2-baseline`, `stage2-final`, `comparison`, `asref-local`, `stage2-replay`, `readers`; README has per-scope tables and commands.
 
-## Limits and next problem
+## Most worthwhile next step
 
-Remaining misses are macro-argument calls (`clap`), external embedded interface implementations (`gin`), and field receivers whose generic name changes between struct and impl, plus macro-produced receivers (`tracing` `layered.rs`, `fmt/mod.rs`).
-
-The most worthwhile next problem is substitution through renamed generics: `Layered<L, I, S = I>` stores `inner: I`, while the impl is `impl<S> Subscriber for Layered<L, S>`. Mapping impl parameters to struct parameters at the type-hint layer would recover several currently missed calls without a broader receiver heuristic.
-
-## Attribution
-
-Benchmark design, scoring, extractor/query changes and tests were written in this session on top of the team baselines. Upstream repositories and commits are the work of their maintainers.
+Extend Rust source capture into macro bodies and arguments for calls whose receiver is otherwise identifiable. Four of the eight remaining misses come from `macro_rules! layer_impl_body` (`layer/mod.rs:1609`), `try_lock!` (`reload.rs:139`), `ok!(...)` (`value_parser.rs:658`) and the `feature!`-gated `fmt/mod.rs:402`. Source-level token scanning can recover them without a full macro-expansion or type-checking backend; the bytes forwarding misses remain a separate, smaller rule.
