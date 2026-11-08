@@ -1,6 +1,6 @@
 # Go/Rust real-change investigation batch (2026-11-08)
 
-**Draft, not merged:** [#1290](https://github.com/tt-a1i/archify/pull/1290), head `c54b0f04dca8e1f52a158a6cde2ddcd10c1d2866`, base `codex/go-rust-batch-baseline` (`70bdf0227`, merge of Go #1285 and Rust #1288). Review order: #1289 merges both baselines; this PR targets that merged branch. No merge, no `labs/code-analysis` update, no live installation.
+**Draft, not merged:** [#1290](https://github.com/tt-a1i/archify/pull/1290), head `c5616d34d`, base `codex/go-rust-batch-baseline` (`70bdf0227`, merge of Go #1285 and Rust #1288). Review order: #1289 merges both baselines; this PR targets that merged branch. No merge, no `labs/code-analysis` update, no live installation.
 
 ## Question
 
@@ -76,14 +76,14 @@ python3 benchmarks/code-analysis-go-rust-investigation-batch-20261108/run.py \
   --include-reserved
 ```
 
-The committed `evidence/final/summary.json` and `evidence/reserved/summary.json` are authoritative; full query JSON is regenerated locally by the runner (up to ~1 MB per paired question) and is not committed.
+The committed `evidence/final/summary.json` and `evidence/reserved/summary.json` are authoritative. The evidence tree (~18 MB) also commits the full paired-query JSON, exact command and stderr for each run so results can be inspected without rerunning.
 
 ## Verification
 
 - `node --test modules/code-analysis/test/*.test.mjs`: 432 pass, 0 fail, 0 skipped.
 - `archify.zip` SHA256 `0776f4264d29d8b886c1c7d3238fa776306afb80a03524abcd62cc925b88c0d5`, rebuilt with official Node 22 (zlib `1.3.1-e00f703`) and byte-identical on a second build.
 - Unpacked ZIP replayed `certmagic-store` (3 direct, 9 interface) and `tracing-subscriber` (1 reference, caller `event`) with the same results as source. The unpacked module dependencies were installed with `npm install --omit=dev` before replay.
-- CI run [42491022941](https://github.com/tt-a1i/archify/actions/runs/42491022941) for head `eaa06802a`.
+- CI run [42492692929](https://github.com/tt-a1i/archify/actions/runs/42492692929) for head `c5616d34d` completed successfully; only the two deploy jobs were skipped.
 
 ## Limits and next problem
 
