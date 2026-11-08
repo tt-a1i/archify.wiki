@@ -1,6 +1,6 @@
 # Rust trait impl call evidence
 
-**Validated in Draft, not Labs:** [#1286](https://github.com/tt-a1i/archify/pull/1286), final head `0e1fe6f4cd8b4484f0595ceda3e56f455fb2b80d`, targets the #1283 source branch `codex/code-analysis-labs-integration-review-20261108`. No merge, approval, release, installation or `labs/code-analysis` update. Validation commit `38f82efd2` passed run [42467009838](https://github.com/tt-a1i/archify/actions/runs/42467009838) in full. Final head `0e1fe6f4c` (report/evidence only) passed run [42467648337](https://github.com/tt-a1i/archify/actions/runs/42467648337) on attempt 2; attempt 1 hit one unrelated browser layout flake. Deploy jobs were skipped by design.
+**Validated in Draft, not Labs:** [#1286](https://github.com/tt-a1i/archify/pull/1286), final head `7d228fb5c849c370b09ae2d1a2d315b1c9e01ee4`, targets the #1283 source branch `codex/code-analysis-labs-integration-review-20261108`. No merge, approval, release, installation or `labs/code-analysis` update. Validation commit `38f82efd2` passed run [42467009838](https://github.com/tt-a1i/archify/actions/runs/42467009838) in full. Final head `7d228fb5c` (target-column scoring) passed run [42469411573](https://github.com/tt-a1i/archify/actions/runs/42469411573) on attempt 1 with 19 successful jobs; only the two deploy jobs were skipped.
 
 ## Question
 
@@ -28,7 +28,7 @@ The bytes count is reported under both scopes:
 
 The source-answer miss is `src/buf/buf_impl.rs:2374`, a definite call inside a `Buf` default-method body that the current call inventory does not scan. It is a retained product gap, not a wrong target or a trait-resolution miss.
 
-Each returned result is graded on call range, target declaration, owning trait and, when determined, implementation type:
+Each returned result is graded on call range, target declaration `file:line:column`, owning trait and, when determined, implementation type:
 
 | Result | Call range | Target declaration | Owning trait | Impl type | Status |
 | --- | --- | --- | --- | --- | --- |
@@ -36,7 +36,7 @@ Each returned result is graded on call range, target declaration, owning trait a
 | bytes `ret.put((&mut self.b).take(...))` | `src/buf/chain.rs:185:13-185:53` | `src/bytes_mut.rs:1300:5` | `BufMut` | `BytesMut` | correct |
 | log `kvs.into_kvs()` | `src/__private_api.rs:101:9-101:23` | `src/__private_api.rs:17:12` | `KVs` | unverified | correct |
 
-Baseline `0c81af0e` reports 0 known references and no candidate coverage. The log result proves `KVs::into_kvs` use but not the runtime impl, so its implementation type stays unverified.
+Per-call CLI targets expose no end position, so `target-end` stays unverified for all three rather than being inferred from another record. Baseline `0c81af0e` reports 0 known references and no candidate coverage. The log result proves `KVs::into_kvs` use but not the runtime impl, so its implementation type stays unverified.
 
 Example: `BytesMut::put` at `src/bytes_mut.rs:1300` changed; `ret.put(&mut self.a)` at `src/buf/chain.rs:184` reaches that impl because `ret` is a local `crate::BytesMut`.
 
@@ -48,12 +48,13 @@ The log reference-self impl (`src/__private_api.rs:25`) is head-only because its
 - Fixture negative control swaps `<A as Left>::act` to `Right::act`; scoring must fail on declaration range. The runner exits nonzero otherwise.
 - Real-result same-named wrong target: replace `src/buf/chain.rs:184`'s target with `src/buf/buf_mut.rs:202` (`BufMut::put`). The scorer rejects it with `declaration-range` and `implementation-type`.
 - Real-result same-line different call: replace `src/buf/chain.rs:185`'s range with the nested `.take(...)` call at `185:21-185:52`, keeping the target. The scorer rejects it with `call-range` only.
+- Real-result target column only: change `src/buf/chain.rs:184`'s target column from `5` to `6`, keeping call range, target file, line, trait and implementation type fixed. The scorer rejects it with `declaration-range` only.
 - rust-analyzer `1.89.0` Go to Definition: both bytes calls go to `src/bytes_mut.rs:1300`; the log generic call goes to the trait declaration `src/__private_api.rs:17`, not an impl.
 - Unpacked `archify.zip` SHA256 `5c9687d0fb0fe1ade96defa923e6f7d1c7eb2822d29b12b647b8d9b1d31e35e1` reproduces the source run exactly. Rebuilding at `38f82efd2` with Node 22.23.3 produced the identical hash.
 
 ## CI record
 
-Run 42465518271 at `3a1ac77a` first failed in `full-regression (2)` because the self-bootstrap test's `spawnSync` hit its 20 s limit (`ETIMEDOUT`, assertion `null !== 0`); no byte or schema comparison ran. The same commit passed on rerun, including the downstream `test (22)` gate. Validation commit `38f82efd2` passed run 42467009838 in full. Final head `0e1fe6f4c` passed run 42467648337 on attempt 2; attempt 1 failed one browser layout assertion (`reader-layout-browser.test.mjs:657`, compact Sequence SVG bottom 557.5 outside a 480 px viewport) that also passed at `38f82efd2`. The module-suite timeout cause and the browser first-attempt cause remain unknown. The failure excerpt is in `benchmarks/code-analysis-rust-trait-change/evidence/ci-full-regression-2-attempt1.txt`.
+Run 42465518271 at `3a1ac77a` first failed in `full-regression (2)` because the self-bootstrap test's `spawnSync` hit its 20 s limit (`ETIMEDOUT`, assertion `null !== 0`); no byte or schema comparison ran. The same commit passed on rerun, including the downstream `test (22)` gate. Validation commit `38f82efd2` passed run 42467009838 in full. Intermediate report commit `0e1fe6f4c` passed run 42467648337 on attempt 2 after one browser layout flake. Final head `7d228fb5c` passed run 42469411573 on attempt 1 with 19 successful jobs. The module-suite timeout cause and the intermediate browser first-attempt cause remain unknown. The failure excerpt is in `benchmarks/code-analysis-rust-trait-change/evidence/ci-full-regression-2-attempt1.txt`.
 
 ## Limits
 
