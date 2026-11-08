@@ -45,4 +45,4 @@ Baseline package follow-up: at [#1255 head b7338e0b1](https://github.com/tt-a1i/
 
 Go follow-up: [Draft validation and source-oracle correction](Code-Analysis-Go-Direct-Calls). The initial Chi presenter alias expectation was inconsistent with its nested module declaration and is retained as an explicit oracle correction. A valid real grpc alias is separately supplemental. Baseline #1255 rejection results remain historical; they do not describe #1256. Rust follow-up: [Draft #1258 source/ZIP validation and explicit Cargo/cfg/trait limits](Code-Analysis-Rust-Direct-Calls). Historical baseline rejection does not describe this Draft.
 
-JS/TS follow-up [#1271](Code-Analysis-ESM-Forwarding) at0e41f1e7f extends #1270 without moving any capability into Labs. Local397/397, package62/62; final-head CI42427971892 remains in progress and is recorded separately.
+JS/TS follow-up [#1271](Code-Analysis-ESM-Forwarding) at0e41f1e7f extends #1270 without moving any capability into Labs. Local397/397, package62/62; final-head CI42427971892 completed success (actual module397/397, zero skips), recorded separately.
