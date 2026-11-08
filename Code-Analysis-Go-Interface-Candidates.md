@@ -1,6 +1,6 @@
 # Go interface-mediated candidates for a changed concrete method
 
-**Validated in Draft, not Labs:** [#1285](https://github.com/tt-a1i/archify/pull/1285), head `e44da789cc52480bf56aac44ef9dbac6bdd9f499`, starts at #1284's source branch `codex/code-analysis-go-gopls-eval` from `59f1a80058c5e5fd8859be960b436a05a799d8e7` and targets that branch. No approval, merge, release, installation or `labs/code-analysis` update.
+**Validated in Draft, not Labs:** [#1285](https://github.com/tt-a1i/archify/pull/1285), head `209f4857c4b746a4f0ac6fd88bdd449ae2d2e080`, starts at #1284's source branch `codex/code-analysis-go-gopls-eval` from `59f1a80058c5e5fd8859be960b436a05a799d8e7` and targets that branch. No approval, merge, release, installation or `labs/code-analysis` update.
 
 ## The next source step
 
@@ -73,10 +73,11 @@ The concrete-reference sets agree in every study. Interface-method references ar
 
 - **Local:** `npm test` 19/19; code-analysis suite 424/424 with zero skips. New tests cover direct/candidate separation, no runtime claim, full method-set rejection (`HttpFs`-style), T/\*T flags, sibling interfaces, promoted wrappers, package-test calls and the old-capture unavailable path.
 - **Source CLI:** the fixed benchmark exits 0 for A/B/C with all source-first positions, wrong = 0, missed = 0, no duplicate candidates.
+- **Source identity:** every displayed direct call and all 15 previous-round candidates match the source answer on repository version, target file, declaration anchor and owning type; all 38 Afero candidates match too. The same-named `Gatherer.Gather` -> `TransactionalGatherer.Gather` swap is rejected, as are the four independent field controls. Per-item tables: `identity-recheck.md`.
 - **ZIP:** unpacked `archify.zip` SHA256 `835c60ed21a21b16cf2be50528f24c07644539cf039be6dc56804143fd6a53de` produces a byte-identical normalized `summary.json` to the source CLI. The extracted tree needs the normal Code Analysis dependencies; the ZIP does not vendor them.
-- **Remote:** [CI run 42457781426](https://github.com/tt-a1i/archify/actions/runs/42457781426) succeeded at `e44da789c` (test, full-regression, browser-regression, Windows portability, package smoke, zip-freshness, website; deploy jobs skipped by design).
+- **Remote:** [CI run 42459007509](https://github.com/tt-a1i/archify/actions/runs/42459007509) succeeded at `209f4857c` (test, full-regression, browser-regression, Windows portability, package smoke, zip-freshness, website; deploy jobs skipped by design).
 - **Integration:** Draft only; no merge, approval, release, installation or Labs update.
 
-Reproduction: `python3 benchmarks/code-analysis-go-interface-candidates/run.py` with the source or ZIP CLI, the #1284 baseline CLI at `59f1a8005`, preserved snapshots at the fixed commits, and optional gopls. `evidence/summary.json` contains the per-position classification; repository paths are recorded relative to each checkout.
+Reproduction: `python3 benchmarks/code-analysis-go-interface-candidates/run.py` with the source or ZIP CLI, the #1284 baseline CLI at `59f1a8005`, preserved snapshots at the fixed commits with a readable Git identity, and optional gopls. `evidence/summary.json` contains the per-position classification and negative-control result; `identity-recheck.md` itemizes direct calls and candidates.
 
 Decision input: keep improving the built-in parser. Method-set edges answer "which interface positions should I inspect and why" without claiming runtime identity; adopting gopls is not required.
