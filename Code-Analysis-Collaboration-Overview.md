@@ -100,3 +100,7 @@ Shared `archify.zip` edits are generated-artifact overlap, not proof that source
 ## Explicit ESM forwarding follow-up — 8 November2026
 
 [Draft #1271](https://github.com/tt-a1i/archify/pull/1271), `0e41f1e7fef84e19776305cfc8630311ff01e814`, is the tenth native stack #1262 layer above #1270. All nine lower heads and PR ownership remain unchanged. [Frozen Redux questions, implementation-body audit, real source change and ZIP evidence](Code-Analysis-ESM-Forwarding). Local module397/397, extracted62/62, zero skips; final-head CI42427971892 completed success (actual module397/397, zero skips). Real source orientation gains API-barrel navigation and selected known callers; returned-function flow remains missing. No approval, merge, release or installation.
+
+## Java captured parent context — 8 November 2026
+
+[Draft #1272](https://github.com/tt-a1i/archify/pull/1272), b5b14e8a9666a4a92e8a71d844f788bb28041c56, is the eleventh native stack #1262 layer above #1271. Original histories, ten actual lower heads and PR ownership remain. [Source answers, real wrong-target correction, compiler scope and ZIP evidence](Code-Analysis-Java-Captured-Parents). Local401/401 and extracted48/48 pass, zero skips; final-head CI42432297712 is in progress. Four Commons calls now reach implementations, a wrong compatibility target is withheld, and two legitimate cross-module calls remain known misses. No approval, merge, release or installation.
