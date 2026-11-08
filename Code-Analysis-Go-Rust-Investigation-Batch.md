@@ -1,6 +1,6 @@
 # Go/Rust real-change investigation batch (2026-11-09)
 
-**Draft, not merged:** [#1290](https://github.com/tt-a1i/archify/pull/1290), head `c10ea384c`, base `codex/go-rust-batch-baseline` (`70bdf0227`, merge of Go #1285 and Rust #1288). Review order: #1289 merges both baselines; this PR targets that merged branch. Started from the reviewed head `ac36a4ab0`. No merge, no `labs/code-analysis` update, no live installation.
+**Draft, not merged:** [#1290](https://github.com/tt-a1i/archify/pull/1290), head `021a3898a`, base `codex/go-rust-batch-baseline` (`70bdf0227`, merge of Go #1285 and Rust #1288). Review order: #1289 merges both baselines; this PR targets that merged branch. Started from the reviewed head `ac36a4ab0`. No merge, no `labs/code-analysis` update, no live installation.
 
 This stage reproduces and fixes a wrong Rust target, extends generic field receivers and defaulted owner methods, keeps Go interface evidence for external embedded methods, and re-runs the same 20 real questions on both revisions. Every number below comes from the same query set, sample roots and call positions.
 
@@ -14,13 +14,15 @@ On real Go and Rust changes, does the normal change query answer four things: wh
 | --- | --- | --- |
 | Batch base | `70bdf0227` | merge of Go #1285 and Rust #1288 |
 | Reviewed head / stage baseline | `ac36a4ab0` | Rust v7 / adapter 7, Go v3 / adapter 6 |
-| Candidate | `c10ea384c` | Rust v8 / adapter 8, Go v4 / adapter 6 |
+| Candidate | `021a3898a` | Rust v8 / adapter 8, Go v4 / adapter 6 |
+
+Remote state was re-checked at the end of the stage: #1290 Draft, base #1289 still at `70bdf0227` and unmerged; `origin/labs/code-analysis` still `bf0a29e76` (2026-11-04); `origin/main` advanced only with DSH docs (#1291/#1294) and has no `archify/modules/code-analysis` change since branch point `654da74e0`.
 
 Sample trees are independent `git worktree` checkouts at fixed base/head commits. No project build or test was executed. Go used Go 1.27.2, default `GOOS/GOARCH`, cgo disabled. `clap`, `tracing`, `ripgrep` and `bytes` were read with a generated `Cargo.lock` because the extractor uses `--locked`.
 
 ## Cases and change groups
 
-Twenty cases and 86 expected call positions: the earlier 12 plus 8 new/frozen cases. New repositories relative to the 12-case batch: `spf13/cobra`, `labstack/echo`, `urfave/cli`, `BurntSushi/ripgrep`, `tokio-rs/bytes`. Eleven new base/head groups plus two regression groups; two questions from one pair count once.
+Twenty cases and 86 expected call positions: the earlier 12 (still exactly 73 positions, unchanged) plus 8 new/frozen cases (13 positions). New repositories relative to the 12-case batch: `spf13/cobra`, `labstack/echo`, `urfave/cli`, `BurntSushi/ripgrep`, `tokio-rs/bytes`. Thirteen new base/head groups plus two regression groups; two questions from one pair count once.
 
 | Group | Cases |
 | --- | --- |
@@ -86,16 +88,17 @@ The extractor now records trait method return hints, substitutes impl arguments,
 
 - `echo-remove-custom-method` (reserved Go) matched exactly: definition `router.go:226`, call `860:2`, caller `setHandler:859` method.
 - `bytes-truncate-zero` (reserved Rust) matched exactly: definition `src/bytes.rs:569`, call `599:9`, caller `clear:598` method.
-- Two readers who had not seen answer keys reproduced both keys from CLI output and source alone. Their reported gaps were display limits (no transitive callers, no argument analysis, tests outside the capture profile), not coordinate errors. Reports: `evidence/readers`.
+- Two readers who had not seen answer keys reproduced both keys from CLI output and source alone. Their reported gaps were display limits (no transitive callers, no argument analysis, tests outside the capture profile), not coordinate errors.
+- A third reviewer, with no CLI and no answer key, re-froze the bytes reserved case from the two source trees alone: same definition `src/bytes.rs:569`, same production call `599:9`, caller `clear:598`. Reports: `evidence/readers`.
 
 ## Verification
 
 - `node --test modules/code-analysis/test/*.test.mjs`: 444 pass, 0 fail, 0 skipped.
-- Counterexamples: baseline 102/104 (two non-discriminative preservation checks on an already-wrong item); candidate 136/136 with all eight kinds covered.
+- Counterexamples: baseline 102/104 (two non-discriminative preservation checks on an already-wrong item); candidate 136/136 with all eight kinds covered. Of the candidate checks, 29 were not applicable because the mutation had no record to act on (8 delete-target, 9 promote-candidate, 10 omit-target-file, 2 wrong-declaration); the baseline had 20.
 - Canonical ZIP `/tmp/archify-stage2.zip`, SHA256 `5b3ee9f516b19c20004b36f32313f3650a820a446e6ca9d9907f89cb7e18e58e`, built with official Node 22 / zlib `1.3.1-e00f703`, committed as `archify.zip` in `c10ea384c`.
 - Fresh unpack + `npm ci` replayed the AsRef fixture, `gin-hijack`, `echo-remove-custom-method` and `tracing-subscriber-event-enabled`. Identities `rust-syn@2.0.119` rev 8 / `rust-source-direct-v8` and `go-parser@1.27.2` rev 6 / `go-source-direct-v4`; positions matched the batch runs. `fmt/mod.rs:402` remains the documented miss.
 - Evidence: `evidence/stage2-baseline`, `stage2-final`, `comparison`, `asref-local`, `stage2-replay`, `readers`; README has per-scope tables and commands.
-- CI run [42502359214](https://github.com/tt-a1i/archify/actions/runs/42502359214) for head `c10ea384c` completed successfully; only deploy jobs were skipped. PR stays Draft and unmerged.
+- CI run [42502359214](https://github.com/tt-a1i/archify/actions/runs/42502359214) for head `021a3898a` completed successfully; only deploy jobs were skipped. PR stays Draft and unmerged.
 
 ## Most worthwhile next step
 
