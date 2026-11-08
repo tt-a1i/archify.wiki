@@ -95,6 +95,7 @@ The extractor now records trait method return hints, substitutes impl arguments,
 - Canonical ZIP `/tmp/archify-stage2.zip`, SHA256 `5b3ee9f516b19c20004b36f32313f3650a820a446e6ca9d9907f89cb7e18e58e`, built with official Node 22 / zlib `1.3.1-e00f703`, committed as `archify.zip` in `c10ea384c`.
 - Fresh unpack + `npm ci` replayed the AsRef fixture, `gin-hijack`, `echo-remove-custom-method` and `tracing-subscriber-event-enabled`. Identities `rust-syn@2.0.119` rev 8 / `rust-source-direct-v8` and `go-parser@1.27.2` rev 6 / `go-source-direct-v4`; positions matched the batch runs. `fmt/mod.rs:402` remains the documented miss.
 - Evidence: `evidence/stage2-baseline`, `stage2-final`, `comparison`, `asref-local`, `stage2-replay`, `readers`; README has per-scope tables and commands.
+- CI run [42502359214](https://github.com/tt-a1i/archify/actions/runs/42502359214) for head `c10ea384c` completed successfully; only deploy jobs were skipped. PR stays Draft and unmerged.
 
 ## Most worthwhile next step
 
