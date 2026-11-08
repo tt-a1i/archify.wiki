@@ -117,3 +117,8 @@ Shared `archify.zip` edits are generated-artifact overlap, not proof that source
 ## Cumulative Rust / six-language composition — Draft #1279
 
 [Reproduction, source path and validation states](Code-Analysis-Lifetime-Combined). Head996e073de preserves original#1273/196dd3569 and independent#1277/915d528e5 as merge parents4e684e491. Native stack#1262 has13published layers; all12lower heads/PR membership unchanged. Source and ZIP replay all6languages:96CLIcommands/distribution,32rawcaptures,63questions,170module files; local410/410, extracted74/74, package63pass/2environment skips. [Final-head CI42442200073](https://github.com/tt-a1i/archify/actions/runs/42442200073) succeeded at996e073de; actual analysis job128613639512 executed410/410 with zero skips. Labs/#1252 unchanged, original contributor histories retained, no approval/merge/release/installation. Scope is source evidence with explicit unknowns; no new independent compiler/LSP audit or blind corpus is claimed.
+
+## Go interface declaration anchors — 8 November 2026
+
+[Draft #1284](https://github.com/tt-a1i/archify/pull/1284), `a54a75edf3d985f22ece5e49034112b96dd35488`, starts at candidate #1283/`0c81af0ea` and targets the #1283 source branch rather than Labs. [Fixed Echo/client_golang before/after, gopls comparison, ZIP acceptance and remaining implementation-edge gap](Code-Analysis-Go-Interface-Methods). Interface-typed calls now reach a captured declaration; six Echo and nine client_golang references become correct with zero wrong targets, and 734/501 repo-wide bindings appear. Local module417/417, zero skips. gopls remains an oracle only. No approval, merge, release, installation or Labs update.
+

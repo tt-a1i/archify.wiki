@@ -36,3 +36,9 @@ See the [collaboration overview](Code-Analysis-Collaboration-Overview) for origi
 
 
 [Draft #1250](https://github.com/tt-a1i/archify/pull/1250) now composes #1222/#1223 onto #1244, preserving original commit ancestry and attribution. See the [team overview](Code-Analysis-Collaboration-Overview) for exact heads, scope and the reproduced baseline test failure. Original PRs remain open; no merge or approval occurred.
+
+
+## Go interface declaration anchors — 8 November 2026
+
+[Draft #1284](https://github.com/tt-a1i/archify/pull/1284), head `a54a75edf3d985f22ece5e49034112b96dd35488`, starts at #1283/`0c81af0ea` and targets the #1283 source branch, not Labs. [Fixed Echo/client_golang questions, gopls comparison and reproduction](Code-Analysis-Go-Interface-Methods). Six and nine interface-mediated references now reach the captured declaration with no wrong targets; the changed concrete implementation still reports only direct callers. Review: is a declaration anchor with explicitly unknown runtime dispatch useful without implying implementation impact?
+
