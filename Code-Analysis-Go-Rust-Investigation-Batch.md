@@ -117,7 +117,7 @@ Normal and ZIP runs produced the same snapshot IDs and call results. The ZIP raw
 - Full batch: 56/73 calls found, 0 wrong, 17 missed, 0 extras; 56 counterexample checks passed with full coverage.
 - Baseline and candidate used the same cases, sample roots and call positions; the per-case comparison is committed.
 - ZIP replay matches the normal candidate CLI for the counterexample and both representative real questions.
-- CI run pending on head `ac36a4ab0`; this line will be updated when it completes.
+- CI run [42496860443](https://github.com/tt-a1i/archify/actions/runs/42496860443) for head `ac36a4ab0` completed successfully; only the deploy jobs were skipped. PR stays Draft and unmerged.
 
 ## Limits and next problem
 
