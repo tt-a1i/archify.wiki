@@ -1,6 +1,6 @@
 # Rust lifetime-only inherent source navigation
 
-Snapshot:8November2026. [Draft #1277](https://github.com/tt-a1i/archify/pull/1277), head915d528e584a6343ab79284bd274ed11762cf9c9, is independently owned above Rust[#1270](Code-Analysis-Rust-Concrete-Instantiations)/3f42ee34b. The latest cumulative six-language candidate remains Java[#1273](Code-Analysis-Java-Project-Dependencies)/196dd3569; composition is subsequent work preserving both histories. Native stack#1262 stays12layers through1273. Labs bf0a29e7 is unchanged; no approval, merge, release or installation.
+Snapshot:8November2026. [Draft #1277](https://github.com/tt-a1i/archify/pull/1277), head915d528e584a6343ab79284bd274ed11762cf9c9, is independently owned above Rust[#1270](Code-Analysis-Rust-Concrete-Instantiations)/3f42ee34b. The latest cumulative six-language candidate is now [Draft#1279](Code-Analysis-Lifetime-Combined)/996e073de, preserving this original history together with Java#1273/196dd3569. Native stack#1262 has13layers; independent#1277 retains its own owner/base. Labs bf0a29e7 is unchanged; no approval, merge, release or installation.
 
 ## One developer investigation
 
