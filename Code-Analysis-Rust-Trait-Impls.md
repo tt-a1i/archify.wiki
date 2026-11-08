@@ -1,6 +1,6 @@
 # Rust trait impl call evidence
 
-**Validated in Draft, not Labs:** [#1286](https://github.com/tt-a1i/archify/pull/1286), head `3a1ac77a8f1855457ecb660e8f8280e34f8e337b`, targets the #1283 source branch `codex/code-analysis-labs-integration-review-20261108`. No merge, approval, release, installation or `labs/code-analysis` update.
+**Validated in Draft, not Labs:** [#1286](https://github.com/tt-a1i/archify/pull/1286), head `3a1ac77a8f1855457ecb660e8f8280e34f8e337b`, targets the #1283 source branch `codex/code-analysis-labs-integration-review-20261108`. No merge, approval, release, installation or `labs/code-analysis` update. CI [run 42465518271](https://github.com/tt-a1i/archify/actions/runs/42465518271) succeeded at `3a1ac77a8` (test 18/20/24, full-regression, browser-regression, Windows portability, package smoke, zip-freshness, website); deploy jobs were skipped by design.
 
 ## Question
 
