@@ -1,5 +1,7 @@
 ## Code Analysis review map
 
+**Current cumulative Labs review (9 November 2026).** [Draft #1301](https://github.com/tt-a1i/archify/pull/1301) compares the v14 product tree directly against Labs at `bf0a29e76`. It preserves the earlier contributors' commits. [#1283](https://github.com/tt-a1i/archify/pull/1283) remains an overlapping earlier proposal with downstream branches. The [integration replay and evidence index](https://github.com/tt-a1i/archify/blob/2877c1576610fe171c562f37cc53c5d6bb77e91a/benchmarks/code-analysis-labs-review/README.md) covers six source/package smoke cases and links the original research records. Review has been requested. The table below records the earlier review map.
+
 Snapshot: 6 November 2026. These links organize review questions and evidence; they do not establish approval or readiness. All listed author PRs are open Drafts. Check each current head and discussion before review. Labs base at this snapshot is [`bf0a29e7`](https://github.com/tt-a1i/archify/tree/bf0a29e7664f52973d06a8e6a608df2db1ecbd39).
 
 | Concern | PR and dependency | Evidence | Review decision |
