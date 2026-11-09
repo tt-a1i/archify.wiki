@@ -1,5 +1,28 @@
 # Code Analysis language capabilities
 
+## 当前能力与使用边界 · 2026-11-09
+
+共享 Labs 固定在 `bf0a29e76`，有 JS/TS、Python、Java 源码适配器。下表描述六语言实验候选的调查能力。Go、Rust 以及表中引用的其他语言增强仍属 Draft。最近核对到 #1298 的 `3ab78d5be`；各语言实测沿用各自报告中的固定版本。[Labs 适配器目录](https://github.com/tt-a1i/archify/tree/bf0a29e76/archify/modules/code-analysis/extract) · [候选 PR](https://github.com/tt-a1i/archify/pull/1298)
+
+| 语言 | 已验证的调查路径 | 还需读者核查的边界 |
+| --- | --- | --- |
+| JavaScript | Prettier 的变更可沿稳定函数引用和默认导入找到已知调用方。 | 工厂返回值、回调身份和动态加载仍可能未知。[实测](https://github.com/tt-a1i/archify/tree/3ab78d5be/benchmarks/code-analysis-js-default-reference-calls) |
+| TypeScript | Redux 的公共导入可穿过显式 ESM 转发，定位到实现体，并区分重载签名。 | 工厂返回的 reducer 后续由谁调用仍有遗漏。别名解析依赖采集到的配置。[实测](Code-Analysis-ESM-Forwarding) |
+| Python | Jinja 的公开函数可从调用点经包入口的一次显式再导出跳到实现。 | 运行时生成的 callable、装饰器和 Flask LocalProxy 等动态成员关系需额外证据。[实测](Code-Analysis-Python-Reexports) |
+| Java | Commons Lang 的受限静态方法和 SLF4J 声明的直接 Maven 项目依赖可导航到源文件。 | 同参数个数的重载、完整 classpath、虚调用和运行时 provider 选择仍需核实。[实测](Code-Analysis-Java-Project-Dependencies) |
+| Go | 从具体方法变更可反查直接调用与接口候选。gin 可定位经过外部嵌入接口的调用现场。 | 外部声明可能没有已采集的源码锚点；接口使用不能确定运行时接收者。[实测](Code-Analysis-Go-Rust-Investigation-Batch) |
+| Rust | bytes 可追踪 trait 默认方法和有明确展开来源的宏模板。futures 可沿本地 helper 的闭包参数约束找到 trait 声明。 | cfg、宏、泛型及作用域会限制覆盖。#1298 在下述同名类型反例中给出了错误目标。[实测](https://github.com/tt-a1i/archify/tree/3ab78d5be/benchmarks/code-analysis-rust-trait-forwarding-20261109/evidence/revision-v13) |
+
+**如何阅读查询结果。** 调用位置说明表达式写在哪里；目标声明说明静态证据能绑定到谁；接口或 trait 候选仍可能有多个运行时实现。先核对版本、构建配置、选取的文件、解析错误和输出截断。即使文件已采集，目标也可能解析失败。`partial` 下仍可能有有效导航；空列表只能说明该范围内没有返回已知引用。
+
+**固定样本。** 在同一批 20 道 Go/Rust 题中，#1298 的 Go 命中 62/62 个预列位置，Rust 命中 19/24。Go 的数字包含 5 个只能确认外部接口调用现场的结果。这批题被反复用于回归，其分母只涵盖预列位置。六种语言尚无统一的陌生仓库准确率、完整影响范围或审查耗时收益数据。[逐题对照](https://github.com/tt-a1i/archify/blob/3ab78d5be/benchmarks/code-analysis-rust-trait-forwarding-20261109/evidence/revision-v13/comparison-final.json)
+
+**已复现的错误目标。** 在 `3ab78d5be`，若 helper 声明于 `provider`，签名接收 `impl FnOnce(&Item)`，而调用方也有自己的 `Item::mark`，闭包 `|x| x.mark()` 可被错误计为调用方同名方法的引用。已通过两个可编译运行的版本和正常变更查询复现。验证后续修订时要分别改动两个定义：只有 `provider::Item::mark` 应返回该闭包引用。[跟踪分支](https://github.com/tt-a1i/archify/pull/1298)
+
+**后续维护。** 遇到影响实际审查的错指或遗漏时，补上版本、真实问题、源码位置和查询结果。修复后记录首次通过复验的版本。预期未知可长期保留；固定样本、独立新案例和运行时证据分别注明。
+
+## Historical evidence through 8 November 2026
+
 Snapshot: 8 November 2026. **In Labs**, **validated in Draft**, and **unsupported** are distinct states. A Draft result is not approval, merge, release or installation.
 
 Shared Labs: `bf0a29e7664f52973d06a8e6a608df2db1ecbd39`. Preserved shared baseline: [Draft #1252](https://github.com/tt-a1i/archify/pull/1252), `93378351dc97768fd7e0882a50f32ecc7a34e2a6`. It retains [#1250](https://github.com/tt-a1i/archify/pull/1250), the original A1/A2 contributor commits and previous language contributions. The [collaboration overview](Code-Analysis-Collaboration-Overview) records original contributors and separately owned work. Those PRs remain unchanged.

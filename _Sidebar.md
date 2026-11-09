@@ -4,6 +4,8 @@
 - [Code Analysis](https://github.com/tt-a1i/archify/wiki/Code-Analysis-%C2%B7-One-Page)
 - [One Page 模板](https://github.com/tt-a1i/archify/wiki/One-Page-%E6%A8%A1%E6%9D%BF)
 
+- [六种语言的分析能力与边界](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Language-Capabilities)
+
 - [Code Analysis 验证与复现](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Reliable-Investigation)
 
 - [Code Analysis 团队协作总览](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Collaboration-Overview)
