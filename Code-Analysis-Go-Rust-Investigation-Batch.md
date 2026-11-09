@@ -100,6 +100,57 @@ The extractor now records trait method return hints, substitutes impl arguments,
 - Evidence: `evidence/stage2-baseline`, `stage2-final`, `comparison`, `asref-local`, `stage2-replay`, `readers`; README has per-scope tables and commands.
 - CI run [42502359214](https://github.com/tt-a1i/archify/actions/runs/42502359214) for head `021a3898a` completed successfully; only deploy jobs were skipped. PR stays Draft and unmerged.
 
+## Rust macro-argument stage (2026-11-09)
+
+**Draft, not merged:** [#1296](https://github.com/tt-a1i/archify/pull/1296), head `77d0aae23`, base `codex/go-rust-investigation-batch` at `021a3898a` (Draft #1290, which depends on #1289). Started from `021a3898a`. No merge, no `labs/code-analysis` update, no live installation.
+
+The previous stage listed token scanning as the next step. This stage tested that premise: a macro can discard, duplicate or rewrite its argument, so a name found inside a macro is not by itself a call. The delivered mechanism therefore traverses a local `macro_rules!` argument in place only when all of the following are proven from captured source:
+
+- exactly one definition of the name exists across the selected crates;
+- the definition is textually visible at the callsite (same module and earlier, an earlier ancestor module, or an earlier sibling `#[macro_use] mod`);
+- no import or glob between the callsite and the definition shadows the name, and no enclosing block does either;
+- every rule matcher is a single `$x:expr` and every expansion uses `$x` exactly once outside `$(...)` repetition and nested macro groups.
+
+Accepted calls carry `macroEvidence: [{name, definition, argumentUse: "once", expansion: "preserved"}]`; everything else stays opaque. Model `rust-source-direct-v9` / adapter revision 9. The first draft used a bare-name lookup; independent review found that an imported external macro could be attributed to an unrelated local definition of the same name, so scope, import and block shadow checks were added.
+
+### Four frozen sites
+
+| Site | Frozen source answer | Result |
+| --- | --- | --- |
+| clap `ok!` | argument used once as the `match` scrutinee | **fixed**: `value_parser.rs:658:25` resolves with `ok` evidence |
+| tracing `layer_impl_body!` | one call expands into two generated impl methods | still unknown: macro-item expansion |
+| tracing `try_lock!` | method call is outside the macro; file not captured | still unknown: guard/deref receiver plus cfg-gated capture |
+| tracing `feature!` | cfg-transparent item wrapper around modules | still unknown: cfg-wrapper traversal |
+
+Only the `ok!` class is claimed. The other three are recorded with the mechanism each needs instead of being promoted by token scanning.
+
+### Two unrelated real changes
+
+Both clap changes were selected after the rule was designed, and their answers were frozen before the candidate ran.
+
+| Case | Changed definition | v8 references | v9 references | Wrong targets |
+| --- | --- | --- | --- | --- |
+| A | `Parser::parse_long_arg` (763) | 0 | 1 at `149:44` | 0 |
+| A | `Parser::parse_short_arg` (882) | 0 | 1 at `219:44` | 0 |
+| B | `Parser::parse_short_arg` (831) | 0 | 1 at `185:44` | 0 |
+| B | `Parser::is_new_arg` (635) | 1 at `331:29` | unchanged, direct | 0 |
+
+All three added references carry `macroEvidence` naming `ok` at `macros.rs:583:14` (case A) or `554:14` (case B) and resolve to the named declaration. Net: **3 new navigable positions, 3 newly resolved targets, no lost baseline reference, no wrong target.** Case A reports `partial` only because the head commit edits the root `Cargo.toml` (`resolution-settings-differ`); every reference is `valid`.
+
+### Regression and controls
+
+- Original 20 cases, 86 expected positions: **79 correct (from 78), 7 missed (from 8), 0 wrong, 2 known extras**, definitions 20/20. The only changed case is `clap-typed-value-parser`, 0/1 to 1/1. Counterexamples 144/144.
+- `fixtures/rust-macro-args` compiles with `cargo build` and `cargo build --features extra` (cargo 1.89.0). Arguments that are discarded, used twice, nested in another macro argument or placed in a repetition stay opaque; the single-use argument resolves; a cfg-off caller stays opaque and resolves when enabled. Unit tests add shadowed-import, `#[macro_use]` ordering and cfg-gated-definition controls.
+- `node --test .../test/rust-calls.test.mjs`: 44 pass.
+- Canonical ZIP `fa78fa4c…` (Node 22.23.4 / zlib `1.3.1-e00f703`, 405 files) unpacked fresh with `npm ci` reproduced `rust-syn@2.0.119` revision 9. AsRef: `Other::enabled` at `src/lib.rs:11`, references `32:9` and `37:5`, no `First` target. Case B: `185:44` with `ok@554:14`, `is_new_arg:331:29` direct. The same bytes are committed at the repository root for `zip-freshness`; the first CI run failed only because that file was still the v8 package, and the rebuild fixed the archive, website and regression checks without code changes.
+- Final CI [42571643030](https://github.com/tt-a1i/archify/actions/runs/42571643030) for head `77d0aae23`: 19 success, 2 deploy jobs skipped.
+- An uninvolved reader received only the case-B trees, entry file, question and CLI; it independently reported `831:5`, `185:44`, `ok@554:14` and the direct `331:29` caller, and cross-checked every coordinate in source.
+- Evidence: `benchmarks/code-analysis-rust-macro-calls-20261109` (`answers`, `fixtures`, `evidence/{real-changes,final-v9,comparison,zip,readers}`); the README carries per-scope tables and commands.
+
+### Known limits
+
+Only local `macro_rules!` arguments are traversed. Imported/exported macros, multi-segment paths, `macro` 2.0, token rewriting and cfg-gated definitions remain opaque; a name imported anywhere between the callsite and its definition is a deliberate miss even when it points at the same macro. `macroEvidence` proves argument preservation, not runtime evaluation or concrete dispatch.
+
 ## Most worthwhile next step
 
-Extend Rust source capture into macro bodies and arguments for calls whose receiver is otherwise identifiable. Four of the eight remaining misses come from `macro_rules! layer_impl_body` (`layer/mod.rs:1609`), `try_lock!` (`reload.rs:139`), `ok!(...)` (`value_parser.rs:658`) and the `feature!`-gated `fmt/mod.rs:402`. Source-level token scanning can recover them without a full macro-expansion or type-checking backend; the bytes forwarding misses remain a separate, smaller rule.
+The remaining tracing misses need different mechanisms, not wider token matching: capture the cfg-gated module behind `feature!`, model guard/deref receivers for `try_lock!`, and decide whether macro-item expansion is in scope for source positions at all. The bytes default-method and `&mut B` forwarding misses remain a separate, smaller receiver rule.
