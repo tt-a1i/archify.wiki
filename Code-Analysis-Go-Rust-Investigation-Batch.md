@@ -94,7 +94,7 @@ The extractor now records trait method return hints, substitutes impl arguments,
 ## Verification
 
 - `node --test modules/code-analysis/test/*.test.mjs`: 444 pass, 0 fail, 0 skipped.
-- Counterexamples: baseline 102/104 (two non-discriminative preservation checks on an already-wrong item); candidate 136/136 with all eight kinds covered. Of the candidate checks, 29 were not applicable because the mutation had no record to act on (8 delete-target, 9 promote-candidate, 10 omit-target-file, 2 wrong-declaration); the baseline had 20.
+- Counterexamples: baseline 104 checks, 84 applicable and 82 passed; candidate 136 checks, 107 applicable and all passed, with all eight kinds covered. The 29 not-applicable candidate checks have no record for the mutation to act on (8 delete-target, 9 promote-candidate, 10 omit-target-file, 2 wrong-declaration); the baseline had 20.
 - Canonical ZIP `/tmp/archify-stage2.zip`, SHA256 `5b3ee9f516b19c20004b36f32313f3650a820a446e6ca9d9907f89cb7e18e58e`, built with official Node 22 / zlib `1.3.1-e00f703`, committed as `archify.zip` in `c10ea384c`.
 - Fresh unpack + `npm ci` replayed the AsRef fixture, `gin-hijack`, `echo-remove-custom-method` and `tracing-subscriber-event-enabled`. Identities `rust-syn@2.0.119` rev 8 / `rust-source-direct-v8` and `go-parser@1.27.2` rev 6 / `go-source-direct-v4`; positions matched the batch runs. `fmt/mod.rs:402` remains the documented miss.
 - Evidence: `evidence/stage2-baseline`, `stage2-final`, `comparison`, `asref-local`, `stage2-replay`, `readers`; README has per-scope tables and commands.
@@ -139,7 +139,7 @@ All three added references carry `macroEvidence` naming `ok` at `macros.rs:583:1
 
 ### Regression and controls
 
-- Original 20 cases, 86 expected positions: **79 correct (from 78), 7 missed (from 8), 0 wrong, 2 known extras**, definitions 20/20. The only changed case is `clap-typed-value-parser`, 0/1 to 1/1. Counterexamples 144/144.
+- Original 20 cases, 86 expected positions: **79 correct (from 78), 7 missed (from 8), 0 wrong, 2 known extras**, definitions 20/20. The only changed case is `clap-typed-value-parser`, 0/1 to 1/1. Counterexamples: 144 checks, 114 applicable and all passing, 30 not applicable, all 8 kinds covered.
 - `fixtures/rust-macro-args` compiles with `cargo build` and `cargo build --features extra` (cargo 1.89.0). Arguments that are discarded, used twice, nested in another macro argument or placed in a repetition stay opaque; the single-use argument resolves; a cfg-off caller stays opaque and resolves when enabled. Unit tests add shadowed-import, `#[macro_use]` ordering and cfg-gated-definition controls.
 - `node --test .../test/rust-calls.test.mjs`: 44 pass.
 - Canonical ZIP `fa78fa4c…` (Node 22.23.4 / zlib `1.3.1-e00f703`, 405 files) unpacked fresh with `npm ci` reproduced `rust-syn@2.0.119` revision 9. AsRef: `Other::enabled` at `src/lib.rs:11`, references `32:9` and `37:5`, no `First` target. Case B: `185:44` with `ok@554:14`, `is_new_arg:331:29` direct. The same bytes are committed at the repository root for `zip-freshness`; the first CI run failed only because that file was still the v8 package, and the rebuild fixed the archive, website and regression checks without code changes.
@@ -172,7 +172,7 @@ Retained results after the revision:
 
 - Both clap changes keep all 3 passthrough positions (`149:44`, `219:44`, `185:44`) with `ok` evidence; `is_new_arg` at `331:29` remains a direct call without macro evidence.
 - Original 20 cases: 79/86 correct, 7 missed, 0 wrong, 2 known extras; v9→v10 per-case outcomes are identical.
-- Counterexamples 144/144 with every check applicable. Module test suite 452 pass (46 Rust tests).
+- Counterexamples: 144 checks, 114 applicable and all passing, 30 not applicable, all 8 kinds covered; totals are replayed from each check's `available` and `passed` record. Module test suite 452 pass (46 Rust tests).
 - A fresh reader reproduced case B on v10: `831:5`, `185:44` with `ok@554:14`, direct `331:29`.
 - Canonical ZIP `5876a160…` (Node 22.23.4 / zlib `1.3.1-e00f703`, 405 files) was unpacked fresh and replayed the scope/cfg counterexample and case B with revision 10; only line 13 is known in the counterexample.
 - Final CI [42575733695](https://github.com/tt-a1i/archify/actions/runs/42575733695) for head `a840c2d07`: 19 success, 2 deploy jobs skipped.
