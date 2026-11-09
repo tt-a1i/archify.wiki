@@ -2,7 +2,7 @@
 
 ## 当前能力与使用边界 · 2026-11-09
 
-共享 Labs 固定在 `bf0a29e76`，有 JS/TS、Python、Java 源码适配器。下表描述六语言实验候选的调查能力。Go、Rust 以及表中引用的其他语言增强仍属 Draft。最近核对到 #1298 的 `3ab78d5be`；各语言实测沿用各自报告中的固定版本。[Labs 适配器目录](https://github.com/tt-a1i/archify/tree/bf0a29e76/archify/modules/code-analysis/extract) · [候选 PR](https://github.com/tt-a1i/archify/pull/1298)
+共享 Labs 固定在 `bf0a29e76`，有 JS/TS、Python、Java 源码适配器。下表描述六语言实验候选的调查能力。Go、Rust 以及表中引用的其他语言增强仍属 Draft。最近核对到 #1298 的 `4390816b8`；各语言实测沿用各自报告中的固定版本。[Labs 适配器目录](https://github.com/tt-a1i/archify/tree/bf0a29e76/archify/modules/code-analysis/extract) · [候选 PR](https://github.com/tt-a1i/archify/pull/1298)
 
 | 语言 | 已验证的调查路径 | 还需读者核查的边界 |
 | --- | --- | --- |
@@ -11,13 +11,13 @@
 | Python | Jinja 的公开函数可从调用点经包入口的一次显式再导出跳到实现。 | 运行时生成的 callable、装饰器和 Flask LocalProxy 等动态成员关系需额外证据。[实测](Code-Analysis-Python-Reexports) |
 | Java | Commons Lang 的受限静态方法和 SLF4J 声明的直接 Maven 项目依赖可导航到源文件。 | 同参数个数的重载、完整 classpath、虚调用和运行时 provider 选择仍需核实。[实测](Code-Analysis-Java-Project-Dependencies) |
 | Go | 从具体方法变更可反查直接调用与接口候选。gin 可定位经过外部嵌入接口的调用现场。 | 外部声明可能没有已采集的源码锚点；接口使用不能确定运行时接收者。[实测](Code-Analysis-Go-Rust-Investigation-Batch) |
-| Rust | bytes 可追踪 trait 默认方法和有明确展开来源的宏模板。futures 可沿本地 helper 的闭包参数约束找到 trait 声明。 | cfg、宏、泛型及作用域会限制覆盖。#1298 在下述同名类型反例中给出了错误目标。[实测](https://github.com/tt-a1i/archify/tree/3ab78d5be/benchmarks/code-analysis-rust-trait-forwarding-20261109/evidence/revision-v13) |
+| Rust | bytes 可追踪 trait 默认方法和有明确展开来源的宏模板。futures 可沿本地 helper 的闭包参数约束找到 trait 声明。 | 闭包参数可沿已采集的 helper 函数签名绑定；经迭代器适配器传入的参数仍可能未知，cfg 和宏也会限制覆盖。[实测](https://github.com/tt-a1i/archify/tree/4390816b8/benchmarks/code-analysis-rust-trait-forwarding-20261109/evidence/revision-v14) |
 
 **如何阅读查询结果。** 调用位置说明表达式写在哪里；目标声明说明静态证据能绑定到谁；接口或 trait 候选仍可能有多个运行时实现。先核对版本、构建配置、选取的文件、解析错误和输出截断。即使文件已采集，目标也可能解析失败。`partial` 下仍可能有有效导航；空列表只能说明该范围内没有返回已知引用。
 
-**固定样本。** 在同一批 20 道 Go/Rust 题中，#1298 的 Go 命中 62/62 个预列位置，Rust 命中 19/24。Go 的数字包含 5 个只能确认外部接口调用现场的结果。这批题被反复用于回归，其分母只涵盖预列位置。六种语言尚无统一的陌生仓库准确率、完整影响范围或审查耗时收益数据。[逐题对照](https://github.com/tt-a1i/archify/blob/3ab78d5be/benchmarks/code-analysis-rust-trait-forwarding-20261109/evidence/revision-v13/comparison-final.json)
+**固定样本。** 在同一批 20 道 Go/Rust 题中，#1298 的 Go 命中 62/62 个预列位置，Rust 命中 19/24。Go 的数字包含 5 个只能确认外部接口调用现场的结果。这批题被反复用于回归，其分母只涵盖预列位置。六种语言尚无统一的陌生仓库准确率、完整影响范围或审查耗时收益数据。[逐题对照](https://github.com/tt-a1i/archify/blob/4390816b8/benchmarks/code-analysis-rust-trait-forwarding-20261109/evidence/revision-v14/comparison-final.json)
 
-**已复现的错误目标。** 在 `3ab78d5be`，若 helper 声明于 `provider`，签名接收 `impl FnOnce(&Item)`，而调用方也有自己的 `Item::mark`，闭包 `|x| x.mark()` 可被错误计为调用方同名方法的引用。已通过两个可编译运行的版本和正常变更查询复现。验证后续修订时要分别改动两个定义：只有 `provider::Item::mark` 应返回该闭包引用。[跟踪分支](https://github.com/tt-a1i/archify/pull/1298)
+**Rust 闭包类型的修复与剩余缺口。** v13（`3ab78d5be`）曾把 helper 声明模块中的 `provider::Item::mark` 错绑到调用方同名方法。修复提交为 `2c1937b93`，在 v14 最终提交 `4390816b8` 上独立用正常 CLI 查询原始最小反例：只改 provider，返回第 9 行的闭包调用；只改 caller，返回零条。团队的双调用夹具另验证了 provider 两条、caller 零条。tracing 的 `Dispatch::event` 在固定样本上从 0/3 到 3/3，含一个跨 crate 调用。futures 维持 2/2，采集状态仍为 partial。ripgrep 的 `parents().take_while(...)` 仍为 0/1。原 20 题逐位置与 v13 一致。[同题对照与剩余遗漏](https://github.com/tt-a1i/archify/blob/4390816b8/benchmarks/code-analysis-rust-trait-forwarding-20261109/evidence/revision-v14/comparison-final.json)
 
 **后续维护。** 遇到影响实际审查的错指或遗漏时，补上版本、真实问题、源码位置和查询结果。修复后记录首次通过复验的版本。预期未知可长期保留；固定样本、独立新案例和运行时证据分别注明。
 
