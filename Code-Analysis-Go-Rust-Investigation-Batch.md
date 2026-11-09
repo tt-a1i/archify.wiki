@@ -178,6 +178,37 @@ Retained results after the revision:
 - Final CI [42575733695](https://github.com/tt-a1i/archify/actions/runs/42575733695) for head `a840c2d07`: 19 success, 2 deploy jobs skipped.
 - Evidence: `benchmarks/code-analysis-rust-macro-calls-20261109/evidence/revision-v10` plus `final-v10`, `comparison-v10`.
 
+## Trait-default and forwarding callers (v11, 2026-11-09)
+
+Draft PR [#1297](https://github.com/tt-a1i/archify/pull/1297) starts independently from `a840c2d07`; the statistics revision stays in #1296. The fixed change is `tokio-rs/bytes` `d5c8ad32..7930d93d`, `Buf::try_get_int` at `src/buf/buf_impl.rs:2086`.
+
+| Call | Source | Enclosing method | Receiver | Proven | Not proven |
+| --- | --- | --- | --- | --- | --- |
+| A | `2158:13` | `Buf::try_get_int_ne` default body | `self: &mut Self`, `Self: Buf` | calls the trait declaration | concrete `Self` / override |
+| B | `2836:13` | `try_get_int` in zero-argument `deref_forward_buf!` (2461), used by `impl Buf for &mut T` / `Box<T>` | `**self: T`, `T: Buf + ?Sized` | calls the trait declaration | concrete `T`; call is macro-generated forwarding |
+
+The baseline v10 CLI loses A as `rust-trait-or-method-dispatch` and does not see B at all. The old frozen record also had A as `method`, B at column 26 and both as determined targets; source reading corrected all three before implementation.
+
+v11 changes (`rust-source-direct-v11` / adapter 11):
+
+1. A bare `self.method()` in a default body binds to the enclosing trait declaration; a missing method stays unknown.
+2. A zero-argument local `macro_rules!` filling the **entire** impl body is expanded for inventory, inheriting self type, bounds and where clause. This is a bounded textual template; non-empty matchers, imported/ambiguous macros and mixed impl items stay unknown.
+3. `*self` / `**self` keep the captured trait bound; generic `&mut T` and `Box<T>` forwarding target the declaration, while a deref of a non-`self` generic stays unknown.
+4. Generated callers use `directCaller.kind = "macro-generated-method"`, so indirect forwarding is not shown as direct.
+5. A plain local `impl Trait for Type` without an override inherits the default; an override is excluded from the default's references.
+6. A default body is inventoried once per declaration, and trait-dispatch callsites stay `runtimeTarget: not-determined`.
+
+Results:
+
+- bytes: baseline 0/2 (2 missed) → **2/2, 0 wrong, 0 missed, 0 extras**.
+- tracing `Layer::event_enabled` (independent frozen answer): 4/7 both; four declaration candidates (`layered.rs 143, 293, 295`; `layer/mod.rs 1514`) and three named unknowns kept.
+- Original 20 cases with the corrected bytes answer: **81/86 correct, 5 missed, 0 wrong, 2 known extras** (v10: 79/86, 7 missed). Counterexamples 152 checks, 121 applicable and all passing, 31 not applicable, 8 kinds covered.
+- Compilable controls: `fixtures/rust-trait-forwarding/{base,head}` differ only in the default body; `concrete_override` resolves to the override and `local_deref` stays unknown.
+- Module suite 455 pass (49 Rust tests). Canonical ZIP `b8093e4f…` (405 files, Node 22.23.4 / zlib `1.3.1-e00f703`) replayed from a fresh unpack: bytes 2/2, tracing 4/7, fixture outcomes unchanged.
+- Reader: `evidence/readers/tracing-reader.md` reproduces the four references and the unknown mechanisms from the change definition alone.
+- Final CI [42586227599](https://github.com/tt-a1i/archify/actions/runs/42586227599) for head `70750e6ba`: 19 success, 2 deploy jobs skipped.
+- Evidence: `benchmarks/code-analysis-rust-trait-forwarding-20261109/`.
+
 ## Most worthwhile next step
 
-The remaining tracing misses need different mechanisms, not wider token matching: capture the cfg-gated module behind `feature!`, model guard/deref receivers for `try_lock!`, and decide whether macro-item expansion is in scope for source positions at all. The bytes default-method and `&mut B` forwarding misses remain a separate, smaller receiver rule.
+The remaining forwarding misses need new mechanisms rather than wider matching: capture the cfg-gated module behind `feature!`, model guard/deref receivers for `try_lock!`, and decide whether macro-item expansion is in scope for source positions. Receiver chains through renamed impl/struct generics, `&mut B` accessor forwarding without source evidence, and type inference for locals beyond captured nominal types remain unknown by design.
