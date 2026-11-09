@@ -271,7 +271,8 @@ Results:
 - Real ripgrep case frozen from source first: `IgnoreRef::is_absolute_parent` (`43e2f08`) is called through `Ignore::parents()` inside `take_while` in `check_symlink_loop`. Both v13 and v14 return **0/1**; this is retained as a measured coverage gap because the closure input comes from a local iterator declaration through a standard adapter.
 - Futures stays 2/2 (partial). Original 20 stays **81/86 correct, 5 missed, 0 wrong, 2 extras**, identical per position to v13; all 81 hits retained, no batch wrong target existed to withdraw, and the same five positions remain missed. The single withdrawn wrong target is the caller-side counterexample.
 - Module suite **472 pass, 0 fail, 0 skipped**; the compiled closure control passes both sides and nine assertions each. Final ZIP `e7358404773caef411c60e0b22d593922d6a4dd5c00e59c46f27b5ee7b77a27c` (405 files, official Node 22.23.2 / zlib `1.3.1-e00f703`) is byte-identical to a repeat build and the tracked archive. Unpacked-ZIP replays: provenance provider 2 / caller 0, tracing 3/3, ripgrep 0/1, futures 2/2.
-- Evidence: `benchmarks/code-analysis-rust-trait-forwarding-20261109/evidence/revision-v14/`, including `comparison-final.json`, frozen answers, query JSONs, test log and ZIP identity.
+- Final CI [42620473485](https://github.com/tt-a1i/archify/actions/runs/42620473485) for head `4390816b8`: **19 success, only the two deployment jobs skipped**.
+- Evidence: `benchmarks/code-analysis-rust-trait-forwarding-20261109/evidence/revision-v14/`, including `comparison-final.json`, frozen answers, query JSONs, control output, test log and ZIP identity.
 
 ## Most worthwhile next step
 
