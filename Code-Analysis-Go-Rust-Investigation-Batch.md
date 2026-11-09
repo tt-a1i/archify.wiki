@@ -102,7 +102,7 @@ The extractor now records trait method return hints, substitutes impl arguments,
 
 ## Rust macro-argument stage (2026-11-09)
 
-**Draft, not merged:** [#1296](https://github.com/tt-a1i/archify/pull/1296), head `77d0aae23`, base `codex/go-rust-investigation-batch` at `021a3898a` (Draft #1290, which depends on #1289). Started from `021a3898a`. No merge, no `labs/code-analysis` update, no live installation.
+**Draft, not merged:** [#1296](https://github.com/tt-a1i/archify/pull/1296), head `a840c2d07`, base `codex/go-rust-investigation-batch` at `021a3898a` (Draft #1290, which depends on #1289). Started from `021a3898a`. No merge, no `labs/code-analysis` update, no live installation.
 
 The previous stage listed token scanning as the next step. This stage tested that premise: a macro can discard, duplicate or rewrite its argument, so a name found inside a macro is not by itself a call. The delivered mechanism therefore traverses a local `macro_rules!` argument in place only when all of the following are proven from captured source:
 
@@ -150,6 +150,33 @@ All three added references carry `macroEvidence` naming `ok` at `macros.rs:583:1
 ### Known limits
 
 Only local `macro_rules!` arguments are traversed. Imported/exported macros, multi-segment paths, `macro` 2.0, token rewriting and cfg-gated definitions remain opaque; a name imported anywhere between the callsite and its definition is a deliberate miss even when it points at the same macro. `macroEvidence` proves argument preservation, not runtime evaluation or concrete dispatch.
+
+## Accuracy revision (v10, 2026-11-09)
+
+Review found two false positives in the first macro implementation. Both had the same target function but a different visible binding at the call:
+
+| Line | Binding | v9 | v10 |
+| --- | --- | --- | --- |
+| 7 | block-local `ok!` discards `$e` | known reference (wrong) | unknown |
+| 10 | expansion uses `$e` only under `#[cfg(any())]` | known reference (wrong) | unknown |
+| 13 | module `ok!` passes `$e` once | known reference | **retained** |
+
+The base/head pair differs only in the target body. The pre-fix normal CLI returned 7, 10 and 13; the fixed CLI returns only 13 (`13:45`, `ok` at 6:14). Root fixes:
+
+1. Resolve the `macro_rules!` binding actually visible at the callsite. A preceding block-local definition shadows the module binding until the block ends; the outer binding is restored afterwards. A definition placed after the call does not shadow earlier calls.
+2. Prove the active expansion keeps the argument. The expansion is parsed with the argument replaced by a sentinel, cfg attributes on statements, expressions, items, locals and match arms are evaluated against the selected feature/target profile, and exactly one active use is required. A use deleted by `#[cfg(any())]` or a disabled feature stays unknown; an unknown cfg is never accepted.
+
+Controls compile and run with cargo 1.89.0 under both feature profiles. The `gated` macro in `rust-macro-args` is the same source analyzed with the feature off (unknown) and on (resolved).
+
+Retained results after the revision:
+
+- Both clap changes keep all 3 passthrough positions (`149:44`, `219:44`, `185:44`) with `ok` evidence; `is_new_arg` at `331:29` remains a direct call without macro evidence.
+- Original 20 cases: 79/86 correct, 7 missed, 0 wrong, 2 known extras; v9→v10 per-case outcomes are identical.
+- Counterexamples 144/144 with every check applicable. Module test suite 452 pass (46 Rust tests).
+- A fresh reader reproduced case B on v10: `831:5`, `185:44` with `ok@554:14`, direct `331:29`.
+- Canonical ZIP `5876a160…` (Node 22.23.4 / zlib `1.3.1-e00f703`, 405 files) was unpacked fresh and replayed the scope/cfg counterexample and case B with revision 10; only line 13 is known in the counterexample.
+- Final CI [42575733695](https://github.com/tt-a1i/archify/actions/runs/42575733695) for head `a840c2d07`: 19 success, 2 deploy jobs skipped.
+- Evidence: `benchmarks/code-analysis-rust-macro-calls-20261109/evidence/revision-v10` plus `final-v10`, `comparison-v10`.
 
 ## Most worthwhile next step
 
