@@ -10,6 +10,14 @@ Maintainer：[@yijiez666-alt](https://github.com/yijiez666-alt)
 
 当前优先验证分析准确性和覆盖范围，暂不扩展前端展示。  
 
+### 为什么让人和 AI 共用分析结果
+
+用户只说“帮我看看这个项目”，就可以从仓库扫描开始。人通过图了解模块关系，AI 读取同一次分析中的依赖、源码位置、发现和覆盖范围，主动挑选值得调查的线索。用户也可以随时指定自己关心的模块或维护目标。
+
+例如，扫描发现构建脚本与网站模块相互导入。AI 可以沿导入位置读源码，再检查构建配置，判断这种关系是否妨碍网站独立构建。若确有影响，可以提出最小改动，在授权范围内实施，用构建、测试和同配置重分析验证；若现有依赖合理，也应把理由和源码位置交给维护者。人可以回到同一份证据审查这个判断。
+
+**验证进展（2026-11-09）**：团队已在 AI Voice 和 CodeBoarding 上验证过从选定发现导出 AI 任务、修改代码、重分析的流程。下一步要单独验证主动调查的价值：只给 AI 仓库分析结果，让它自行选题，记录它用了哪些证据、维护者是否采纳，以及下一次修改或扩展具体省去了哪一步。
+
 [Current review map](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Review-Map) links the Draft PRs, dependency order, validation and remaining review decisions. [Vite configuration study](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Vite-Config-Merge) adds a source-backed example of following unchanged wrappers.
 
 文档归类:
