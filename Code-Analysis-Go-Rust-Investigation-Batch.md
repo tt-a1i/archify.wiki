@@ -180,21 +180,21 @@ Retained results after the revision:
 
 ## Trait-default and forwarding callers (v11, 2026-11-09)
 
-Draft PR [#1297](https://github.com/tt-a1i/archify/pull/1297) starts independently from `a840c2d07`; the statistics revision stays in #1296. The fixed change is `tokio-rs/bytes` `d5c8ad32..7930d93d`, `Buf::try_get_int` at `src/buf/buf_impl.rs:2086`.
+Draft PR [#1297](https://github.com/tt-a1i/archify/pull/1297) starts its product work from `a840c2d07` and includes #1296's statistics-only `aa080c89b`; the statistics correction is not product benefit. The fixed change is `tokio-rs/bytes` `d5c8ad32..7930d93d`, `Buf::try_get_int` at `src/buf/buf_impl.rs:2086`.
 
 | Call | Source | Enclosing method | Receiver | Proven | Not proven |
 | --- | --- | --- | --- | --- | --- |
 | A | `2158:13` | `Buf::try_get_int_ne` default body | `self: &mut Self`, `Self: Buf` | calls the trait declaration | concrete `Self` / override |
 | B | `2836:13` | `try_get_int` in zero-argument `deref_forward_buf!` (2461), used by `impl Buf for &mut T` / `Box<T>` | `**self: T`, `T: Buf + ?Sized` | calls the trait declaration | concrete `T`; call is macro-generated forwarding |
 
-The baseline v10 CLI loses A as `rust-trait-or-method-dispatch` and does not see B at all. The old frozen record also had A as `method`, B at column 26 and both as determined targets; source reading corrected all three before implementation.
+The baseline v10 CLI loses A as `rust-trait-or-method-dispatch` and does not see B at all. The old frozen record also had A as `method`, B at column 26 and both as determined targets. Correcting those answer keys is not removal of product wrong targets: v10 returned neither position. v11 added the two candidate references, but its caller identity still required the v12 attribution correction below.
 
 v11 changes (`rust-source-direct-v11` / adapter 11):
 
 1. A bare `self.method()` in a default body binds to the enclosing trait declaration; a missing method stays unknown.
 2. A zero-argument local `macro_rules!` filling the **entire** impl body is expanded for inventory, inheriting self type, bounds and where clause. This is a bounded textual template; non-empty matchers, imported/ambiguous macros and mixed impl items stay unknown.
 3. `*self` / `**self` keep the captured trait bound; generic `&mut T` and `Box<T>` forwarding target the declaration, while a deref of a non-`self` generic stays unknown.
-4. Generated callers use `directCaller.kind = "macro-generated-method"`, so indirect forwarding is not shown as direct.
+4. Generated callers use `directCaller.kind = "macro-generated-method"`; this label alone did not prevent v11 from retaining only the first impl's qualname after deduplication.
 5. A plain local `impl Trait for Type` without an override inherits the default; an override is excluded from the default's references.
 6. A default body is inventoried once per declaration, and trait-dispatch callsites stay `runtimeTarget: not-determined`.
 
@@ -208,6 +208,36 @@ Results:
 - Reader: `evidence/readers/tracing-reader.md` reproduces the four references and the unknown mechanisms from the change definition alone.
 - Final CI [42586227599](https://github.com/tt-a1i/archify/actions/runs/42586227599) for head `70750e6ba`: 19 success, 2 deploy jobs skipped.
 - Evidence: `benchmarks/code-analysis-rust-trait-forwarding-20261109/`.
+
+## Macro-template cfg and ownership revision (v12, 2026-11-09)
+
+The revision stays on Draft [#1297](https://github.com/tt-a1i/archify/pull/1297), with `70750e6ba` as the fixed comparison base. It corrects ownership evidence, not the previously corrected answer keys:
+
+- Combine outer impl, invocation, generated method and body cfg, including nested `cfg_attr`. Disabled calls disappear; unknown conditions do not establish a known target.
+- Deduplicate physical template positions while retaining `macroTemplate.definition` and every provable physical expansion origin. The caller names `module::macro!::method`, not the first impl.
+- Divergent targets stay unknown. Disputed caller identities are omitted separately, preserving an agreed target when one file is loaded under different modules.
+- Unknown accessor return evidence and unknown generated trait implementations remain ambiguity blockers; discarding them must not select a different active implementation.
+
+The genuinely independent same-rule change is futures-rs `446134c1..c0122993`: `deref_async_read!` is the whole body of both `AsyncRead for Box<T>` and `AsyncRead for &'a mut T`. Source answers were frozen before baseline/candidate queries. The source-proven `ReadHalf<R>` closure call in `split.rs:49` remains a miss, not a removed denominator. Both futures captures are partial because the historical head has a separate `arc_wake.rs` parse error; neither a modern upstream build nor complete caller coverage is claimed. Tracing 4/7 remains a regression case, not evidence of this bounded macro rule.
+
+An independent reader, without answer keys or product diffs, navigated bytes from `try_get_int:2086` to the ordinary call at 2158, template call at 2836, `deref_forward_buf:2461`, and expansions 2887 / 2891. In futures they found template call 259, `deref_async_read:244`, expansions 265 / 269, and identified the missing `split.rs:49` relationship by source reading. Both paths establish trait declarations, not concrete runtime implementations. The reader run predates the final conservative ambiguity fixes and is reused at its original identity, not presented as a new final-head reader run.
+
+Final local results:
+
+- Original 20: **81/86 correct, 5 missed, 0 wrong, 2 known extras; 20/20 definitions**, identical per case to v11. Counterexamples: **152 total, 121 applicable and all passing, 31 N/A, 8 classes**.
+- Bytes remains 2/2 and futures remains 1/2; both now retain the template identity and both real expansion origins. Tracing stays 4/7. Thus **zero new real caller positions, zero real-case wrong-target removals and zero position regressions** in this revision.
+- The cfg control changes known references from 3→0 with the feature off and 6→5 with it on; unknown conditions are retained as unknown. The divergent control stays unknown instead of choosing a target, with both origins preserved.
+- Both controls pass **364/364 assertions** in source and independently in the fresh ZIP, with **8/8 Cargo builds** per run. Full module: **461 pass**, including **54 Rust tests**, no skips.
+- Final ZIP: **405 files**, SHA256 `a61b2328c6b88127a324384e9ef536f42282ca41d4cd2d93290d1e774da5e6d9`, official Node 22.23.2 / zlib `1.3.1-e00f703`; a second build is byte-identical. ZIP replays bytes 2/2, futures 1/2 partial, tracing 4/7, and both controls.
+- Rescoring identical outputs with the old bytes key gives 79 correct / 6 missed / 1 wrong / 3 extras on both baseline and candidate, with two stale-oracle mutation failures. This is answer-key correction, not a product accuracy gain. The old v10→v11 two-position gain is not counted again.
+
+[Final report and reader path](https://github.com/tt-a1i/archify/blob/3b09a193e69428c83cb0c5c0374c37d9c134adee/benchmarks/code-analysis-rust-trait-forwarding-20261109/README.md) · [Computed comparison and raw evidence](https://github.com/tt-a1i/archify/tree/3b09a193e69428c83cb0c5c0374c37d9c134adee/benchmarks/code-analysis-rust-trait-forwarding-20261109/evidence/revision-v12) · [Replay script](https://github.com/tt-a1i/archify/blob/3b09a193e69428c83cb0c5c0374c37d9c134adee/benchmarks/code-analysis-rust-trait-forwarding-20261109/replay-v12.sh).
+
+The report distinguishes initial/interrupted evidence from `final/`, with exact source hashes and final ZIP identity. All nine tested source/test hashes match committed head `3b09a193e69428c83cb0c5c0374c37d9c134adee`.
+
+Final-head CI [42592939655](https://github.com/tt-a1i/archify/actions/runs/42592939655) completed successfully for that exact head: **19 successful jobs, only the two deployment jobs skipped**. Both complete regression shards, browser/WebM gates, Node compatibility, ZIP byte freshness, three-platform package smoke and Windows portability succeeded. The [Code Analysis module job](https://github.com/tt-a1i/archify/actions/runs/42592939655/job/129078761398) executed **461 tests, all passing, none skipped**, including the new cfg/provenance/unknown-impl regressions. This is current-head CI, not the historical v11 run.
+
+The scoped test-value/simplification review led to separate caller/target agreement and uncertainty blockers; no unrelated cleanup or capability removal was performed. Historical v11 saved facts remain accepted under their original contract. The isolated ZIP dependency install reported eight npm audit warnings against unchanged dependencies (one moderate, seven high); no security clearance is claimed. #1296 and #1297 remain Draft and unmerged; no change to `labs/code-analysis`, live installations or releases.
 
 ## Most worthwhile next step
 
