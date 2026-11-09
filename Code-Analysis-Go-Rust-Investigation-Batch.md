@@ -239,6 +239,25 @@ Final-head CI [42592939655](https://github.com/tt-a1i/archify/actions/runs/42592
 
 The scoped test-value/simplification review led to separate caller/target agreement and uncertainty blockers; no unrelated cleanup or capability removal was performed. Historical v11 saved facts remain accepted under their original contract. The isolated ZIP dependency install reported eight npm audit warnings against unchanged dependencies (one moderate, seven high); no security clearance is claimed. #1296 and #1297 remain Draft and unmerged; no change to `labs/code-analysis`, live installations or releases.
 
+## Closure-argument call revision (v13, 2026-11-09)
+
+v13 starts from v12 final `3b09a193e` on a new stacked branch. Draft PR [#1298](https://github.com/tt-a1i/archify/pull/1298) targets #1297's head branch; #1297 stays Draft and unchanged.
+
+Diagnosis preceded the fix: futures' `futures-util/src/io/split.rs` and the call at `:49` were already captured, but closure parameter `l` had no type because signature scope only read enclosing function parameters. The call fell to `rust-trait-or-method-dispatch` with no target.
+
+v13 (`rust-source-direct-v13` / adapter 13) binds closure inputs from a local free-function signature: a bare `fn(...)`, `impl Fn/FnMut/FnOnce(...)`, or a generic parameter with exactly one Fn-family bound, after substituting call-argument shapes. The call records the innermost closure anchor at its opening `|`; `directCaller` remains the enclosing named function or method. Competing bounds, unbound generics, turbofish, arity shifts, reassignment/shadowing, destructured inputs, method callees, iterator adapters, `dyn` receivers and external APIs bind nothing. A scoped review found the stale-shape, turbofish and aggregate-destructuring gaps; they were fixed with regressions before final acceptance.
+
+Results:
+
+- Futures: 1/2 → **2/2**. The new real position is `split.rs:49:55`, closure `49:44`, caller `ReadHalf<R>::poll_vectored_read`, target `AsyncRead::poll_vectored_read` at `futures-io/src/lib.rs:136`. `lock_and_then`'s `F: FnOnce(&mut T, &Waker)` and `&self.handle: &BiLock<R>` prove `l: &mut R`; only the declaration is established. Both captures remain partial because of a separate `arc_wake.rs` parse error.
+- Original 20: **81/86 correct, 5 missed, 0 wrong, 2 extras**, identical per position to v12; **0 new positions, 0 withdrawn, 0 wrong-target removals, 0 regressions** in that set. Counterexamples 152 total, 121 applicable and passing, 31 N/A, 8 classes.
+- Bytes 2/2 and tracing 4/7 are unchanged. The compiled closure control passes both sides and nine assertions each; `dyn`, method-callee and iterator-adapter closures produce no known call.
+- Source-first reserved case `Subscriber::event_enabled` (tracing-core): the frozen four-call answer scored 4/4, but an independent reader found a fifth real call at `tracing-subscriber/src/fmt/mod.rs:402`. It is real yet unread because `fmt` is declared inside the crate's `feature!` macro, so the completed answer scores **4/5 with one known miss**, not a product gain or closure regression.
+- Readers without answers or product diffs confirmed the futures closure path and the four tracing calls, separated `Subscriber` from the same-name `Layer` method by arity and receiver bound, and found the `fmt` omission in source.
+- Module suite **469 pass, 0 fail, 0 skipped**, including **62 Rust tests**. Final ZIP `179cdbdb…` (405 files, official Node 22.23.2 / zlib `1.3.1-e00f703`) is byte-identical to a repeat build and the tracked archive; fresh-unpack replay gives futures 2/2, reserved 4/5, closure control and `bytes-truncate-zero` 1/1. Transient `extract/rust-parser-failed` attempts are recorded in `commands.md`; failed runs produced no queries or scores.
+- Final CI [42607917579](https://github.com/tt-a1i/archify/actions/runs/42607917579) for head `3ab78d5be`: **19 success, only the two deployment jobs skipped**. The Code Analysis module step passed in full-regression (1).
+- Evidence: `benchmarks/code-analysis-rust-trait-forwarding-20261109/evidence/revision-v13/`, including `comparison-final.json`, reader reports and the review receipt.
+
 ## Most worthwhile next step
 
-The remaining forwarding misses need new mechanisms rather than wider matching: capture the cfg-gated module behind `feature!`, model guard/deref receivers for `try_lock!`, and decide whether macro-item expansion is in scope for source positions. Receiver chains through renamed impl/struct generics, `&mut B` accessor forwarding without source evidence, and type inference for locals beyond captured nominal types remain unknown by design.
+The new closure rule leaves method-callee, iterator-adapter, `dyn` and turbofish closures outside scope by design. The next real gains are different mechanisms: capture cfg-gated modules behind `feature!` (the reserved `fmt/mod.rs:402` miss), model guard/deref receivers for `try_lock!`, and decide whether macro-item expansion is in scope for source positions. Receiver chains through renamed impl/struct generics, `&mut B` accessor forwarding without source evidence, and type inference for locals beyond captured nominal types remain unknown by design.
