@@ -258,6 +258,21 @@ Results:
 - Final CI [42607917579](https://github.com/tt-a1i/archify/actions/runs/42607917579) for head `3ab78d5be`: **19 success, only the two deployment jobs skipped**. The Code Analysis module step passed in full-regression (1).
 - Evidence: `benchmarks/code-analysis-rust-trait-forwarding-20261109/evidence/revision-v13/`, including `comparison-final.json`, reader reports and the review receipt.
 
+## Closure type provenance revision (v14, 2026-11-09)
+
+v14 starts from v13 final `3ab78d5be` on the same Draft PR [#1298](https://github.com/tt-a1i/archify/pull/1298); #1296, #1297 and #1298 stay Draft.
+
+The reproduced defect used a compiled fixture where the provider and the caller each define `Item::mark`. Before the fix, changing the provider returned zero known references and changing the caller returned one wrong reference to its own `Item::mark`, because a written type was stored as a path and resolved in the caller module. v14 (`rust-source-direct-v14` / adapter 14) resolves written types in the module that declares the helper, keeps the actual argument's module identity through generic substitution, and never binds an unresolved or external type to a same-spelled captured local type. Non-closure receiver typing is unchanged.
+
+Results:
+
+- Counterexample: provider **0 → 2** (closure calls at `24:36` and `41:26`, target provider `Item::mark` at `5:9`); caller **1 wrong → 0**. Base, provider-head and caller-head all build with `cargo build --offline`; `run-closure-provenance.py` verifies source hashes, builds and queries.
+- Real tracing case frozen from source first: `Dispatch::event` (`f42e7e6`) is called through `get_default`'s `F: FnMut(&Dispatch) -> T` in `Event::dispatch`, `Event::child_of` and `tracing-log::dispatch_record`. v13 finds **0/3**, v14 finds **3/3**, including the cross-crate caller.
+- Real ripgrep case frozen from source first: `IgnoreRef::is_absolute_parent` (`43e2f08`) is called through `Ignore::parents()` inside `take_while` in `check_symlink_loop`. Both v13 and v14 return **0/1**; this is retained as a measured coverage gap because the closure input comes from a local iterator declaration through a standard adapter.
+- Futures stays 2/2 (partial). Original 20 stays **81/86 correct, 5 missed, 0 wrong, 2 extras**, identical per position to v13; all 81 hits retained, no batch wrong target existed to withdraw, and the same five positions remain missed. The single withdrawn wrong target is the caller-side counterexample.
+- Module suite **472 pass, 0 fail, 0 skipped**. Final ZIP `e7358404773caef411c60e0b22d593922d6a4dd5c00e59c46f27b5ee7b77a27c` (405 files, official Node 22.23.2 / zlib `1.3.1-e00f703`) is byte-identical to a repeat build and the tracked archive. Unpacked-ZIP replays: provenance provider 2 / caller 0, tracing 3/3, ripgrep 0/1, futures 2/2.
+- Evidence: `benchmarks/code-analysis-rust-trait-forwarding-20261109/evidence/revision-v14/`, including `comparison-final.json`, frozen answers, query JSONs, test log and ZIP identity.
+
 ## Most worthwhile next step
 
 The new closure rule leaves method-callee, iterator-adapter, `dyn` and turbofish closures outside scope by design. The next real gains are different mechanisms: capture cfg-gated modules behind `feature!` (the reserved `fmt/mod.rs:402` miss), model guard/deref receivers for `try_lock!`, and decide whether macro-item expansion is in scope for source positions. Receiver chains through renamed impl/struct generics, `&mut B` accessor forwarding without source evidence, and type inference for locals beyond captured nominal types remain unknown by design.
