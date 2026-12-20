@@ -1,3 +1,5 @@
+> 本页记录 2026 年 11 月的 Labs 实验。当前进展见 [Code Analysis](https://github.com/tt-a1i/archify/wiki/Code-Analysis-%C2%B7-One-Page)，其他实验见[历史验证记录](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Archive)。
+
 # Code Analysis language capabilities
 
 ## 当前能力与使用边界 · 2026-11-09

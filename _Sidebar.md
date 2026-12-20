@@ -1,16 +1,13 @@
 ### 功能协作
 
 - [首页](https://github.com/tt-a1i/archify/wiki)
-- [Code Analysis](https://github.com/tt-a1i/archify/wiki/Code-Analysis-%C2%B7-One-Page)
 - [One Page 模板](https://github.com/tt-a1i/archify/wiki/One-Page-%E6%A8%A1%E6%9D%BF)
 
-- [六种语言的分析能力与边界](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Language-Capabilities)
+### [Code Analysis](https://github.com/tt-a1i/archify/wiki/Code-Analysis-%C2%B7-One-Page)
 
-- [Code Analysis 验证与复现](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Reliable-Investigation)
-
-- [Code Analysis 团队协作总览](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Collaboration-Overview)
-
-- [Go/Rust 真实变更调查批次](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Go-Rust-Investigation-Batch)
+- [使用说明](https://github.com/tt-a1i/archify/blob/dev/archify/modules/code-analysis/docs/USAGE.md)
+- [语言支持与限制](https://github.com/tt-a1i/archify/blob/dev/archify/modules/code-analysis/docs/LANGUAGE-REFERENCE.md#capability-matrix)
+- [历史验证记录](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Archive)
 
 ### 项目入口
 

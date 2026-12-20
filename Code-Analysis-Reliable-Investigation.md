@@ -1,3 +1,5 @@
+> 本页记录 2026 年 11 月的 Labs 实验。当前进展见 [Code Analysis](https://github.com/tt-a1i/archify/wiki/Code-Analysis-%C2%B7-One-Page)，其他实验见[历史验证记录](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Archive)。
+
 # Code Analysis: reliable source investigation
 
 This experimental work makes source investigations more traceable: locate definitions and imports, inventory Python calls with explicit unknowns, and compare selected definitions across two revisions. A fixed evaluation of seven real projects found useful improvements, with substantial limits on call resolution and no claim of runtime behavior or general accuracy.

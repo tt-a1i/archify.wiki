@@ -1,3 +1,5 @@
+> 本页记录 2026 年 11 月的 Labs 实验。当前进展见 [Code Analysis](https://github.com/tt-a1i/archify/wiki/Code-Analysis-%C2%B7-One-Page)，其他实验见[历史验证记录](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Archive)。
+
 ## Code Analysis review map
 
 **Current cumulative Labs review (9 November 2026).** [Draft #1301](https://github.com/tt-a1i/archify/pull/1301) compares the v14 product tree directly against Labs at `bf0a29e76`. It preserves the earlier contributors' commits. [#1283](https://github.com/tt-a1i/archify/pull/1283) remains an overlapping earlier proposal with downstream branches. The [integration replay and evidence index](https://github.com/tt-a1i/archify/blob/2877c1576610fe171c562f37cc53c5d6bb77e91a/benchmarks/code-analysis-labs-review/README.md) covers six source/package smoke cases and links the original research records. Review has been requested. The table below records the earlier review map.

@@ -1,3 +1,5 @@
+> 本页记录 2026 年 11 月的 Labs 实验。当前进展见 [Code Analysis](https://github.com/tt-a1i/archify/wiki/Code-Analysis-%C2%B7-One-Page)，其他实验见[历史验证记录](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Archive)。
+
 # Code Analysis collaboration overview
 
 Snapshot: 7 November 2026 (Asia/Taipei). This is a contribution inventory and coordination plan, not code-review approval, integration, or release. Refreshed public PR metadata, human comments, changed-file lists, head-specific workflow results, relevant remote refs and Wiki. The search covered 177 open PRs and 61 all-state PR matches for `code-analysis`; it is not a review of every unpublished branch or contributor fork.

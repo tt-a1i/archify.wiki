@@ -1,3 +1,5 @@
+> 本页记录 2026 年 11 月的 Labs 实验。当前进展见 [Code Analysis](https://github.com/tt-a1i/archify/wiki/Code-Analysis-%C2%B7-One-Page)，其他实验见[历史验证记录](https://github.com/tt-a1i/archify/wiki/Code-Analysis-Archive)。
+
 # Go/Rust real-change investigation batch (2026-11-09)
 
 **Draft, not merged:** [#1290](https://github.com/tt-a1i/archify/pull/1290), head `021a3898a`, base `codex/go-rust-batch-baseline` (`70bdf0227`, merge of Go #1285 and Rust #1288). Review order: #1289 merges both baselines; this PR targets that merged branch. Started from the reviewed head `ac36a4ab0`. No merge, no `labs/code-analysis` update, no live installation.
